@@ -1,0 +1,964 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jigo & Seju | Royal Wedding Invitation (જીગો & સેજુ શુભ લગ્ન)</title>
+  <meta name="description" content="Official Wedding Invitation of Jigo & Seju. Join us in celebrating 3 days of joyous festivities from 8th to 10th December 2026 in Devbhumi Dwarka, Gujarat.">
+  <meta name="keywords" content="Jigo and Seju Wedding, Ahir Samaj Wedding, Kalyanpur Dwarka, Vanita Patel, Devin Odedra, Gujarati Wedding Invitation">
+  
+  <!-- Open Graph / Social Sharing -->
+  <meta property="og:title" content="Jigo & Seju | Royal Wedding Invitation">
+  <meta property="og:description" content="8th, 9th & 10th December 2026 - Sanosari & Ganeshgadh Ahir Samaj, Devbhumi Dwarka. Click to view invitation details & RSVP.">
+  <meta property="og:image" content="assets/images/couple-1.jpg">
+  <meta property="og:type" content="website">
+
+  <!-- Google Fonts (Display Serif, Fancy Gujarati & Modern Sans) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Rasa:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Shrikhand&display=swap" rel="stylesheet">
+
+  <!-- Font Awesome Icons -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+
+  <!-- Main Stylesheet -->
+  <link rel="stylesheet" href="assets/css/style.css">
+</head>
+<body>
+
+  <!-- ==========================================================================
+       Floating Top-Left Language Switcher (GUJ | ENG Toggle)
+       ========================================================================== -->
+  <div class="top-left-lang-switcher" id="top-left-lang-switcher" title="Toggle Language (ભાષા બદલો)">
+    <i class="fas fa-globe" style="color: var(--color-gold);"></i>
+    <button class="lang-btn active" id="btn-gu" data-lang="gu" onclick="switchLanguage('gu')">ગુજરાતી</button>
+    <span style="opacity: 0.4;">|</span>
+    <button class="lang-btn" id="btn-en" data-lang="en" onclick="switchLanguage('en')">English</button>
+  </div>
+
+  <!-- ==========================================================================
+       1. Royal Gate & Invitation Card Unboxing Overlay
+       ========================================================================== -->
+  <div id="envelope-overlay" class="envelope-overlay">
+    <!-- Royal Palace Split Doors -->
+    <div class="royal-gate-door gate-left">
+      <div class="gate-ornament-arch"></div>
+      <div class="gate-ring-handle"></div>
+    </div>
+    <div class="royal-gate-door gate-right">
+      <div class="gate-ornament-arch"></div>
+      <div class="gate-ring-handle"></div>
+    </div>
+
+    <div class="envelope-wrapper">
+      <div class="envelope-outer">
+        <!-- 3D Top Flap -->
+        <div class="envelope-flap-top"></div>
+        
+        <!-- Letter sliding out on open -->
+        <div class="envelope-letter">
+          <div class="envelope-letter-ornament">॥ ૐ શ્રી ગણેશાય નમઃ ॥</div>
+          <h2 class="envelope-letter-names">Jigo &amp; Seju</h2>
+          <div class="envelope-letter-names-guj">જીગો અને સેજુ</div>
+          <p class="envelope-letter-date">10th December 2026 • Devbhumi Dwarka</p>
+          <div style="margin-top: 10px; font-size: 0.85rem; color: var(--color-primary); font-weight: 700;">
+            <i class="fas fa-heart" style="color: var(--color-primary);"></i> <span class="lang-en">Welcome to our Royal Wedding</span><span class="lang-gu">રોયલ લગ્ન ઉત્સવ માં આપનું સ્વાગત છે</span>
+          </div>
+        </div>
+
+        <!-- Golden Wax Seal / Circle Opening Button -->
+        <button id="envelope-seal-btn" class="envelope-seal-btn" title="Click to Open Wedding Invitation" aria-label="Open Wedding Invitation">
+          <i class="fas fa-crown seal-icon"></i>
+          <span class="seal-text">OPEN</span>
+        </button>
+      </div>
+
+      <!-- Instruction Hint -->
+      <p class="envelope-hint-text">
+        <i class="fas fa-hand-pointer"></i> 
+        <span class="lang-gu">સુવર્ણ બટન પર ક્લિક કરી રાજશાહી દરવાજા ખોલો</span>
+        <span class="lang-en">Click golden seal to open royal palace gates</span>
+      </p>
+    </div>
+  </div>
+
+  <!-- Rose Petals & Gold Dust Canvas -->
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Top Auspicious Header Banner -->
+  <div class="top-shloka-bar">
+    <div class="shloka-item">
+      <i class="fas fa-om"></i>
+      <span>॥ ૐ શ્રી ગણેશાય નમઃ ॥</span>
+    </div>
+    <div class="shloka-item">
+      <i class="fas fa-feather-pointed"></i>
+      <span>॥ શ્રી દ્વારકાધીશ ની અસીમ કૃપા થી ॥</span>
+    </div>
+    <div class="shloka-item">
+      <i class="fas fa-ring"></i>
+      <span>॥ શુભ લગ્ન ઉત્સવ ॥</span>
+    </div>
+  </div>
+
+  <!-- Sticky Navbar -->
+  <header class="site-navbar">
+    <div class="container navbar-container">
+      <div style="display: flex; align-items: center;">
+        <!-- Header Language Switcher Toggle -->
+        <div class="nav-lang-toggle">
+          <button class="nav-lang-btn active" data-lang="gu" onclick="switchLanguage('gu')">ગુજ</button>
+          <button class="nav-lang-btn" data-lang="en" onclick="switchLanguage('en')">ENG</button>
+        </div>
+
+        <a href="#hero" class="nav-brand">
+          <div class="brand-monogram">J&amp;S</div>
+          <div class="brand-text">
+            <span class="brand-title">Jigo &amp; Seju</span>
+            <span class="brand-date"><span class="lang-en">10 Dec 2026 • Dwarka</span><span class="lang-gu">૧૦ ડિસે ૨૦૨૬ • દ્વારકા</span></span>
+          </div>
+        </a>
+      </div>
+
+      <nav>
+        <ul class="nav-menu">
+          <li><a href="#hero" class="nav-link"><span class="lang-en">Home</span><span class="lang-gu">હોમ</span></a></li>
+          <li><a href="#scratch-card" class="nav-link"><span class="lang-en">Scratch Date</span><span class="lang-gu">સ્ક્રેચ કાર્ડ</span></a></li>
+          <li><a href="#couple" class="nav-link"><span class="lang-en">The Couple</span><span class="lang-gu">નવદંપતી</span></a></li>
+          <li><a href="#schedule" class="nav-link"><span class="lang-en">Events</span><span class="lang-gu">પ્રસંગો</span></a></li>
+          <li><a href="#performers" class="nav-link"><span class="lang-en">Performers</span><span class="lang-gu">કલાકારો</span></a></li>
+          <li><a href="#gallery" class="nav-link"><span class="lang-en">Gallery</span><span class="lang-gu">ગેલેરી</span></a></li>
+          <li><a href="#video-teaser" class="nav-link"><span class="lang-en">Video</span><span class="lang-gu">વિડિયો</span></a></li>
+          <li><a href="#venues" class="nav-link"><span class="lang-en">Venues</span><span class="lang-gu">સ્થળ</span></a></li>
+        </ul>
+      </nav>
+
+      <div class="nav-actions">
+        <button class="btn-rsvp-nav btn-reopen-envelope" title="Replay Invitation Card Animation" style="background: transparent; color: var(--color-primary); border: 1px solid var(--color-primary); padding: 7px 14px; margin-right: 4px;">
+          <i class="fas fa-envelope"></i> <span class="lang-en">Card</span><span class="lang-gu">કાર્ડ</span>
+        </button>
+        <a href="#rsvp" class="btn-rsvp-nav"><i class="fas fa-envelope-open-text"></i> <span class="lang-en">RSVP</span><span class="lang-gu">નિમંત્રણ</span></a>
+        <button class="mobile-menu-btn" aria-label="Toggle Navigation Menu">
+          <i class="fas fa-bars"></i>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section id="hero" class="hero-section">
+    <div class="hero-ornament-bg"></div>
+    <div class="container">
+      <div class="hero-grid">
+        
+        <!-- Left: Invitation Copy -->
+        <div class="hero-content">
+          <div class="hero-badge">
+            <i class="fas fa-crown"></i>
+            <span>॥ માંગલ્ય વધામણાં ॥</span>
+          </div>
+          <h2 class="hero-tagline"><span class="lang-en">Save The Date For The Wedding Of</span><span class="lang-gu">શુભ લગ્ન મહોત્સવ નું ભાવભર્યું નિમંત્રણ</span></h2>
+          <h1 class="hero-title">
+            <span class="lang-en">Jigo <span class="ampersand">&amp;</span> Seju</span>
+            <span class="lang-gu">જીગો <span class="ampersand">&amp;</span> સેજુ</span>
+          </h1>
+          <p class="hero-subtitle-guj"><span class="lang-en">Official Royal Wedding Celebration</span><span class="lang-gu">જીગો અને સેજુ ના શુભ લગ્ન સમારોહ</span></p>
+
+          <p class="hero-invitation-text">
+            <span class="lang-en">With the divine blessings of Lord Krishna and our beloved elders, we cordially invite you and your family to join us in celebrating the auspicious union of hearts and 3 days of grand wedding festivities.</span>
+            <span class="lang-gu">પરમ કૃપાળુ પરમાત્મા શ્રી દ્વારકાધીશજી ની અસીમ કૃપા તેમજ વડિલોના શુભ આશીર્વાદથી અમારા આંગણે આયોજિત પાવન લગ્ન મહોત્સવ માં આપ સૌ સ્નેહીજનોને પધારવા ભાવભર્યું નિમંત્રણ છે.</span>
+          </p>
+
+          <div class="hero-date-highlight">
+            <div class="date-icon-box">
+              <i class="fas fa-calendar-star"></i>
+            </div>
+            <div class="date-text-box">
+              <h4><span class="lang-en">10th December 2026</span><span class="lang-gu">૧૦ ડિસેમ્બર ૨૦૨૬</span></h4>
+              <p><span class="lang-en">Ganeshgadh Ahir Samaj, Kalyanpur, Devbhumi Dwarka</span><span class="lang-gu">ગણેશગઢ આહીર સમાજવાડી, કલ્યાણપુર, દેવભૂમિ દ્વારકા</span></p>
+            </div>
+          </div>
+
+          <div class="hero-cta-group">
+            <a href="#scratch-card" class="btn btn-gold">
+              <i class="fas fa-gift"></i> <span class="lang-en">Scratch Date Card</span><span class="lang-gu">સ્ક્રેચ તારીખ કાર્ડ</span>
+            </a>
+            <button class="btn btn-primary btn-add-calendar" id="hero-cal-btn">
+              <i class="fas fa-calendar-plus"></i> <span class="lang-en">Save To Calendar</span><span class="lang-gu">કેલેન્ડરમાં સેવ કરો</span>
+            </button>
+            <button class="btn btn-outline btn-whatsapp-share" title="Share via WhatsApp">
+              <i class="fab fa-whatsapp"></i> <span class="lang-en">Share Invite</span><span class="lang-gu">કાર્ડ શેર કરો</span>
+            </button>
+          </div>
+        </div>
+
+        <!-- Right: Couple Photo Arch Frame -->
+        <div class="hero-media-wrap">
+          <div class="hero-photo-frame">
+            <div class="hero-photo-inner">
+              <img src="assets/images/couple-1.jpg" alt="Jigo & Seju Wedding Couple" id="hero-main-photo">
+            </div>
+            <div class="hero-floating-badge">
+              <div class="floating-icon">
+                <i class="fas fa-heart"></i>
+              </div>
+              <div class="floating-text">
+                <span><span class="lang-en">Wedding Date</span><span class="lang-gu">લગ્ન તારીખ</span></span>
+                <strong>10 • 12 • 2026</strong>
+              </div>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================================
+       2. Interactive Scratch-to-Reveal Date Card Section
+       ========================================================================== -->
+  <section id="scratch-card" class="scratch-card-section">
+    <div class="container">
+      <div class="scratch-card-wrapper">
+        <div class="scratch-card-header">
+          <span class="section-subtitle"><span class="lang-en">Interactive Surprise</span><span class="lang-gu">સોનેરી સરપ્રાઇઝ</span></span>
+          <h3><span class="lang-en">Scratch &amp; Reveal Auspicious Date</span><span class="lang-gu">શુભ લગ્ન તારીખ જાણવા સોનેરી પટ્ટી સ્ક્રેચ કરો</span></h3>
+          <div class="title-ornament" style="margin-top: 10px;">
+            <span>❖</span>
+          </div>
+        </div>
+
+        <!-- Canvas Scratch Card Container -->
+        <div class="scratch-canvas-container" id="scratch-container">
+          <!-- Underlying revealed date details -->
+          <div class="scratch-revealed-content">
+            <div class="scratch-shloka-text">॥ શુભ લગ્ન મુહૂર્ત ॥</div>
+            <div class="scratch-date-text">10 • 12 • 2026</div>
+            <div class="scratch-venue-text">
+              <i class="fas fa-map-pin" style="color: var(--color-primary);"></i> <span class="lang-en">Ganeshgadh Ahir Samaj, Devbhumi Dwarka</span><span class="lang-gu">ગણેશગઢ આહીર સમાજવાડી, દેવભૂમિ દ્વારકા</span>
+            </div>
+            <div style="margin-top: 8px;">
+              <span class="badge" style="background: var(--color-primary); color: #fff; padding: 3px 12px; border-radius: 20px; font-size: 0.8rem; font-weight: 700;">
+                <i class="fas fa-check"></i> <span class="lang-en">Auspicious Day Revealed!</span><span class="lang-gu">શુભ તારીખ જાહેર!</span>
+              </span>
+            </div>
+          </div>
+
+          <!-- The Foil Canvas on top -->
+          <canvas id="scratch-canvas"></canvas>
+        </div>
+
+        <div class="scratch-controls-bar">
+          <span class="scratch-hint-badge" id="scratch-hint-badge">
+            <i class="fas fa-hand-sparkles"></i> <span class="lang-en">Scratch with your finger or mouse!</span><span class="lang-gu">આંગળી અથવા માઉસ થી સ્ક્રેચ કરો!</span>
+          </span>
+          <button id="btn-reset-scratch" class="btn-reset-scratch">
+            <i class="fas fa-redo-alt"></i> <span class="lang-en">Scratch Again</span><span class="lang-gu">ફરી સ્ક્રેચ કરો</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Live Countdown Timer -->
+  <section class="countdown-section">
+    <div class="container">
+      <div class="countdown-box-wrapper">
+        <div class="countdown-header">
+          <h3><span class="lang-en">Counting Down To The Auspicious Moment</span><span class="lang-gu">માંગલિક ઘડી ગણતરી (શુભ લગ્ન મુહૂર્ત)</span></h3>
+        </div>
+        <div class="countdown-grid">
+          <div class="countdown-item">
+            <div class="countdown-number" id="cd-days">00</div>
+            <div class="countdown-label"><span class="lang-en">Days</span><span class="lang-gu">દિવસ</span></div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="cd-hours">00</div>
+            <div class="countdown-label"><span class="lang-en">Hours</span><span class="lang-gu">કલાક</span></div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="cd-minutes">00</div>
+            <div class="countdown-label"><span class="lang-en">Minutes</span><span class="lang-gu">મિનિટ</span></div>
+          </div>
+          <div class="countdown-item">
+            <div class="countdown-number" id="cd-seconds">00</div>
+            <div class="countdown-label"><span class="lang-en">Seconds</span><span class="lang-gu">સેકન્ડ</span></div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- The Bride & Groom Section -->
+  <section id="couple" class="section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle"><span class="lang-en">Meet The Lovely Couple</span><span class="lang-gu">નવદંપતી પરિચય</span></span>
+        <h2 class="section-title"><span class="lang-en">The Groom &amp; Bride</span><span class="lang-gu">વરરાજા અને કન્યા</span></h2>
+        <div class="title-ornament">
+          <span>❖</span>
+        </div>
+      </div>
+
+      <div class="couple-grid">
+        <!-- Groom Card -->
+        <div class="couple-card">
+          <div class="couple-photo-wrap">
+            <img src="assets/images/couple-4.jpg" alt="Jigo - The Groom" class="couple-photo-img">
+          </div>
+          <span class="couple-role"><span class="lang-en">The Groom</span><span class="lang-gu">વરરાજા</span></span>
+          <h3 class="couple-name"><span class="lang-en">Jigo</span><span class="lang-gu">જીગો</span></h3>
+          <p class="couple-desc">
+            <span class="lang-en">Son of the esteemed Ahir family of Devbhumi Dwarka. Ready to begin this divine new chapter filled with love, tradition, and lifelong companionship.</span>
+            <span class="lang-gu">દેવભૂમિ દ્વારકા ના આહીર પરિવારના આંગણે અવતરેલ વરરાજા જીગો. સ્નેહ અને વડિલોના આશીર્વાદ સાથે જીવનના નવા મંગલ પર્વની શરૂઆત કરી રહ્યા છે.</span>
+          </p>
+          <span class="couple-badge-tag"><i class="fas fa-crown"></i> <span class="lang-en">Groom</span><span class="lang-gu">વરરાજા</span></span>
+        </div>
+
+        <!-- Center Divider Icon -->
+        <div class="couple-divider-center">
+          <div class="couple-heart-icon">
+            <i class="fas fa-ring"></i>
+          </div>
+          <div style="width: 1px; height: 70px; background: var(--color-gold);"></div>
+        </div>
+
+        <!-- Bride Card -->
+        <div class="couple-card">
+          <div class="couple-photo-wrap">
+            <img src="assets/images/couple-5.jpg" alt="Seju - The Bride" class="couple-photo-img">
+          </div>
+          <span class="couple-role"><span class="lang-en">The Bride</span><span class="lang-gu">કન્યા / વધૂ</span></span>
+          <h3 class="couple-name"><span class="lang-en">Seju</span><span class="lang-gu">સેજુ</span></h3>
+          <p class="couple-desc">
+            <span class="lang-en">Daughter of the beloved family, stepping into her new world with grace, boundless joy, and the sacred blessings of elders and Dwarkadhish.</span>
+            <span class="lang-gu">વડિલોના પવિત્ર આશીર્વાદ અને સંસ્કારો સાથે નવજીવનમાં પ્રવેશી રહેલ કન્યા સેજુ.</span>
+          </p>
+          <span class="couple-badge-tag"><i class="fas fa-sparkles"></i> <span class="lang-en">Bride</span><span class="lang-gu">કન્યા / વધૂ</span></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3-Day Wedding Events Schedule -->
+  <section id="schedule" class="section section-alt">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle"><span class="lang-en">Festive Celebrations</span><span class="lang-gu">ત્રિ-દિવસીય ઉત્સવ</span></span>
+        <h2 class="section-title"><span class="lang-en">Wedding Itinerary</span><span class="lang-gu">શુભ લગ્ન પ્રસંગ કાર્યક્રમ</span></h2>
+        <div class="title-ornament">
+          <span>❖</span>
+        </div>
+      </div>
+
+      <div class="events-timeline">
+        
+        <!-- Day 1: Sagai Ceremony -->
+        <div class="event-day-card">
+          <div class="event-day-badge">
+            <span class="event-day-num"><span class="lang-en">Day 01</span><span class="lang-gu">દિવસ ૦૧</span></span>
+            <div class="event-date-large">08</div>
+            <span class="event-month-year"><span class="lang-en">Dec 2026</span><span class="lang-gu">ડિસે ૨૦૨૬</span></span>
+          </div>
+          <div class="event-content-body">
+            <div class="event-header-row">
+              <div>
+                <h3 class="event-title"><span class="lang-en">Sagai Ceremony</span><span class="lang-gu">શુભ સગાઈ સમારોહ (રીંગ સેરેમની)</span></h3>
+              </div>
+              <span class="event-time-pill">
+                <i class="fas fa-moon"></i> <span class="lang-en">Evening Auspicious Time</span><span class="lang-gu">સાંજના શુભ મુહૂર્તે</span>
+              </span>
+            </div>
+            <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+              <span class="lang-en">The auspicious beginning of our wedding festivities with traditional exchange of rings, family blessings, and melodious folk celebrations.</span>
+              <span class="lang-gu">પરંપરાગત રીંગ સેરેમની, કુટુંબ પરિવારના આશીર્વાદ અને મધુર રાસ ગરબા સાથે લગ્ન ઉત્સવનો શુભારંભ.</span>
+            </p>
+            <ul class="event-rituals-list">
+              <li class="ritual-item"><i class="fas fa-check-circle"></i> <span class="lang-en">Ring Exchange</span><span class="lang-gu">સગાઈ મુહૂર્ત &amp; ગોળ ધાણા</span></li>
+              <li class="ritual-item"><i class="fas fa-check-circle"></i> <span class="lang-en">Family Blessings &amp; Gor Dhana</span><span class="lang-gu">સ્નેહીજનોના આશીર્વાદ</span></li>
+              <li class="ritual-item"><i class="fas fa-check-circle"></i> <span class="lang-en">Traditional Ras Garba</span><span class="lang-gu">ભવ્ય રાસ ગરબા રમઝટ</span></li>
+            </ul>
+            <div class="event-location-box">
+              <div class="loc-text">
+                <strong><i class="fas fa-map-marker-alt" style="color: var(--color-primary);"></i> <span class="lang-en">Sanosari Ahir Samaj</span><span class="lang-gu">સણોસરી આહીર સમાજવાડી</span></strong>
+                <span>Taluka: Kalyanpur, Dist: Devbhumi Dwarka - 361320</span>
+              </div>
+              <a href="#venues" class="btn-sm-map"><i class="fas fa-location-arrow"></i> <span class="lang-en">View Map</span><span class="lang-gu">મેપ જુઓ</span></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 2: Mandap Muhurt & Preetibhojan (Dinner) -->
+        <div class="event-day-card">
+          <div class="event-day-badge">
+            <span class="event-day-num"><span class="lang-en">Day 02</span><span class="lang-gu">દિવસ ૦૨</span></span>
+            <div class="event-date-large">09</div>
+            <span class="event-month-year"><span class="lang-en">Dec 2026</span><span class="lang-gu">ડિસે ૨૦૨૬</span></span>
+          </div>
+          <div class="event-content-body">
+            <div class="event-header-row">
+              <div>
+                <h3 class="event-title"><span class="lang-en">Mandap Muhurt &amp; Royal Dinner</span><span class="lang-gu">માંડવા મુહૂર્ત અને ભવ્ય પ્રીતિભોજન</span></h3>
+              </div>
+              <span class="event-time-pill">
+                <i class="fas fa-utensils"></i> <span class="lang-en">Dinner at 9:00 PM Onwards</span><span class="lang-gu">રાત્રે ૯:૦૦ કલાકે પ્રીતિભોજન</span>
+              </span>
+            </div>
+            <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+              <span class="lang-en">Sacred Mandap erection rituals, Ganesh Sthapana, turmeric haldi blessings, followed by an elaborate festive royal dinner for all invited guests.</span>
+              <span class="lang-gu">ગણેશ સ્થાપના, માંડવા મુહૂર્ત પૂજન અને પવિત્ર હળદર રસમ બાદ સર્વે સ્નેહીજનો માટે ભવ્ય પ્રીતિભોજન.</span>
+            </p>
+            <ul class="event-rituals-list">
+              <li class="ritual-item"><i class="fas fa-check-circle"></i> <span class="lang-en">Ganesh Sthapana &amp; Pujan</span><span class="lang-gu">ગણેશ સ્થાપના પૂજન</span></li>
+              <li class="ritual-item"><i class="fas fa-check-circle"></i> <span class="lang-en">Mandap Muhurt Rasam</span><span class="lang-gu">માંડવા મુહૂર્ત રસમ</span></li>
+              <li class="ritual-item"><i class="fas fa-check-circle"></i> <span class="lang-en">Royal Preetibhojan (Dinner @ 9:00 PM)</span><span class="lang-gu">રાજશાહી પ્રીતિભોજન (રાત્રે ૯:૦૦)</span></li>
+              <li class="ritual-item"><i class="fas fa-check-circle"></i> <span class="lang-en">Musical Night &amp; Dhol Beats</span><span class="lang-gu">સંગીત સંધ્યા અને ઢોલ ધમાકા</span></li>
+            </ul>
+            <div class="event-location-box">
+              <div class="loc-text">
+                <strong><i class="fas fa-map-marker-alt" style="color: var(--color-primary);"></i> <span class="lang-en">Sanosari Ahir Samaj</span><span class="lang-gu">સણોસરી આહીર સમાજવાડી</span></strong>
+                <span>Taluka: Kalyanpur, Dist: Devbhumi Dwarka - 361320</span>
+              </div>
+              <a href="#venues" class="btn-sm-map"><i class="fas fa-location-arrow"></i> <span class="lang-en">View Map</span><span class="lang-gu">મેપ જુઓ</span></a>
+            </div>
+          </div>
+        </div>
+
+        <!-- Day 3: Grand Wedding Ceremony (Hast Melap) -->
+        <div class="event-day-card" style="border: 2px solid var(--color-gold);">
+          <div class="event-day-badge" style="background: var(--color-gold-gradient); color: var(--color-primary-dark);">
+            <span class="event-day-num" style="color: var(--color-primary-dark);"><span class="lang-en">Day 03</span><span class="lang-gu">મુખ્ય દિવસ</span></span>
+            <div class="event-date-large" style="color: var(--color-primary-dark);">10</div>
+            <span class="event-month-year" style="color: var(--color-primary-dark); font-weight: 700;"><span class="lang-en">Dec 2026</span><span class="lang-gu">ડિસે ૨૦૨૬</span></span>
+          </div>
+          <div class="event-content-body">
+            <div class="event-header-row">
+              <div>
+                <h3 class="event-title"><span class="lang-en">Grand Wedding Ceremony (Lagna)</span><span class="lang-gu">શુભ લગ્ન સમારોહ (હસ્તમેળાપ &amp; મંગળ ફેરા)</span></h3>
+              </div>
+              <span class="event-time-pill" style="background: rgba(197, 155, 39, 0.15); border-color: var(--color-gold);">
+                <i class="fas fa-sun"></i> <span class="lang-en">Auspicious Lagna Muhurat</span><span class="lang-gu">શુભ લગ્ન મુહૂર્તે</span>
+              </span>
+            </div>
+            <p style="color: var(--color-text-muted); font-size: 0.95rem;">
+              The grand wedding day! Welcoming the royal Barat (Jaan), sacred Vedic wedding vows, Hast Melap, Saptapadi around the holy fire, and Kanyadaan.
+            </p>
+            <ul class="event-rituals-list">
+              <li class="ritual-item"><i class="fas fa-star" style="color: var(--color-gold);"></i> Jaan Prasthan &amp; Swagat</li>
+              <li class="ritual-item"><i class="fas fa-star" style="color: var(--color-gold);"></i> Jaimala &amp; Hast Melap</li>
+              <li class="ritual-item"><i class="fas fa-star" style="color: var(--color-gold);"></i> Sacred Saptapadi (Phera)</li>
+              <li class="ritual-item"><i class="fas fa-star" style="color: var(--color-gold);"></i> Kanyadaan &amp; Mangal Ashirwad</li>
+            </ul>
+            <div class="event-location-box" style="background: rgba(243, 229, 171, 0.2); border-left-color: var(--color-primary);">
+              <div class="loc-text">
+                <strong><i class="fas fa-map-marked-alt" style="color: var(--color-primary);"></i> GANESHGADH AHIR SAMAJ</strong>
+                <span>Taluka: Kalyanpur, Dist: Devbhumi Dwarka, Gujarat, India - 361320</span>
+              </div>
+              <a href="https://maps.google.com/?q=Ganeshgadh+Ahir+Samaj+Kalyanpur+Devbhumi+Dwarka" target="_blank" class="btn-sm-map" style="background: var(--color-gold-dark);"><i class="fas fa-directions"></i> Get Directions</a>
+            </div>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Star Performers & Royal Event Partners Section (Sequential Uploaded Photos) -->
+  <section id="performers" class="section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle"><span class="lang-en">Grand Musical &amp; Event Artists</span><span class="lang-gu">ભવ્ય સંગીત અને સેવા સહયોગીઓ</span></span>
+        <h2 class="section-title"><span class="lang-en">Star Performers &amp; Partners</span><span class="lang-gu">સ્ટાર કલાકારો અને સહયોગીઓ</span></h2>
+        <div class="title-ornament">
+          <span>❖</span>
+        </div>
+      </div>
+
+      <div class="performers-grid">
+        
+        <!-- Performer 1: Singer Vanita Patel (Photo 1) -->
+        <div class="performer-card">
+          <div>
+            <div class="performer-avatar-wrap">
+              <div class="performer-avatar-inner">
+                <img src="assets/images/performer-1-vanita-patel.jpg" alt="Singer Vanita Patel">
+              </div>
+              <div class="performer-verified-badge" title="Renowned Singer"><i class="fas fa-check"></i></div>
+            </div>
+            <span class="performer-role-tag"><span class="lang-en">Singer</span><span class="lang-gu">સુપ્રસિદ્ધ લોક ગાયિકા</span></span>
+            <h3 class="performer-name">Vanita Patel</h3>
+            <div class="performer-nickname-badge">
+              <i class="fas fa-microphone-alt"></i> THE VOICE OF VAAGAD (વાગડ નું ઘરેણું)
+            </div>
+            <p class="performer-desc">
+              <span class="lang-en">Renowned Gujarati folk vocalist, famously honored as <strong>THE VOICE OF VAAGAD</strong>, performing soulful traditional wedding songs and Ras Garba.</span>
+              <span class="lang-gu">ગુજરાતના સુપ્રસિદ્ધ લોક ગાયિકા <strong>THE VOICE OF VAAGAD (વાગડ નું ઘરેણું)</strong>, પોતાના મધુર અને ભવ્ય સ્વરે લગ્નગીતો તથા રાસ ગરબા ની રમઝટ બોલાવશે.</span>
+            </p>
+            <a href="https://www.instagram.com/vanita_patel_live/?hl=en" target="_blank" rel="noopener noreferrer" class="performer-insta-btn">
+              <i class="fab fa-instagram"></i> Instagram Profile
+            </a>
+          </div>
+        </div>
+
+        <!-- Performer 2: Devin Odedra (Photo 2) -->
+        <div class="performer-card">
+          <div>
+            <div class="performer-avatar-wrap">
+              <div class="performer-avatar-inner">
+                <img src="assets/images/performer-2-devin-odedra.jpg" alt="Devin Odedra">
+              </div>
+              <div class="performer-verified-badge" title="Acclaimed Folk Artist"><i class="fas fa-check"></i></div>
+            </div>
+            <span class="performer-role-tag"><span class="lang-en">Folk Artist</span><span class="lang-gu">લોક ગાયક</span></span>
+            <h3 class="performer-name">Devin Odedra</h3>
+            <div class="performer-nickname-badge">
+              <i class="fas fa-music"></i> બરડા નું ઘરેણું
+            </div>
+            <p class="performer-desc">
+              <span class="lang-en">Celebrated folk singer popularly known as <strong>બરડા નું ઘરેણું</strong>, elevating the evening with powerful Saurashtra folk melodies.</span>
+              <span class="lang-gu">સૌરાષ્ટ્રના લોકપ્રિય ગાયક <strong>બરડા નું ઘરેણું</strong>, પોતાના દમદાર સાહિત્યિક અને લોક સંગીતથી રાસ ગરબા ને દિવ્ય બનાવશે.</span>
+            </p>
+            <a href="https://www.instagram.com/devin_odedra_official/?hl=en" target="_blank" rel="noopener noreferrer" class="performer-insta-btn">
+              <i class="fab fa-instagram"></i> Instagram Profile
+            </a>
+          </div>
+        </div>
+
+        <!-- Performer 3: Dholi Fardin Khumbhiya & Team (Photo 3) -->
+        <div class="performer-card">
+          <div>
+            <div class="performer-avatar-wrap">
+              <div class="performer-avatar-inner">
+                <img src="assets/images/performer-3-fardin-khumbhiya.jpg" alt="Fardin Khumbhiya Dhol Team">
+              </div>
+              <div class="performer-verified-badge" title="Master Dhol Group"><i class="fas fa-check"></i></div>
+            </div>
+            <span class="performer-role-tag"><span class="lang-en">Dholi &amp; Rhythm Beats</span><span class="lang-gu">ઢોલી અને રાયધમ બીટ્સ</span></span>
+            <h3 class="performer-name">Fardin Khumbhiya &amp; Team</h3>
+            <span class="performer-english-subtitle">Sa Re Ga Ma Pa Fame</span>
+            <p class="performer-desc">
+              <span class="lang-en">Master live rhythm and dynamic royal dhol beats by Sa Re Ga Ma Pa fame Fardin Khumbhiya and his musical troupe for an electrifying entrance.</span>
+              <span class="lang-gu">સા રે ગા મા પા ફેમ ફર્દિન કુંભીયા અને તેમની ટીમ દ્વારા શાહી ઢોલ ના તાલ અને ધમાકેદાર સંગીત રજૂઆત.</span>
+            </p>
+            <a href="https://www-fallback.instagram.com/fardin_khumbhiya__official/" target="_blank" rel="noopener noreferrer" class="performer-insta-btn">
+              <i class="fab fa-instagram"></i> Instagram Profile
+            </a>
+          </div>
+        </div>
+
+        <!-- Partner 4: Cameraman Dwarkesh Film Lalpur (Photo 5 - Swapped to 4th) -->
+        <div class="performer-card">
+          <div>
+            <div class="performer-avatar-wrap">
+              <div class="performer-avatar-inner">
+                <img src="assets/images/partner-5-dwarkesh-films.jpg" alt="Dwarkesh Film Lalpur">
+              </div>
+              <div class="performer-verified-badge" title="Master Cinematographer"><i class="fas fa-check"></i></div>
+            </div>
+            <span class="performer-role-tag"><span class="lang-en">Cinematography &amp; Photography</span><span class="lang-gu">સિનેમેટોગ્રાફી અને ફોટોગ્રાફી</span></span>
+            <h3 class="performer-name">Dwarkesh Film Lalpur</h3>
+            <span class="performer-english-subtitle">Jaggi Dangar</span>
+            <p class="performer-desc">
+              <span class="lang-en">Premium 4K wedding films, pre-wedding cinematography, drone coverage, and candid wedding photography led by Jaggi Dangar.</span>
+              <span class="lang-gu">જગી ડાંગર દ્વારા લગ્ન પ્રસંગનું રોયલ 4K વિડિયોગ્રાફી, શૂટિંગ તથા ડ્રોન કવરેજ.</span>
+            </p>
+            <a href="https://www.instagram.com/dwarkesh_films/" target="_blank" rel="noopener noreferrer" class="performer-insta-btn">
+              <i class="fab fa-instagram"></i> Instagram Profile
+            </a>
+          </div>
+        </div>
+
+        <!-- Partner 5: Mandap by Radhe Wedding (Photo 4 - Swapped to 5th) -->
+        <div class="performer-card">
+          <div>
+            <div class="performer-avatar-wrap">
+              <div class="performer-avatar-inner">
+                <img src="assets/images/partner-4-radhe-wedding.jpg" alt="Radhe Wedding Mandap">
+              </div>
+              <div class="performer-verified-badge" title="Luxury Decorator"><i class="fas fa-check"></i></div>
+            </div>
+            <span class="performer-role-tag"><span class="lang-en">Mandap &amp; Decor</span><span class="lang-gu">મંડપ અને રોયલ ડેકોરેશન</span></span>
+            <h3 class="performer-name">Radhe Wedding</h3>
+            <span class="performer-english-subtitle">Rohit Nandaniya</span>
+            <p class="performer-desc">
+              <span class="lang-en">Luxury wedding mandap architecture, floral stage styling, royal lighting concepts, and grand event atmosphere.</span>
+              <span class="lang-gu">રોહિત નંદાણીયા દ્વારા નિર્મિત ભવ્ય રાજાશાહી લગ્ન મંડપ, પુષ્પ શણગાર અને લાઈટિંગ આયોજન.</span>
+            </p>
+            <a href="https://www.instagram.com/radhe_wedding/" target="_blank" rel="noopener noreferrer" class="performer-insta-btn">
+              <i class="fab fa-instagram"></i> Instagram Profile
+            </a>
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Photo Gallery Section -->
+  <section id="gallery" class="section section-alt">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle"><span class="lang-en">Moments Captured In Time</span><span class="lang-gu">યાદગાર ક્ષણો</span></span>
+        <h2 class="section-title"><span class="lang-en">Couple Photo Gallery</span><span class="lang-gu">યાદગાર ક્ષણો ની ઝાંખી</span></h2>
+        <div class="title-ornament">
+          <span>❖</span>
+        </div>
+      </div>
+
+      <!-- Filter Tabs -->
+      <div class="gallery-filter-nav">
+        <button class="gallery-tab-btn active" data-filter="all"><span class="lang-en">All Photos</span><span class="lang-gu">બધા ફોટા</span></button>
+        <button class="gallery-tab-btn" data-filter="portraits"><span class="lang-en">Couple Portraits</span><span class="lang-gu">નવદંપતી તસવીરો</span></button>
+        <button class="gallery-tab-btn" data-filter="moments"><span class="lang-en">Special Moments</span><span class="lang-gu">ખાસ પળો</span></button>
+      </div>
+
+      <!-- Gallery Grid with User Photos -->
+      <div class="gallery-grid">
+        
+        <div class="gallery-item" data-category="portraits" data-caption="Jigo & Seju - Together in Love & Harmony">
+          <img src="assets/images/couple-1.jpg" alt="Jigo & Seju Portrait" loading="lazy">
+          <div class="gallery-overlay">
+            <h4>Jigo &amp; Seju</h4>
+            <p>Cherished Moments • 2026</p>
+          </div>
+          <div class="gallery-zoom-btn"><i class="fas fa-expand-alt"></i></div>
+        </div>
+
+        <div class="gallery-item" data-category="portraits" data-caption="Jigo & Seju - Smiles for a Lifetime">
+          <img src="assets/images/couple-2.jpg" alt="Jigo & Seju Joyful Moment" loading="lazy">
+          <div class="gallery-overlay">
+            <h4>Pure Happiness</h4>
+            <p>Together Forever</p>
+          </div>
+          <div class="gallery-zoom-btn"><i class="fas fa-expand-alt"></i></div>
+        </div>
+
+        <div class="gallery-item" data-category="moments" data-caption="Jigo & Seju - The Promise of Forever">
+          <img src="assets/images/couple-3.jpg" alt="Jigo & Seju Romance" loading="lazy">
+          <div class="gallery-overlay">
+            <h4>Unspoken Bond</h4>
+            <p>Looking Forward with Love</p>
+          </div>
+          <div class="gallery-zoom-btn"><i class="fas fa-expand-alt"></i></div>
+        </div>
+
+        <div class="gallery-item" data-category="portraits" data-caption="Jigo & Seju - Traditional Elegance">
+          <img src="assets/images/couple-4.jpg" alt="Jigo & Seju Traditional Look" loading="lazy">
+          <div class="gallery-overlay">
+            <h4>Traditional Elegance</h4>
+            <p>Festive Attire</p>
+          </div>
+          <div class="gallery-zoom-btn"><i class="fas fa-expand-alt"></i></div>
+        </div>
+
+        <div class="gallery-item" data-category="moments" data-caption="Jigo & Seju - Hand in Hand, Step by Step">
+          <img src="assets/images/couple-5.jpg" alt="Jigo & Seju Holding Hands" loading="lazy">
+          <div class="gallery-overlay">
+            <h4>Hand in Hand</h4>
+            <p>Our Journey Begins</p>
+          </div>
+          <div class="gallery-zoom-btn"><i class="fas fa-expand-alt"></i></div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Pre-Wedding Video Section (Teaser Placeholder) -->
+  <section id="video-teaser" class="section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle"><span class="lang-en">Cinematic Trailer</span><span class="lang-gu">સિનેમેટિક ટ્રેલર</span></span>
+        <h2 class="section-title"><span class="lang-en">Pre-Wedding Film</span><span class="lang-gu">પ્રી-વેડિંગ ફિલ્મ ટીઝર</span></h2>
+        <div class="title-ornament">
+          <span>❖</span>
+        </div>
+      </div>
+
+      <div class="video-teaser-card">
+        <img src="assets/images/couple-3.jpg" alt="Pre-Wedding Film Poster" class="video-poster-img">
+        <div class="video-teaser-overlay">
+          <div class="video-play-pulse" title="Play Film Teaser">
+            <i class="fas fa-play" style="margin-left: 4px;"></i>
+          </div>
+          <h3 class="video-title"><span class="lang-en">The Royal Wedding Film Teaser</span><span class="lang-gu">ધ રોયલ વેડિંગ ફિલ્મ ટીઝર</span></h3>
+          <p style="color: var(--color-gold-light); font-size: 1.05rem; margin-bottom: 14px;">
+            <span class="lang-en">Directed by Dwarkesh Film Lalpur (Jaggi Dangar)</span><span class="lang-gu">દિગ્દર્શન: દ્વારકેશ ફિલ્મ લાલપુર (જગી ડાંગર)</span>
+          </p>
+          <span class="video-status-badge">
+            <i class="fas fa-film"></i> <span class="lang-en">Official Pre-Wedding Shoot In Progress • Releasing Soon</span><span class="lang-gu">પ્રી-વેડિંગ શૂટ ચાલુ છે • ટૂંક સમયમાં રિલીઝ થશે</span>
+          </span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Venues & Google Maps Section -->
+  <section id="venues" class="section section-alt">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle"><span class="lang-en">Reach The Festivities</span><span class="lang-gu">લગ્ન સ્થળ અને મેપ માર્ગદર્શન</span></span>
+        <h2 class="section-title"><span class="lang-en">Locations &amp; Directions</span><span class="lang-gu">સ્થળ અને ગૂગલ મેપ માર્ગદર્શન</span></h2>
+        <div class="title-ornament">
+          <span>❖</span>
+        </div>
+      </div>
+
+      <!-- Venue Tabs -->
+      <div class="venues-tabs">
+        <button class="venue-tab-btn active" data-venue="sanosari">
+          <i class="fas fa-ring"></i> <span class="lang-en">Venue 1: Sanosari Ahir Samaj (Day 1 &amp; 2)</span><span class="lang-gu">સ્થળ ૧: સણોસરી આહીર સમાજવાડી (દિવસ ૧ &amp; ૨)</span>
+        </button>
+        <button class="venue-tab-btn" data-venue="ganeshgadh">
+          <i class="fas fa-landmark"></i> <span class="lang-en">Venue 2: Ganeshgadh Ahir Samaj (Day 3 Wedding)</span><span class="lang-gu">સ્થળ ૨: ગણેશગઢ આહીર સમાજવાડી (મુખ્ય લગ્ન સ્થળ)</span>
+        </button>
+      </div>
+
+      <!-- Venue 1: Sanosari Ahir Samaj Display -->
+      <div class="venue-card-display active" id="venue-sanosari">
+        <div class="venue-info-pane">
+          <div>
+            <span class="venue-badge-pill"><span class="lang-en">Day 1 &amp; Day 2 Festivities</span><span class="lang-gu">દિવસ ૧ અને ૨ ના પ્રસંગો</span></span>
+            <h3 class="venue-name">Sanosari Ahir Samaj</h3>
+            <p class="venue-name-guj">સણોસરી આહીર સમાજવાડી</p>
+            
+            <ul class="venue-details-list">
+              <li class="venue-detail-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                  <strong>Address:</strong>
+                  <span>Sanosari Ahir Samaj, Taluka: Kalyanpur, Dist: Devbhumi Dwarka, Gujarat - 361320</span>
+                </div>
+              </li>
+              <li class="venue-detail-item">
+                <i class="fas fa-calendar-check"></i>
+                <div>
+                  <strong>Ceremonies Hosted:</strong>
+                  <span>8th Dec: Sagai (Evening) | 9th Dec: Mandap Muhurt &amp; Dinner (9:00 PM)</span>
+                </div>
+              </li>
+              <li class="venue-detail-item">
+                <i class="fas fa-phone-alt"></i>
+                <div>
+                  <strong>Help &amp; Assistance:</strong>
+                  <span>Ahir Samaj Committee Kalyanpur</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="https://maps.google.com/?q=Sanosari+Kalyanpur+Devbhumi+Dwarka+361320" target="_blank" class="btn btn-primary">
+              <i class="fas fa-directions"></i> <span class="lang-en">Get Directions on Google Maps</span><span class="lang-gu">ગૂગલ મેપ દિશા જુઓ</span>
+            </a>
+            <button class="btn btn-outline btn-whatsapp-share">
+              <i class="fab fa-whatsapp"></i> <span class="lang-en">Share Venue</span><span class="lang-gu">સ્થળ શેર કરો</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="venue-map-pane">
+          <iframe 
+            src="https://maps.google.com/maps?q=Sanosari,Kalyanpur,Devbhumi+Dwarka,Gujarat&t=&z=13&ie=UTF8&iwloc=&output=embed" 
+            loading="lazy" 
+            title="Google Map Sanosari Ahir Samaj">
+          </iframe>
+        </div>
+      </div>
+
+      <!-- Venue 2: Ganeshgadh Ahir Samaj Display -->
+      <div class="venue-card-display" id="venue-ganeshgadh">
+        <div class="venue-info-pane">
+          <div>
+            <span class="venue-badge-pill" style="background: rgba(197, 155, 39, 0.2); color: var(--color-primary-dark);"><span class="lang-en">Day 3: Grand Wedding Day</span><span class="lang-gu">દિવસ ૩: મુખ્ય લગ્ન દિવસ</span></span>
+            <h3 class="venue-name">Ganeshgadh Ahir Samaj</h3>
+            <p class="venue-name-guj">ગણેશગઢ આહીર સમાજવાડી (મુખ્ય લગ્ન સ્થળ)</p>
+            
+            <ul class="venue-details-list">
+              <li class="venue-detail-item">
+                <i class="fas fa-map-marker-alt"></i>
+                <div>
+                  <strong>Address:</strong>
+                  <span>Ganeshgadh Ahir Samaj, Taluka: Kalyanpur, Dist: Devbhumi Dwarka, Gujarat, India - 361320</span>
+                </div>
+              </li>
+              <li class="venue-detail-item">
+                <i class="fas fa-calendar-check"></i>
+                <div>
+                  <strong>Ceremonies Hosted:</strong>
+                  <span>10th Dec 2026: Grand Wedding Ceremony, Hast Melap &amp; Saptapadi</span>
+                </div>
+              </li>
+              <li class="venue-detail-item">
+                <i class="fas fa-star" style="color: var(--color-gold);"></i>
+                <div>
+                  <strong>Highlights:</strong>
+                  <span>Royal Mandap Decor by Radhe Wedding, Live Folk by Vanita Patel &amp; Devin Odedra</span>
+                </div>
+              </li>
+            </ul>
+          </div>
+
+          <div style="display: flex; gap: 12px; flex-wrap: wrap;">
+            <a href="https://maps.google.com/?q=Ganeshgadh+Kalyanpur+Devbhumi+Dwarka+361320" target="_blank" class="btn btn-primary">
+              <i class="fas fa-directions"></i> <span class="lang-en">Get Directions on Google Maps</span><span class="lang-gu">ગૂગલ મેપ દિશા જુઓ</span>
+            </a>
+            <button class="btn btn-outline btn-whatsapp-share">
+              <i class="fab fa-whatsapp"></i> <span class="lang-en">Share Venue</span><span class="lang-gu">સ્થળ શેર કરો</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="venue-map-pane">
+          <iframe 
+            src="https://maps.google.com/maps?q=Ganeshgadh,Kalyanpur,Devbhumi+Dwarka,Gujarat&t=&z=13&ie=UTF8&iwloc=&output=embed" 
+            loading="lazy" 
+            title="Google Map Ganeshgadh Ahir Samaj">
+          </iframe>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Interactive RSVP & Live Wishes Board Section -->
+  <section id="rsvp" class="section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle"><span class="lang-en">Be Our Honored Guest</span><span class="lang-gu">પધારો અને આશીર્વાદ આપો</span></span>
+        <h2 class="section-title"><span class="lang-en">RSVP &amp; Blessings Board</span><span class="lang-gu">પધારો અને શુભાશિષ પાઠવો</span></h2>
+        <div class="title-ornament">
+          <span>❖</span>
+        </div>
+      </div>
+
+      <div class="rsvp-wishes-grid">
+        
+        <!-- Left: RSVP Form -->
+        <div class="rsvp-form-card">
+          <h3 style="font-family: var(--font-serif-display); font-size: 1.8rem; color: var(--color-primary-dark); margin-bottom: 20px;">
+            <span class="lang-en">Confirm Your Presence</span><span class="lang-gu">આપની ઉપસ્થિતિ નોંધાવો</span>
+          </h3>
+
+          <div id="rsvp-success-alert" style="display: none; background: #e8f5e9; color: #2e7d32; padding: 14px 18px; border-radius: var(--radius-sm); border: 1px solid #a5d6a7; margin-bottom: 20px; font-weight: 600;">
+            <i class="fas fa-check-circle"></i> <span class="lang-en">Thank you! Your blessings &amp; RSVP have been recorded joyfully.</span><span class="lang-gu">આભાર! આપના શુભ આશીર્વાદ અને નિમંત્રણ સ્વીકાર નોંધાઈ ગયા છે.</span>
+          </div>
+
+          <form id="wedding-rsvp-form">
+            <div class="form-group">
+              <label for="rsvp-name" class="form-label"><span class="lang-en">Your Full Name</span><span class="lang-gu">આપનું શુભ નામ</span> *</label>
+              <input type="text" id="rsvp-name" class="form-control" placeholder="e.g. Ramesh Patel / Ahir Family" required>
+            </div>
+
+            <div class="form-group">
+              <label for="rsvp-phone" class="form-label"><span class="lang-en">Phone / WhatsApp Number</span><span class="lang-gu">મોબાઈલ નંબર</span> *</label>
+              <input type="tel" id="rsvp-phone" class="form-control" placeholder="e.g. +91 98765 43210" required>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label"><span class="lang-en">Which Events Will You Attend?</span><span class="lang-gu">ઉપસ્થિત પ્રસંગો</span></label>
+              <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 6px;">
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer;">
+                  <input type="checkbox" name="attending_events" value="Day 1: Sagai (8 Dec)" checked>
+                  <span><span class="lang-en">8 Dec: Sagai Ceremony (Sanosari Ahir Samaj)</span><span class="lang-gu">૮ ડિસે: સગાઈ સમારોહ (સણોસરી આહીર સમાજ)</span></span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer;">
+                  <input type="checkbox" name="attending_events" value="Day 2: Mandap & Dinner (9 Dec)" checked>
+                  <span><span class="lang-en">9 Dec: Mandap Muhurt &amp; Royal Dinner (Sanosari Ahir Samaj)</span><span class="lang-gu">૯ ડિસે: માંડવા મુહૂર્ત &amp; રાત્રિ પ્રીતિભોજન (સણોસરી)</span></span>
+                </label>
+                <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer;">
+                  <input type="checkbox" name="attending_events" value="Day 3: Wedding Ceremony (10 Dec)" checked>
+                  <span><span class="lang-en">10 Dec: Grand Wedding Ceremony (Ganeshgadh Ahir Samaj)</span><span class="lang-gu">૧૦ ડિસે: મુખ્ય લગ્ન સમારોહ (ગણેશગઢ આહીર સમાજ)</span></span>
+                </label>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label for="rsvp-guests" class="form-label"><span class="lang-en">Total Number of Guests</span><span class="lang-gu">કુલ સભ્યો</span></label>
+              <select id="rsvp-guests" class="form-control">
+                <option value="1">1 Person</option>
+                <option value="2">2 Persons</option>
+                <option value="3">3 Persons</option>
+                <option value="4">4 Persons</option>
+                <option value="5+">Family (5+ Persons)</option>
+              </select>
+            </div>
+
+            <div class="form-group">
+              <label for="rsvp-message" class="form-label"><span class="lang-en">Your Blessings / Message for Jigo &amp; Seju</span><span class="lang-gu">શુભેચ્છા સંદેશ</span></label>
+              <textarea id="rsvp-message" class="form-control" rows="3" placeholder="Write your heartfelt wishes here..."></textarea>
+            </div>
+
+            <button type="submit" class="btn btn-primary" style="width: 100%;">
+              <i class="fas fa-paper-plane"></i> <span class="lang-en">Send RSVP &amp; Post Blessing</span><span class="lang-gu">મોકલો અને આશીર્વાદ આપો</span>
+            </button>
+          </form>
+        </div>
+
+        <!-- Right: Live Wishes Stream -->
+        <div class="wishes-board-card">
+          <div class="wishes-board-header">
+            <div>
+              <h3><span class="lang-en">Blessings &amp; Wishes Wall</span><span class="lang-gu">શુભેચ્છા ભીંત (Blessings Wall)</span></h3>
+              <p style="font-size: 0.95rem; font-family: var(--font-gujarati-fancy); color: var(--color-gold-dark);">સ્નેહીજનો ના અંતરના આશીર્વાદ</p>
+            </div>
+            <span style="font-size: 1.5rem; color: var(--color-gold);"><i class="fas fa-hands-praying"></i></span>
+          </div>
+
+          <div class="wishes-stream" id="wishes-stream">
+            <!-- Dynamically populated via JavaScript -->
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer Section -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-monogram">J&amp;S</div>
+      <h2 class="footer-names">Jigo &amp; Seju</h2>
+      <p class="footer-names-guj">જીગો અને સેજુ ના શુભ લગ્ન મહોત્સવ</p>
+
+      <div class="footer-shloka">
+        ॥ મંગલમ્ ભગવાન વિષ્ણુઃ, મંગલમ્ ગરૂડધ્વજઃ ।<br>
+        મંગલમ્ પુંડરીકાક્ષઃ, મંગલાય તનો હરિઃ ॥
+      </div>
+
+      <div class="footer-social-links">
+        <a href="#" class="footer-social-btn btn-reopen-envelope" title="Replay Invitation Card Animation"><i class="fas fa-envelope-open"></i></a>
+        <a href="#" class="footer-social-btn btn-whatsapp-share" title="Share on WhatsApp"><i class="fab fa-whatsapp"></i></a>
+        <a href="#hero" class="footer-social-btn btn-add-calendar" title="Save Date to Calendar"><i class="fas fa-calendar-alt"></i></a>
+        <a href="#venues" class="footer-social-btn" title="View Map Directions"><i class="fas fa-map-marked-alt"></i></a>
+      </div>
+
+      <div class="footer-bottom-bar">
+        <p>With Warm Regards: <strong>Ahir Family &amp; Friends</strong>, Kalyanpur, Devbhumi Dwarka (361320)</p>
+        <p style="margin-top: 6px; font-size: 0.78rem; opacity: 0.7;">
+          © 2026 Jigo &amp; Seju Wedding. Crafted with love &amp; divine grace.
+        </p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Ambient Shehnai Music Player -->
+  <button id="music-toggle-btn" class="floating-music-btn" title="Play Wedding Shehnai Music" aria-label="Toggle Wedding Shehnai Music">
+    <i class="fas fa-music"></i>
+  </button>
+
+  <!-- Lightbox Viewer Modal -->
+  <div id="lightbox-modal" class="lightbox-modal">
+    <div class="lightbox-content-box">
+      <span id="lightbox-close" class="lightbox-close-btn">&times;</span>
+      <button id="lightbox-prev" class="lightbox-nav-btn lightbox-prev-btn" aria-label="Previous image"><i class="fas fa-chevron-left"></i></button>
+      <img id="lightbox-img" src="" alt="Zoomed Couple Photo">
+      <button id="lightbox-next" class="lightbox-nav-btn lightbox-next-btn" aria-label="Next image"><i class="fas fa-chevron-right"></i></button>
+      <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="assets/js/app.js"></script>
+</body>
+</html>
