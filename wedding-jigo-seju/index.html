@@ -1,136 +1,542 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" data-lang="en">
 
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Jigo & Seju | Royal Wedding Invitation (જીગો & સેજુ શુભ લગ્ન)</title>
+  <title>Er. Jigar & Seju | Royal Wedding Invitation (એન્જી. જીગર & સેજુ શુભ લગ્ન)</title>
   <meta name="description"
-    content="Official Wedding Invitation of Jigo & Seju. Join us in celebrating 3 days of joyous festivities from 8th to 10th December 2026 in Devbhumi Dwarka, Gujarat.">
+    content="Official Wedding Invitation of Er. Jigar & Seju. Join us in celebrating 3 days of joyous festivities from 8th to 10th December 2026 in Devbhumi Dwarka, Gujarat.">
   <meta name="keywords"
-    content="Jigo and Seju Wedding, Ahir Samaj Wedding, Kalyanpur Dwarka, Vanita Patel, Devin Odedra, Gujarati Wedding Invitation">
+    content="Er. Jigar and Seju Wedding, Ahir Samaj Wedding, Kalyanpur Dwarka, Devin Odedra, Gujarati Wedding Invitation">
 
-  <!-- Open Graph / Social Sharing -->
-  <meta property="og:title" content="Jigo & Seju | Royal Wedding Invitation">
+
+  <meta property="og:title" content="Er. Jigar & Seju | Royal Wedding Invitation">
   <meta property="og:description"
-    content="8th, 9th & 10th December 2026 - Sanosari & Ganeshgadh Ahir Samaj, Devbhumi Dwarka. Click to view invitation details & RSVP.">
+    content="8th, 9th & 10th December 2026 - Sanosari & Ganeshgadh Ahir Samaj, Devbhumi Dwarka. Click to view invitation details.">
   <meta property="og:image" content="assets/images/couple-1.jpg">
   <meta property="og:type" content="website">
 
-  <!-- Google Fonts (Display Serif, Fancy Gujarati & Modern Sans) -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link
     href="https://fonts.googleapis.com/css2?family=Anek+Gujarati:wght@300;400;500;600;700;800&family=Cormorant+Garamond:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Great+Vibes&family=Montserrat:wght@300;400;500;600;700&family=Rasa:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Shrikhand&display=swap"
     rel="stylesheet">
 
-  <!-- Font Awesome Icons -->
+
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
     integrity="sha512-DTOQO9RWCH3ppGqcWaEA1BIZOC6xxalwEsw9c2QQeAIftl+Vegovlnee1c9QX4TctnWMn13TZye+giMm8e2LwA=="
     crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-  <!-- Main Stylesheet -->
+
   <link rel="stylesheet" href="assets/css/style.css">
+
+  <!-- GSAP (loaded before intro script) -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" crossorigin="anonymous"></script>
+
+  <!-- =====================================================================
+       CINEMATIC WEDDING INTRO — Styles
+       ===================================================================== -->
+  <style>
+    /* ================================================================
+       BASE RESET FOR INTRO ELEMENTS
+       All animated elements start hidden — GSAP controls visibility
+       ================================================================ */
+    #wedding-intro-screen {
+      position: fixed;
+      inset: 0;
+      z-index: 99999;
+      background: #0e0002;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+
+    /* Gold dust particles canvas */
+    #intro-canvas {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    /* Full-screen SVG border frame */
+    #intro-border-svg {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #intro-border-path {
+      fill: none;
+      stroke: #c59b27;
+      stroke-width: 1.5;
+      stroke-linecap: round;
+    }
+
+    /* Ornament rings — centered absolute */
+    #intro-ornament {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(500px, 82vw);
+      height: min(500px, 82vw);
+      pointer-events: none;
+      opacity: 0;
+    }
+    #intro-ornament circle, #intro-ornament line, #intro-ornament polygon {
+      transform-origin: center;
+      transform-box: fill-box;
+    }
+    /* Inner ring counter-rotates via GSAP */
+    .orn-ring-inner { transform-origin: 100px 100px; }
+
+    /* Central radial glow */
+    #intro-glow {
+      position: absolute;
+      top: 50%;
+      left: 50%;
+      transform: translate(-50%, -50%);
+      width: min(360px, 65vw);
+      height: min(360px, 65vw);
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(197,155,39,0.18) 0%, transparent 70%);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    /* Light sweep overlay */
+    #intro-light-sweep {
+      position: absolute;
+      top: -20%;
+      left: -60%;
+      width: 50%;
+      height: 140%;
+      background: linear-gradient(105deg,
+        transparent 0%,
+        rgba(255,230,130,0.08) 40%,
+        rgba(255,220,100,0.16) 50%,
+        rgba(255,230,130,0.08) 60%,
+        transparent 100%);
+      pointer-events: none;
+      opacity: 0;
+    }
+
+    /* Language select in intro */
+    #intro-lang-select {
+      margin-bottom: 24px;
+      opacity: 0;
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 6px;
+    }
+    .intro-lang-title {
+      font-size: 0.72rem;
+      color: rgba(245,230,178,0.7);
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      font-family: 'Montserrat', sans-serif;
+      margin-bottom: 2px;
+    }
+
+    /* Content wrapper */
+    #intro-content {
+      position: relative;
+      z-index: 5;
+      text-align: center;
+      padding: 10px 28px;
+      max-width: 560px;
+      width: 100%;
+    }
+
+    /* OM symbol */
+    #intro-om {
+      font-size: clamp(2rem, 5vw, 3rem);
+      color: #d4af37;
+      text-shadow: 0 0 20px rgba(212,175,55,0.9), 0 0 50px rgba(212,175,55,0.4);
+      letter-spacing: 0.15em;
+      margin-bottom: 4px;
+      opacity: 0;
+    }
+
+    /* Shloka line */
+    #intro-shloka {
+      font-family: 'Anek Gujarati', 'Rasa', serif;
+      font-size: clamp(0.7rem, 2vw, 0.95rem);
+      color: rgba(212,175,55,0.7);
+      letter-spacing: 0.06em;
+      margin-bottom: 2px;
+      opacity: 0;
+    }
+
+    /* Gold divider lines */
+    .intro-divider {
+      width: 0;
+      height: 1px;
+      background: linear-gradient(90deg, transparent, #c59b27, transparent);
+      margin: 12px auto;
+      opacity: 0;
+    }
+
+    /* Bride & groom names */
+    #intro-name-jigar {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.4rem, 7.5vw, 4.8rem);
+      color: #f5e6b2;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.6), 0 0 28px rgba(212,175,55,0.25);
+      line-height: 1;
+      display: block;
+      opacity: 0;
+    }
+    #intro-name-amp {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(1.6rem, 4vw, 2.8rem);
+      color: #d4af37;
+      text-shadow: 0 0 18px rgba(212,175,55,0.7);
+      display: block;
+      opacity: 0;
+    }
+    #intro-name-seju {
+      font-family: 'Great Vibes', cursive;
+      font-size: clamp(2.4rem, 7.5vw, 4.8rem);
+      color: #f5e6b2;
+      text-shadow: 0 4px 18px rgba(0,0,0,0.6), 0 0 28px rgba(212,175,55,0.25);
+      line-height: 1;
+      display: block;
+      opacity: 0;
+    }
+
+    /* Tagline */
+    #intro-tagline {
+      font-family: 'Montserrat', sans-serif;
+      font-size: clamp(0.58rem, 1.6vw, 0.75rem);
+      color: rgba(245,230,178,0.65);
+      letter-spacing: 0.3em;
+      text-transform: uppercase;
+      margin-top: 6px;
+      opacity: 0;
+    }
+
+    /* Date location badge */
+    #intro-date {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      background: rgba(197,155,39,0.1);
+      border: 1px solid rgba(197,155,39,0.32);
+      border-radius: 40px;
+      padding: 6px 18px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.72rem, 2vw, 0.88rem);
+      color: #f3e5ab;
+      letter-spacing: 0.08em;
+      margin-top: 14px;
+      opacity: 0;
+    }
+    #intro-date i { color: #d4af37; font-size: 0.8em; }
+
+    /* Enter button — starts invisible, GSAP reveals it */
+    #intro-enter-btn {
+      margin-top: 28px;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      padding: 14px 36px;
+      font-family: 'Cormorant Garamond', serif;
+      font-size: clamp(0.9rem, 2.5vw, 1.15rem);
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: #1a0003;
+      background: linear-gradient(135deg, #d4af37 0%, #fae69e 42%, #c59b27 72%, #997a15 100%);
+      border: none;
+      border-radius: 60px;
+      cursor: pointer;
+      position: relative;
+      overflow: hidden;
+      opacity: 0;
+      box-shadow: 0 8px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.4);
+      transition: transform 0.18s ease;
+    }
+    #intro-enter-btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(255,255,255,0.28) 0%, transparent 55%);
+      pointer-events: none;
+    }
+    #intro-enter-btn:hover  { transform: scale(1.05); }
+    #intro-enter-btn:active { transform: scale(0.96); }
+
+    /* Corner ornaments */
+    .intro-corner {
+      position: absolute;
+      width: min(110px, 14vw);
+      height: min(110px, 14vw);
+      pointer-events: none;
+      opacity: 0;
+    }
+    .intro-corner svg { width: 100%; height: 100%; }
+    .intro-corner-tl { top: 10px; left: 10px; }
+    .intro-corner-tr { top: 10px; right: 10px; transform: scaleX(-1); }
+    .intro-corner-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
+    .intro-corner-br { bottom: 10px; right: 10px; transform: scale(-1); }
+
+    /* ================================================================
+       AUDIO — always hidden
+       ================================================================ */
+    #bg-wedding-audio {
+      display: none !important;
+      visibility: hidden !important;
+      position: absolute !important;
+      width: 0 !important; height: 0 !important;
+    }
+
+    /* ================================================================
+       CUSTOM MUSIC BUTTON
+       ================================================================ */
+    #bg-music-ctrl {
+      position: fixed;
+      bottom: 24px; right: 24px;
+      z-index: 9999;
+      width: 50px; height: 50px;
+      border-radius: 50%;
+      border: 2px solid rgba(212,175,55,0.5);
+      cursor: pointer;
+      background: linear-gradient(135deg, #781324 0%, #4d0a16 100%);
+      color: #d4af37;
+      font-size: 1.15rem;
+      display: none;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.45);
+      transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.3s ease;
+      outline: none;
+    }
+    #bg-music-ctrl:hover     { transform: scale(1.13); box-shadow: 0 6px 28px rgba(0,0,0,0.5), 0 0 0 6px rgba(212,175,55,0.12); }
+    #bg-music-ctrl:focus-visible { outline: 2px solid #d4af37; outline-offset: 3px; }
+    #bg-music-ctrl.muted     { background: linear-gradient(135deg, #2a2a2a 0%, #111 100%); color: #666; border-color: rgba(255,255,255,0.1); }
+    #bg-music-ctrl::after {
+      content: attr(data-tooltip);
+      position: absolute; right: calc(100% + 10px); top: 50%;
+      transform: translateY(-50%);
+      background: rgba(30,5,5,0.92); color: #f3e5ab;
+      font-family: 'Montserrat', sans-serif; font-size: 0.7rem; letter-spacing: 0.06em;
+      white-space: nowrap; padding: 5px 10px; border-radius: 6px;
+      pointer-events: none; opacity: 0; transition: opacity 0.2s ease;
+      border: 1px solid rgba(212,175,55,0.25);
+    }
+    #bg-music-ctrl:hover::after { opacity: 1; }
+
+    /* ================================================================
+       RESPONSIVE
+       ================================================================ */
+    @media (max-width: 480px) {
+      .intro-corner          { width: 64px; height: 64px; }
+      #intro-enter-btn       { padding: 12px 26px; }
+      #bg-music-ctrl         { width: 44px; height: 44px; bottom: 16px; right: 16px; }
+      #bg-music-ctrl::after  { display: none; }
+    }
+    /* ================================================================
+       REDUCED MOTION — skip to final state
+       ================================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      #wedding-intro-screen * { animation: none !important; transition: none !important; }
+    }
+  </style>
 </head>
 
 <body>
 
-  <!-- ==========================================================================
-       Floating Top-Left Language Switcher (GUJ | ENG Toggle)
-       ========================================================================== -->
+  <!-- =====================================================================
+       CINEMATIC WEDDING INTRO — HTML
+       ===================================================================== -->
+  <div id="wedding-intro-screen" role="dialog" aria-modal="true" aria-label="Wedding Invitation Opening">
+
+    <!-- Gold dust particles -->
+    <canvas id="intro-canvas"></canvas>
+
+    <!-- Full-screen animated border frame -->
+    <svg id="intro-border-svg" viewBox="0 0 1000 600" preserveAspectRatio="none">
+      <!-- Border drawn via GSAP stroke-dashoffset -->
+      <rect id="intro-border-path" x="18" y="14" width="964" height="572" rx="4"
+            stroke="#c59b27" stroke-width="1.2" fill="none"
+            stroke-dasharray="3032" stroke-dashoffset="3032"/>
+      <!-- Inner border -->
+      <rect id="intro-border-inner" x="26" y="22" width="948" height="556" rx="2"
+            stroke="rgba(197,155,39,0.4)" stroke-width="0.6" fill="none"
+            stroke-dasharray="3000" stroke-dashoffset="3000"/>
+      <!-- Corner diamonds -->
+      <g id="intro-corner-diamonds" opacity="0">
+        <polygon points="18,14 28,14 18,24" fill="#c59b27"/>
+        <polygon points="982,14 972,14 982,24" fill="#c59b27"/>
+        <polygon points="18,586 28,586 18,576" fill="#c59b27"/>
+        <polygon points="982,586 972,586 982,576" fill="#c59b27"/>
+        <circle cx="18"  cy="14"  r="3" fill="#d4af37"/>
+        <circle cx="982" cy="14"  r="3" fill="#d4af37"/>
+        <circle cx="18"  cy="586" r="3" fill="#d4af37"/>
+        <circle cx="982" cy="586" r="3" fill="#d4af37"/>
+      </g>
+    </svg>
+
+    <!-- Central radial glow -->
+    <div id="intro-glow"></div>
+
+    <!-- Light sweep (cinematic shine) -->
+    <div id="intro-light-sweep"></div>
+
+    <!-- Central ornament SVG -->
+    <svg id="intro-ornament" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none">
+      <!-- Outer ring -->
+      <circle id="orn-r1" cx="100" cy="100" r="96" stroke="#c59b27" stroke-width="0.7"
+              opacity="0" stroke-dasharray="603" stroke-dashoffset="603"/>
+      <!-- Dashed ring -->
+      <circle id="orn-r2" cx="100" cy="100" r="78" stroke="#c59b27" stroke-width="0.45"
+              stroke-dasharray="4 5" opacity="0"/>
+      <!-- Mid ring (counter-rotates) -->
+      <circle id="orn-r3" cx="100" cy="100" r="60" stroke="#c59b27" stroke-width="0.55"
+              opacity="0" stroke-dasharray="377" stroke-dashoffset="377"/>
+      <!-- Inner ring -->
+      <circle id="orn-r4" cx="100" cy="100" r="42" stroke="rgba(197,155,39,0.5)" stroke-width="0.4"
+              stroke-dasharray="264" stroke-dashoffset="264" opacity="0"/>
+      <!-- Radial lines (8 spokes) -->
+      <g id="orn-spokes" stroke="#c59b27" stroke-width="0.4" opacity="0">
+        <line x1="100" y1="4"   x2="100" y2="196"/>
+        <line x1="4"   y1="100" x2="196" y2="100"/>
+        <line x1="29"  y1="29"  x2="171" y2="171"/>
+        <line x1="171" y1="29"  x2="29"  y2="171"/>
+      </g>
+      <!-- Diamond accents at cardinal points -->
+      <g id="orn-diamonds" opacity="0" fill="#c59b27">
+        <polygon points="100,8  104,96 100,100 96,96"/>
+        <polygon points="100,192 104,104 100,100 96,104"/>
+        <polygon points="8,100  96,104  100,100 96,96"/>
+        <polygon points="192,100 104,104 100,100 104,96"/>
+      </g>
+      <!-- Center glow dot -->
+      <circle id="orn-center" cx="100" cy="100" r="5" fill="#d4af37" opacity="0"
+              filter="url(#orn-glow-filter)"/>
+      <defs>
+        <filter id="orn-glow-filter" x="-100%" y="-100%" width="300%" height="300%">
+          <feGaussianBlur stdDeviation="4" result="blur"/>
+          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+        </filter>
+      </defs>
+    </svg>
+
+    <!-- Invitation content — each element individually animated -->
+    <div id="intro-content">
+
+      <!-- Language selector prompt (first step) -->
+      <div id="intro-lang-select">
+        <span class="intro-lang-title">
+          <span class="lang-en">Choose Language</span>
+          <span class="lang-gu">ભાષા પસંદ કરો</span>
+        </span>
+        <div class="navbar-lang-switcher" title="Toggle Language (ભાષા બદલો)">
+          <button class="lang-btn active" id="intro-btn-gu" data-lang="gu" onclick="switchLanguage('gu')">ગુજરાતી</button>
+          <span class="lang-sep">|</span>
+          <button class="lang-btn" id="intro-btn-en" data-lang="en" onclick="switchLanguage('en')">English</button>
+        </div>
+      </div>
+
+      <!-- Stage 3: Auspicious blessing -->
+      <div id="intro-om">&#x950;</div>
+      <div id="intro-shloka">
+        <span class="lang-en">॥ Om Shri Ganeshaya Namah ॥ &nbsp;&middot;&nbsp; ॥ Jai Dwarkadhish ॥</span>
+        <span class="lang-gu">॥ ૐ શ્રી ગણેશાય નમઃ ॥ &nbsp;&middot;&nbsp; ॥ જય દ્વારકાધીશ ॥</span>
+      </div>
+
+      <!-- Divider 1 -->
+      <div class="intro-divider" id="intro-div1"></div>
+
+      <!-- Stage 4: Names — each on its own line for staggered reveal -->
+      <div style="line-height:1.15; margin: 4px 0;">
+        <span id="intro-name-jigar">Jigar</span>
+        <span id="intro-name-amp">&amp;</span>
+        <span id="intro-name-seju">Seju</span>
+      </div>
+
+      <!-- Stage 5: Supporting text -->
+      <div id="intro-tagline">
+        <span class="lang-en">Royal Wedding Invitation &nbsp;&middot;&nbsp; December 2026</span>
+        <span class="lang-gu">શુભ લગ્ન આમંત્રણ &nbsp;&middot;&nbsp; ડિસેમ્બર ૨૦૨૬</span>
+      </div>
+
+      <!-- Divider 2 -->
+      <div class="intro-divider" id="intro-div2"></div>
+
+      <!-- Date / Location -->
+      <div id="intro-date">
+        <i class="fas fa-map-marker-alt" aria-hidden="true"></i>
+        <span class="lang-en">Devbhumi Dwarka, Gujarat</span>
+        <span class="lang-gu">દેવભૂમિ દ્વારકા, ગુજરાત</span>
+      </div>
+
+      <!-- Stage 6: Enter button -->
+      <br>
+      <button id="intro-enter-btn" aria-label="Open the wedding invitation">
+        <i class="fas fa-envelope-open-text" aria-hidden="true"></i>
+        <span class="lang-en">Open Invitation</span>
+        <span class="lang-gu">નિમંત્રણ પત્રિકા ખોલો</span>
+      </button>
+
+    </div>
+  </div>
+  <!-- Custom floating music control (revealed after intro exits) -->
+  <button id="bg-music-ctrl"
+          aria-label="Music playing — click to mute"
+          data-tooltip="Music On">
+    <i class="fas fa-volume-up" id="bg-music-icon"></i>
+  </button>
+
+  <!-- Audio engine: NO controls attribute, hidden via CSS -->
+  <audio id="bg-wedding-audio" src="background.mp3" loop preload="auto"></audio>
+
+
+
+  <canvas id="petals-canvas"></canvas>
+
+  <!-- Premium Floating Top-Left Language Switcher (Fixed) -->
   <div class="top-left-lang-switcher" id="top-left-lang-switcher" title="Toggle Language (ભાષા બદલો)">
     <i class="fas fa-globe" style="color: var(--color-gold);"></i>
     <button class="lang-btn active" id="btn-gu" data-lang="gu" onclick="switchLanguage('gu')">ગુજરાતી</button>
-    <span style="opacity: 0.4;">|</span>
+    <span style="opacity: 0.4; color: var(--color-gold);">|</span>
     <button class="lang-btn" id="btn-en" data-lang="en" onclick="switchLanguage('en')">English</button>
   </div>
 
-  <!-- ==========================================================================
-       1. Royal Gate & Invitation Card Unboxing Overlay
-       ========================================================================== -->
-  <div id="envelope-overlay" class="envelope-overlay">
-    <!-- Royal Palace Split Doors -->
-    <div class="royal-gate-door gate-left">
-      <div class="gate-ornament-arch"></div>
-      <div class="gate-ring-handle"></div>
-    </div>
-    <div class="royal-gate-door gate-right">
-      <div class="gate-ornament-arch"></div>
-      <div class="gate-ring-handle"></div>
-    </div>
 
-    <div class="envelope-wrapper">
-      <div class="envelope-outer">
-        <!-- 3D Top Flap -->
-        <div class="envelope-flap-top"></div>
 
-        <!-- Letter sliding out on open -->
-        <div class="envelope-letter">
-          <div class="envelope-letter-ornament">॥ ૐ શ્રી ગણેશાય નમઃ ॥</div>
-          <h2 class="envelope-letter-names">Jigo &amp; Seju</h2>
-          <div class="envelope-letter-names-guj">જીગો અને સેજુ</div>
-          <p class="envelope-letter-date">10th December 2026 • Devbhumi Dwarka</p>
-          <div style="margin-top: 10px; font-size: 0.85rem; color: var(--color-primary); font-weight: 700;">
-            <i class="fas fa-heart" style="color: var(--color-primary);"></i> <span class="lang-en">Welcome to our Royal
-              Wedding</span><span class="lang-gu">રોયલ લગ્ન ઉત્સવ માં આપનું સ્વાગત છે</span>
-          </div>
-        </div>
-
-        <!-- Golden Wax Seal / Circle Opening Button -->
-        <button id="envelope-seal-btn" class="envelope-seal-btn" title="Click to Open Wedding Invitation"
-          aria-label="Open Wedding Invitation">
-          <i class="fas fa-crown seal-icon"></i>
-          <span class="seal-text">OPEN</span>
-        </button>
-      </div>
-
-      <!-- Instruction Hint -->
-      <p class="envelope-hint-text">
-        <i class="fas fa-hand-pointer"></i>
-        <span class="lang-gu">સુવર્ણ બટન પર ક્લિક કરી રાજશાહી દરવાજા ખોલો</span>
-        <span class="lang-en">Click golden seal to open royal palace gates</span>
-      </p>
-    </div>
-  </div>
-
-  <!-- Rose Petals & Gold Dust Canvas -->
-  <canvas id="petals-canvas"></canvas>
-
-  <!-- Top Auspicious Header Banner -->
   <div class="top-shloka-bar">
     <div class="shloka-item">
       <i class="fas fa-om"></i>
       <span>॥ ૐ શ્રી ગણેશાય નમઃ ॥</span>
     </div>
     <div class="shloka-item">
-      <i class="fas fa-feather-pointed"></i>
-      <span>॥ શ્રી દ્વારકાધીશ ની અસીમ કૃપા થી ॥</span>
+      <i class="fas fa-heart"></i>
+      <span>॥ શ્રી ગાત્રાડ માતાજી નમઃ ॥</span>
     </div>
     <div class="shloka-item">
-      <i class="fas fa-ring"></i>
-      <span>॥ શુભ લગ્ન ઉત્સવ ॥</span>
+      <i class="fas fa-feather-pointed"></i>
+      <span>॥ શ્રી દ્વારકાધીશ ની અસીમ કૃપા થી ॥</span>
     </div>
   </div>
 
   <!-- Sticky Navbar -->
   <header class="site-navbar">
     <div class="container navbar-container">
-      <div style="display: flex; align-items: center;">
-        <!-- Header Language Switcher Toggle -->
-        <div class="nav-lang-toggle">
-          <button class="nav-lang-btn active" data-lang="gu" onclick="switchLanguage('gu')">ગુજ</button>
-          <button class="nav-lang-btn" data-lang="en" onclick="switchLanguage('en')">ENG</button>
+      
+      <a href="#hero" class="nav-brand">
+        <div class="brand-monogram">J&amp;S</div>
+        <div class="brand-text">
+          <span class="brand-title">Jigar &amp; Seju</span>
+          <span class="brand-date"><span class="lang-en">9 DEC 2026 • DWARKA</span><span class="lang-gu">૯ ડિસે ૨૦૨૬ • દ્વારકા</span></span>
         </div>
-
-        <a href="#hero" class="nav-brand">
-          <div class="brand-monogram">J&amp;S</div>
-          <div class="brand-text">
-            <span class="brand-title">Jigo &amp; Seju</span>
-            <span class="brand-date"><span class="lang-en">10 Dec 2026 • Dwarka</span><span class="lang-gu">૧૦ ડિસે ૨૦૨૬
-                • દ્વારકા</span></span>
-          </div>
-        </a>
-      </div>
+      </a>
 
       <nav>
         <ul class="nav-menu">
@@ -156,10 +562,10 @@
       <div class="nav-actions">
         <button class="btn-rsvp-nav btn-reopen-envelope" title="Replay Invitation Card Animation"
           style="background: transparent; color: var(--color-primary); border: 1px solid var(--color-primary); padding: 7px 14px; margin-right: 4px;">
-          <i class="fas fa-envelope"></i> <span class="lang-en">Card</span><span class="lang-gu">કાર્ડ</span>
+          <i class="fas fa-envelope"></i> <span class="lang-en">Open Cover</span><span class="lang-gu">કવર ખોલો</span>
         </button>
-        <a href="#rsvp" class="btn-rsvp-nav"><i class="fas fa-envelope-open-text"></i> <span
-            class="lang-en">RSVP</span><span class="lang-gu">નિમંત્રણ</span></a>
+        <a href="#rsvp" class="btn-rsvp-nav"><i class="fas fa-heart"></i> <span class="lang-en">Wishes</span><span
+            class="lang-gu">શુભેચ્છા</span></a>
         <button class="mobile-menu-btn" aria-label="Toggle Navigation Menu">
           <i class="fas fa-bars"></i>
         </button>
@@ -182,11 +588,11 @@
           <h2 class="hero-tagline"><span class="lang-en">Save The Date For The Wedding Of</span><span
               class="lang-gu">શુભ લગ્ન મહોત્સવ નું ભાવભર્યું નિમંત્રણ</span></h2>
           <h1 class="hero-title">
-            <span class="lang-en">Jigo <span class="ampersand">&amp;</span> Seju</span>
-            <span class="lang-gu">જીગો <span class="ampersand">&amp;</span> સેજુ</span>
+            <span class="lang-en">Er. Jigar <span class="ampersand">&amp;</span> Seju</span>
+            <span class="lang-gu">જીગર <span class="ampersand">&amp;</span> સેજુ</span>
           </h1>
           <p class="hero-subtitle-guj"><span class="lang-en">Official Royal Wedding Celebration</span><span
-              class="lang-gu">જીગો અને સેજુ ના શુભ લગ્ન સમારોહ</span></p>
+              class="lang-gu">જીગર અને સેજુ ના શુભ લગ્ન સમારોહ</span></p>
 
           <p class="hero-invitation-text">
             <span class="lang-en">With the divine blessings of Lord Krishna and our beloved elders, we cordially invite
@@ -201,7 +607,7 @@
               <i class="fas fa-calendar-star"></i>
             </div>
             <div class="date-text-box">
-              <h4><span class="lang-en">10th December 2026</span><span class="lang-gu">૧૦ ડિસેમ્બર ૨૦૨૬</span></h4>
+              <h4><span class="lang-en">9th December 2026</span><span class="lang-gu">૯ ડિસેમ્બર ૨૦૨૬</span></h4>
               <p><span class="lang-en">Ganeshgadh Ahir Samaj, Kalyanpur, Devbhumi Dwarka</span><span
                   class="lang-gu">ગણેશગઢ આહીર સમાજવાડી, કલ્યાણપુર, દેવભૂમિ દ્વારકા</span></p>
             </div>
@@ -227,7 +633,7 @@
         <div class="hero-media-wrap">
           <div class="hero-photo-frame">
             <div class="hero-photo-inner">
-              <img src="assets/images/couple-1.jpg" alt="Jigo & Seju Wedding Couple" id="hero-main-photo">
+              <img src="assets/images/couple-1.jpg" alt="Er. Jigar & Seju Wedding Couple" id="hero-main-photo">
             </div>
             <div class="hero-floating-badge">
               <div class="floating-icon">
@@ -235,7 +641,7 @@
               </div>
               <div class="floating-text">
                 <span><span class="lang-en">Wedding Date</span><span class="lang-gu">લગ્ન તારીખ</span></span>
-                <strong>10 • 12 • 2026</strong>
+                <strong>09 • 12 • 2026</strong>
               </div>
             </div>
           </div>
@@ -266,7 +672,7 @@
           <!-- Underlying revealed date details -->
           <div class="scratch-revealed-content">
             <div class="scratch-shloka-text">॥ શુભ લગ્ન મુહૂર્ત ॥</div>
-            <div class="scratch-date-text">10 • 12 • 2026</div>
+            <div class="scratch-date-text">09 • 12 • 2026</div>
             <div class="scratch-venue-text">
               <i class="fas fa-map-pin" style="color: var(--color-primary);"></i> <span class="lang-en">Ganeshgadh Ahir
                 Samaj, Devbhumi Dwarka</span><span class="lang-gu">ગણેશગઢ આહીર સમાજવાડી, દેવભૂમિ દ્વારકા</span>
@@ -328,6 +734,36 @@
     </div>
   </section>
 
+  <!-- Traditional Gujarati Tahuko Section -->
+  <section class="tahuko-section">
+    <div class="container">
+      <div class="tahuko-card">
+        <div class="peacock-ornament">
+          <i class="fas fa-feather-pointed"></i>
+        </div>
+        <div class="tahuko-content">
+          <h4 class="tahuko-title"><span class="lang-en">Auspicious Welcomes</span><span class="lang-gu">મંગલ
+              ટહુકો</span></h4>
+          <p class="tahuko-text-guj">
+            મોરલાનો મીઠો ટહુકો ને મલકતો માંડવડો,<br>
+            દેવભૂમિ દ્વારકા ના આંગણે સોહામણો અવસરડો,<br>
+            સ્નેહી સ્વજનો ના મિલન થી હરખાશે અમારું આંગણું,<br>
+            જીગર અને સેજુ ના લગ્ન મહોત્સવ માં પધારવા આપ સૌને હાર્દિક આમંત્રણ છે.
+          </p>
+          <p class="tahuko-text-eng">
+            A sweet peacock call under the decorated canopy,<br>
+            A joyous wedding occasion at the land of Devbhumi Dwarka,<br>
+            Our hearts and home will bloom with your gracious presence,<br>
+            We cordially invite you to celebrate the wedding of Jigar and Seju.
+          </p>
+        </div>
+        <div class="peacock-ornament rotated">
+          <i class="fas fa-feather-pointed"></i>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- The Bride & Groom Section -->
   <section id="couple" class="section">
     <div class="container">
@@ -345,15 +781,24 @@
         <!-- Groom Card -->
         <div class="couple-card">
           <div class="couple-photo-wrap">
-            <img src="assets/images/couple-4.jpg" alt="Jigo - The Groom" class="couple-photo-img">
+            <img src="assets/images/couple-4.jpg" alt="Er. Jigar - The Groom" class="couple-photo-img">
           </div>
           <span class="couple-role"><span class="lang-en">The Groom</span><span class="lang-gu">વરરાજા</span></span>
-          <h3 class="couple-name"><span class="lang-en">Jigo</span><span class="lang-gu">જીગો</span></h3>
+          <h3 class="couple-name"><span class="lang-en">Er. Jigar</span><span class="lang-gu">એન્જી. જીગર</span></h3>
+          <div class="couple-family-info">
+            <p class="family-relation">
+              <span class="lang-en">Son of</span>
+              <span class="lang-gu">સુપુત્ર શ્રી</span>
+            </p>
+            <p class="parents-names">
+              <span class="lang-en">Bhimsibhai Lagariya &amp; Mrs. Kajalben Lagariya</span>
+              <span class="lang-gu">ભીમસીભાઈ લગારીયા અને શ્રીમતી કાજલબેન લગારીયા</span>
+            </p>
+          </div>
           <p class="couple-desc">
-            <span class="lang-en">Son of the esteemed Ahir family of Devbhumi Dwarka. Ready to begin this divine new
-              chapter filled with love, tradition, and lifelong companionship.</span>
-            <span class="lang-gu">દેવભૂમિ દ્વારકા ના આહીર પરિવારના આંગણે અવતરેલ વરરાજા જીગો. સ્નેહ અને વડિલોના આશીર્વાદ
-              સાથે જીવનના નવા મંગલ પર્વની શરૂઆત કરી રહ્યા છે.</span>
+            <span class="lang-en">Ready to begin this divine new chapter filled with love, tradition, and lifelong
+              companionship.</span>
+            <span class="lang-gu">સ્નેહ અને વડિલોના આશીર્વાદ સાથે જીવનના નવા મંગલ પર્વની શરૂઆત કરી રહ્યા છે.</span>
           </p>
           <span class="couple-badge-tag"><i class="fas fa-crown"></i> <span class="lang-en">Groom</span><span
               class="lang-gu">વરરાજા</span></span>
@@ -375,9 +820,19 @@
           <span class="couple-role"><span class="lang-en">The Bride</span><span class="lang-gu">કન્યા /
               વધૂ</span></span>
           <h3 class="couple-name"><span class="lang-en">Seju</span><span class="lang-gu">સેજુ</span></h3>
+          <div class="couple-family-info">
+            <p class="family-relation">
+              <span class="lang-en">Daughter of</span>
+              <span class="lang-gu">સુપુત્રી શ્રી</span>
+            </p>
+            <p class="parents-names">
+              <span class="lang-en">Arjanbhai Gojiya &amp; Mrs. Manjuben Arjanbhai Gojiya</span>
+              <span class="lang-gu">અર્જણભાઈ ગોજીયા અને શ્રીમતી મંજુબેન અર્જણભાઈ ગોજીયા</span>
+            </p>
+          </div>
           <p class="couple-desc">
-            <span class="lang-en">Daughter of the beloved family, stepping into her new world with grace, boundless joy,
-              and the sacred blessings of elders and Dwarkadhish.</span>
+            <span class="lang-en">Stepping into her new world with grace, boundless joy, and the sacred blessings of
+              elders.</span>
             <span class="lang-gu">વડિલોના પવિત્ર આશીર્વાદ અને સંસ્કારો સાથે નવજીવનમાં પ્રવેશી રહેલ કન્યા સેજુ.</span>
           </p>
           <span class="couple-badge-tag"><i class="fas fa-sparkles"></i> <span class="lang-en">Bride</span><span
@@ -576,13 +1031,13 @@
                 ગાયિકા</span></span>
             <h3 class="performer-name">Vanita Patel</h3>
             <div class="performer-nickname-badge">
-              <i class="fas fa-microphone-alt"></i> THE VOICE OF VAAGAD (વાગડ નું ઘરેણું)
+              <i class="fas fa-microphone-alt"></i> GUJARATI FOLK SINGER (લોક ગાયિકા)
             </div>
             <p class="performer-desc">
-              <span class="lang-en">Renowned Gujarati folk vocalist, famously honored as <strong>THE VOICE OF
-                  VAAGAD</strong>, performing soulful traditional wedding songs and Ras Garba.</span>
-              <span class="lang-gu">ગુજરાતના સુપ્રસિદ્ધ લોક ગાયિકા <strong>THE VOICE OF VAAGAD (વાગડ નું
-                  ઘરેણું)</strong>, પોતાના મધુર અને ભવ્ય સ્વરે લગ્નગીતો તથા રાસ ગરબા ની રમઝટ બોલાવશે.</span>
+              <span class="lang-en">Renowned Gujarati folk vocalist performing soulful traditional wedding songs and Ras
+                Garba.</span>
+              <span class="lang-gu">ગુજરાતના સુપ્રસિદ્ધ લોક ગાયિકા, પોતાના મધુર અને ભવ્ય સ્વરે લગ્નગીતો તથા રાસ ગરબા ની
+                રમઝટ બોલાવશે.</span>
             </p>
             <a href="https://www.instagram.com/vanita_patel_live/?hl=en" target="_blank" rel="noopener noreferrer"
               class="performer-insta-btn">
@@ -700,6 +1155,38 @@
     </div>
   </section>
 
+  <!-- Well-Wishers / શુભેચ્છકો Section -->
+  <section id="well-wishers" class="section">
+    <div class="container">
+      <div class="section-title-wrap">
+        <span class="section-subtitle"><span class="lang-en">Blessings From Well-Wishers</span><span
+            class="lang-gu">આશીર્વાદ અને સ્નેહ</span></span>
+        <h2 class="section-title"><span class="lang-en">Well-Wishers</span><span class="lang-gu">શુભેચ્છકો</span></h2>
+        <div class="title-ornament">
+          <span>❖</span>
+        </div>
+      </div>
+      <div class="well-wishers-container">
+        <!-- Circular LCT Logo -->
+        <div class="well-wisher-logo-circle">
+          <img src="assets/images/lct.jpeg" alt="LAGARIYA CONSTRUCTION AND TEAMS">
+        </div>
+        
+        <!-- Elegant Connector -->
+        <div class="well-wisher-connector"></div>
+        
+        <!-- Rectangular Wish Card -->
+        <div class="well-wisher-wishes-card">
+          <h3 class="well-wisher-name">LAGARIYA CONSTRUCTION AND TEAMS</h3>
+          <p class="well-wisher-wishes-text">
+            <span class="lang-en">Heartiest congratulations to Jigar &amp; Seju on their wedding! Wishing the couple a lifetime of love, happiness, and prosperity.</span>
+            <span class="lang-gu">નવદંપતી જીગર અને સેજુને શુભ લગ્ન પ્રસંગે હાર્દિક શુભેચ્છાઓ! આપ બંનેનું નવું જીવન સુખ, પ્રેમ અને સફળતાથી સભર રહે તેવી સ્નેહભરી મંગલ કામનાઓ.</span>
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <!-- Photo Gallery Section -->
   <section id="gallery" class="section section-alt">
     <div class="container">
@@ -726,17 +1213,18 @@
       <!-- Gallery Grid with User Photos -->
       <div class="gallery-grid">
 
-        <div class="gallery-item" data-category="portraits" data-caption="Jigo & Seju - Together in Love & Harmony">
-          <img src="assets/images/couple-1.jpg" alt="Jigo & Seju Portrait" loading="lazy">
+        <div class="gallery-item" data-category="portraits"
+          data-caption="Jigar &amp; Seju - Together in Love &amp; Harmony">
+          <img src="assets/images/couple-1.jpg" alt="Jigar &amp; Seju Portrait" loading="lazy">
           <div class="gallery-overlay">
-            <h4>Jigo &amp; Seju</h4>
+            <h4>Jigar &amp; Seju</h4>
             <p>Cherished Moments • 2026</p>
           </div>
           <div class="gallery-zoom-btn"><i class="fas fa-expand-alt"></i></div>
         </div>
 
-        <div class="gallery-item" data-category="portraits" data-caption="Jigo & Seju - Smiles for a Lifetime">
-          <img src="assets/images/couple-2.jpg" alt="Jigo & Seju Joyful Moment" loading="lazy">
+        <div class="gallery-item" data-category="portraits" data-caption="Jigar &amp; Seju - Smiles for a Lifetime">
+          <img src="assets/images/couple-2.jpg" alt="Jigar &amp; Seju Joyful Moment" loading="lazy">
           <div class="gallery-overlay">
             <h4>Pure Happiness</h4>
             <p>Together Forever</p>
@@ -744,8 +1232,8 @@
           <div class="gallery-zoom-btn"><i class="fas fa-expand-alt"></i></div>
         </div>
 
-        <div class="gallery-item" data-category="moments" data-caption="Jigo & Seju - The Promise of Forever">
-          <img src="assets/images/couple-3.jpg" alt="Jigo & Seju Romance" loading="lazy">
+        <div class="gallery-item" data-category="moments" data-caption="Jigar &amp; Seju - The Promise of Forever">
+          <img src="assets/images/couple-3.jpg" alt="Jigar &amp; Seju Romance" loading="lazy">
           <div class="gallery-overlay">
             <h4>Unspoken Bond</h4>
             <p>Looking Forward with Love</p>
@@ -753,8 +1241,8 @@
           <div class="gallery-zoom-btn"><i class="fas fa-expand-alt"></i></div>
         </div>
 
-        <div class="gallery-item" data-category="portraits" data-caption="Jigo & Seju - Traditional Elegance">
-          <img src="assets/images/couple-4.jpg" alt="Jigo & Seju Traditional Look" loading="lazy">
+        <div class="gallery-item" data-category="portraits" data-caption="Jigar &amp; Seju - Traditional Elegance">
+          <img src="assets/images/couple-4.jpg" alt="Jigar &amp; Seju Traditional Look" loading="lazy">
           <div class="gallery-overlay">
             <h4>Traditional Elegance</h4>
             <p>Festive Attire</p>
@@ -762,8 +1250,8 @@
           <div class="gallery-zoom-btn"><i class="fas fa-expand-alt"></i></div>
         </div>
 
-        <div class="gallery-item" data-category="moments" data-caption="Jigo & Seju - Hand in Hand, Step by Step">
-          <img src="assets/images/couple-5.jpg" alt="Jigo & Seju Holding Hands" loading="lazy">
+        <div class="gallery-item" data-category="moments" data-caption="Jigar &amp; Seju - Hand in Hand, Step by Step">
+          <img src="assets/images/couple-5.jpg" alt="Jigar &amp; Seju Holding Hands" loading="lazy">
           <div class="gallery-overlay">
             <h4>Hand in Hand</h4>
             <p>Our Journey Begins</p>
@@ -948,14 +1436,14 @@
     </div>
   </section>
 
-  <!-- Interactive RSVP & Live Wishes Board Section -->
+  <!-- Interactive Wishes & Blessings Board Section -->
   <section id="rsvp" class="section">
     <div class="container">
       <div class="section-title-wrap">
-        <span class="section-subtitle"><span class="lang-en">Be Our Honored Guest</span><span class="lang-gu">પધારો અને
-            આશીર્વાદ આપો</span></span>
-        <h2 class="section-title"><span class="lang-en">RSVP &amp; Blessings Board</span><span class="lang-gu">પધારો અને
-            શુભાશિષ પાઠવો</span></h2>
+        <span class="section-subtitle"><span class="lang-en">Send Your Wishes</span><span class="lang-gu">શુભેચ્છા સંદેશ
+            પાઠવો</span></span>
+        <h2 class="section-title"><span class="lang-en">Blessings Board</span><span class="lang-gu">મંગલ આશીર્વાદ
+            બોર્ડ</span></h2>
         <div class="title-ornament">
           <span>❖</span>
         </div>
@@ -963,78 +1451,38 @@
 
       <div class="rsvp-wishes-grid">
 
-        <!-- Left: RSVP Form -->
+        <!-- Left: Wishes Form -->
         <div class="rsvp-form-card">
           <h3
             style="font-family: var(--font-serif-display); font-size: 1.8rem; color: var(--color-primary-dark); margin-bottom: 20px;">
-            <span class="lang-en">Confirm Your Presence</span><span class="lang-gu">આપની ઉપસ્થિતિ નોંધાવો</span>
+            <span class="lang-en">Send Your Blessings</span><span class="lang-gu">આપના મંગલ આશીર્વાદ મોકલો</span>
           </h3>
 
           <div id="rsvp-success-alert"
             style="display: none; background: #e8f5e9; color: #2e7d32; padding: 14px 18px; border-radius: var(--radius-sm); border: 1px solid #a5d6a7; margin-bottom: 20px; font-weight: 600;">
-            <i class="fas fa-check-circle"></i> <span class="lang-en">Thank you! Your blessings &amp; RSVP have been
-              recorded joyfully.</span><span class="lang-gu">આભાર! આપના શુભ આશીર્વાદ અને નિમંત્રણ સ્વીકાર નોંધાઈ ગયા
-              છે.</span>
+            <i class="fas fa-check-circle"></i> <span class="lang-en">Thank you! Your blessings have been
+              sent.</span><span class="lang-gu">આભાર! આપની શુભકામનાઓ સફળતાપૂર્વક મોકલાઈ છે.</span>
           </div>
 
           <form id="wedding-rsvp-form">
             <div class="form-group">
-              <label for="rsvp-name" class="form-label"><span class="lang-en">Your Full Name</span><span
+              <label for="rsvp-name" class="form-label"><span class="lang-en">Your Name / Family Name</span><span
                   class="lang-gu">આપનું શુભ નામ</span> *</label>
               <input type="text" id="rsvp-name" class="form-control" placeholder="e.g. Ramesh Patel / Ahir Family"
                 required>
             </div>
 
             <div class="form-group">
-              <label for="rsvp-phone" class="form-label"><span class="lang-en">Phone / WhatsApp Number</span><span
-                  class="lang-gu">મોબાઈલ નંબર</span> *</label>
-              <input type="tel" id="rsvp-phone" class="form-control" placeholder="e.g. +91 98765 43210" required>
-            </div>
-
-            <div class="form-group">
-              <label class="form-label"><span class="lang-en">Which Events Will You Attend?</span><span
-                  class="lang-gu">ઉપસ્થિત પ્રસંગો</span></label>
-              <div style="display: flex; flex-direction: column; gap: 8px; margin-top: 6px;">
-                <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer;">
-                  <input type="checkbox" name="attending_events" value="Day 1: Sagai (8 Dec)" checked>
-                  <span><span class="lang-en">8 Dec: Sagai Ceremony (Sanosari Ahir Samaj)</span><span class="lang-gu">૮
-                      ડિસે: સગાઈ સમારોહ (સણોસરી આહીર સમાજ)</span></span>
-                </label>
-                <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer;">
-                  <input type="checkbox" name="attending_events" value="Day 2: Mandap & Dinner (9 Dec)" checked>
-                  <span><span class="lang-en">9 Dec: Mandap Muhurt &amp; Royal Dinner (Sanosari Ahir Samaj)</span><span
-                      class="lang-gu">૯ ડિસે: માંડવા મુહૂર્ત &amp; રાત્રિ પ્રીતિભોજન (સણોસરી)</span></span>
-                </label>
-                <label style="display: flex; align-items: center; gap: 8px; font-size: 0.9rem; cursor: pointer;">
-                  <input type="checkbox" name="attending_events" value="Day 3: Wedding Ceremony (10 Dec)" checked>
-                  <span><span class="lang-en">10 Dec: Grand Wedding Ceremony (Ganeshgadh Ahir Samaj)</span><span
-                      class="lang-gu">૧૦ ડિસે: મુખ્ય લગ્ન સમારોહ (ગણેશગઢ આહીર સમાજ)</span></span>
-                </label>
-              </div>
-            </div>
-
-            <div class="form-group">
-              <label for="rsvp-guests" class="form-label"><span class="lang-en">Total Number of Guests</span><span
-                  class="lang-gu">કુલ સભ્યો</span></label>
-              <select id="rsvp-guests" class="form-control">
-                <option value="1">1 Person</option>
-                <option value="2">2 Persons</option>
-                <option value="3">3 Persons</option>
-                <option value="4">4 Persons</option>
-                <option value="5+">Family (5+ Persons)</option>
-              </select>
-            </div>
-
-            <div class="form-group">
-              <label for="rsvp-message" class="form-label"><span class="lang-en">Your Blessings / Message for Jigo &amp;
-                  Seju</span><span class="lang-gu">શુભેચ્છા સંદેશ</span></label>
-              <textarea id="rsvp-message" class="form-control" rows="3"
-                placeholder="Write your heartfelt wishes here..."></textarea>
+              <label for="rsvp-message" class="form-label"><span class="lang-en">Your Blessings / Message for Jigar
+                  &amp;
+                  Seju</span><span class="lang-gu">શુભેચ્છા સંદેશ</span> *</label>
+              <textarea id="rsvp-message" class="form-control" rows="4"
+                placeholder="Write your heartfelt wishes here..." required></textarea>
             </div>
 
             <button type="submit" class="btn btn-primary" style="width: 100%;">
-              <i class="fas fa-paper-plane"></i> <span class="lang-en">Send RSVP &amp; Post Blessing</span><span
-                class="lang-gu">મોકલો અને આશીર્વાદ આપો</span>
+              <i class="fas fa-heart"></i> <span class="lang-en">Send Wishes (WhatsApp)</span><span
+                class="lang-gu">શુભેચ્છા મોકલો (WhatsApp)</span>
             </button>
           </form>
         </div>
@@ -1064,8 +1512,8 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-monogram">J&amp;S</div>
-      <h2 class="footer-names">Jigo &amp; Seju</h2>
-      <p class="footer-names-guj">જીગો અને સેજુ ના શુભ લગ્ન મહોત્સવ</p>
+      <h2 class="footer-names">Jigar &amp; Seju</h2>
+      <p class="footer-names-guj">જીગર અને સેજુ ના શુભ લગ્ન મહોત્સવ</p>
 
       <div class="footer-shloka">
         ॥ મંગલમ્ ભગવાન વિષ્ણુઃ, મંગલમ્ ગરૂડધ્વજઃ ।<br>
@@ -1083,20 +1531,23 @@
             class="fas fa-map-marked-alt"></i></a>
       </div>
 
+      <!-- Special Invitation Credit -->
+      <div class="footer-special-credit">
+        <p class="credit-title"><span class="lang-en">Special Invitation by Groom's Brother</span><span
+            class="lang-gu">વરરાજાના ભાઈ તરફથી ખાસ સ્નેહભર્યું નિમંત્રણ</span></p>
+        <p class="credit-name">Kishan Lagariya</p>
+      </div>
+
       <div class="footer-bottom-bar">
         <p>With Warm Regards: <strong>Ahir Family &amp; Friends</strong>, Kalyanpur, Devbhumi Dwarka (361320)</p>
         <p style="margin-top: 6px; font-size: 0.78rem; opacity: 0.7;">
-          © 2026 Jigo &amp; Seju Wedding. Crafted with love &amp; divine grace.
+          © 2026 Jigar &amp; Seju Wedding. Crafted with love &amp; divine grace.
         </p>
       </div>
     </div>
   </footer>
 
-  <!-- Floating Ambient Shehnai Music Player -->
-  <button id="music-toggle-btn" class="floating-music-btn" title="Play Wedding Shehnai Music"
-    aria-label="Toggle Wedding Shehnai Music">
-    <i class="fas fa-music"></i>
-  </button>
+  <!-- (Old music toggle btn removed — replaced by #bg-music-ctrl above) -->
 
   <!-- Lightbox Viewer Modal -->
   <div id="lightbox-modal" class="lightbox-modal">
@@ -1113,6 +1564,330 @@
 
   <!-- Scripts -->
   <script src="assets/js/app.js"></script>
+
+  <!-- =====================================================================
+       CINEMATIC WEDDING INTRO — Logic
+       ===================================================================== -->
+  <script>
+  /* ================================================================
+     CINEMATIC WEDDING INTRO — GSAP Timeline
+     ================================================================ */
+  (function () {
+    'use strict';
+
+    /* ---- DOM refs ---- */
+    var introScreen = document.getElementById('wedding-intro-screen');
+    var enterBtn    = document.getElementById('intro-enter-btn');
+    var bgAudio     = document.getElementById('bg-wedding-audio');
+    var musicCtrl   = document.getElementById('bg-music-ctrl');
+    var musicIcon   = document.getElementById('bg-music-icon');
+
+    if (!introScreen || !enterBtn) return;
+
+    /* Guard: clean up any stray controls attribute */
+    if (bgAudio) bgAudio.removeAttribute('controls');
+
+    /* Lock scroll */
+    document.body.style.overflow = 'hidden';
+
+    /* ================================================================
+       REDUCED MOTION FALLBACK
+       Skip straight to final state, no GSAP timeline
+       ================================================================ */
+    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    if (reducedMotion || typeof gsap === 'undefined') {
+      /* Fallback: show everything immediately */
+      ['#intro-canvas','#intro-glow','#intro-ornament','#intro-lang-select',
+       '#intro-om','#intro-shloka','#intro-div1','#intro-div2',
+       '#intro-name-jigar','#intro-name-amp','#intro-name-seju',
+       '#intro-tagline','#intro-date','#intro-enter-btn'].forEach(function(id){
+        var el = document.querySelector(id);
+        if (el) el.style.opacity = '1';
+      });
+      document.querySelector('#intro-border-path').style.strokeDashoffset = '0';
+      document.querySelector('#intro-ornament').style.opacity = '1';
+      setupEnterButton();
+      return;
+    }
+
+    /* ================================================================
+       PARTICLE CANVAS — Canvas 2D gold dust
+       ================================================================ */
+    var canvas = document.getElementById('intro-canvas');
+    var particlesRunning = false;
+    if (canvas) {
+      var ctx = canvas.getContext('2d');
+      var cw, ch;
+      function sizeCanvas() { cw = canvas.width = window.innerWidth; ch = canvas.height = window.innerHeight; }
+      sizeCanvas();
+      window.addEventListener('resize', sizeCanvas);
+
+      var pts = [];
+      for (var i = 0; i < 70; i++) {
+        pts.push({
+          x: Math.random() * window.innerWidth,
+          y: Math.random() * window.innerHeight,
+          r: Math.random() * 1.8 + 0.4,
+          sx: (Math.random() - 0.5) * 0.28,
+          sy: -(Math.random() * 0.42 + 0.12),
+          o: Math.random() * 0.45 + 0.1,
+          ph: Math.random() * Math.PI * 2
+        });
+      }
+      particlesRunning = true;
+      (function drawPts() {
+        if (!particlesRunning) return;
+        ctx.clearRect(0, 0, cw, ch);
+        for (var k = 0; k < pts.length; k++) {
+          var p = pts[k]; p.ph += 0.028;
+          var a = p.o * (0.6 + 0.4 * Math.sin(p.ph));
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+          ctx.fillStyle = 'rgba(212,175,55,' + a + ')'; ctx.fill();
+          p.x += p.sx; p.y += p.sy;
+          if (p.y < -5) { p.y = ch + 5; p.x = Math.random() * cw; }
+          if (p.x < -5) { p.x = cw + 5; }
+          if (p.x > cw + 5) { p.x = -5; }
+        }
+        requestAnimationFrame(drawPts);
+      }());
+    }
+
+    /* ================================================================
+       GSAP TIMELINE — 8 SEQUENTIAL STAGES
+       ================================================================ */
+    var tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+
+    /* --- STAGE 0 (0s): Background tints from near-black to deep crimson --- */
+    tl.to('#wedding-intro-screen', {
+      background: 'radial-gradient(ellipse at 50% 40%, #5c0d18 0%, #2d0006 50%, #0e0002 100%)',
+      duration: 1.8, ease: 'none'
+    }, 0);
+
+    /* --- STAGE 1 (0.3s): Border draws around the screen --- */
+    tl.to('#intro-border-path', {
+      strokeDashoffset: 0, duration: 2.2, ease: 'power1.inOut'
+    }, 0.3);
+    tl.to('#intro-border-inner', {
+      strokeDashoffset: 0, duration: 2.0, ease: 'power1.inOut'
+    }, 0.6);
+    tl.to('#intro-corner-diamonds', {
+      opacity: 1, duration: 0.5
+    }, 2.2);
+
+    /* --- STAGE 1b: Canvas particles fade in --- */
+    tl.to('#intro-canvas', { opacity: 0.6, duration: 1.2 }, 0.8);
+
+    /* --- STAGE 1c (1.0s): Language selector prompt fades/slides in --- */
+    tl.fromTo('#intro-lang-select',
+      { opacity: 0, y: -12 },
+      { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' },
+    1.0);
+
+    /* --- STAGE 2 (1.6s): Central glow expands --- */
+    tl.fromTo('#intro-glow',
+      { opacity: 0, scale: 0.3 },
+      { opacity: 1, scale: 1, duration: 1.1, ease: 'power3.out' },
+    1.6);
+
+    /* --- STAGE 2b: Ornament rings reveal one by one --- */
+    tl.fromTo('#intro-ornament',
+      { opacity: 0, scale: 0.5, rotation: -15, transformOrigin: '50% 50%' },
+      { opacity: 1, scale: 1, rotation: 0, duration: 1.0, ease: 'back.out(1.4)' },
+    1.8);
+    /* Outer ring stroke draw */
+    tl.to('#orn-r1', { strokeDashoffset: 0, opacity: 0.9, duration: 1.1, ease: 'power2.inOut' }, 2.0);
+    tl.to('#orn-r2', { opacity: 0.5, duration: 0.5 }, 2.8);
+    tl.to('#orn-r3', { strokeDashoffset: 0, opacity: 0.75, duration: 0.9, ease: 'power2.inOut' }, 2.5);
+    tl.to('#orn-r4', { strokeDashoffset: 0, opacity: 0.55, duration: 0.8, ease: 'power2.inOut' }, 2.9);
+    /* Spokes fan in */
+    tl.fromTo('#orn-spokes', { opacity: 0, scale: 0.6, transformOrigin: '100px 100px' },
+      { opacity: 0.55, scale: 1, duration: 0.7 }, 3.0);
+    /* Diamond accents pop in */
+    tl.to('#orn-diamonds', { opacity: 0.8, duration: 0.35 }, 3.4);
+    /* Center glow dot */
+    tl.fromTo('#orn-center',
+      { opacity: 0, r: 2 },
+      { opacity: 1, r: 6, duration: 0.6, ease: 'elastic.out(1.5, 0.5)', attr: { r: 6 } }, 3.6);
+
+    /* Slow continuous outer ring rotation — looping */
+    gsap.to('#orn-r1', { rotation: 360, transformOrigin: '100px 100px', duration: 35, ease: 'none', repeat: -1 });
+    /* Counter-rotation on inner ring */
+    gsap.to('#orn-r3', { rotation: -360, transformOrigin: '100px 100px', duration: 22, ease: 'none', repeat: -1 });
+
+    /* --- STAGE 3 (3.8s): OM + shloka blessing --- */
+    tl.fromTo('#intro-om',
+      { opacity: 0, y: 18, filter: 'blur(8px)' },
+      { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out' },
+    3.8);
+    tl.fromTo('#intro-shloka',
+      { opacity: 0, y: 10 },
+      { opacity: 1, y: 0, duration: 0.7 },
+    4.4);
+
+    /* --- Divider 1 draws --- */
+    tl.fromTo('#intro-div1',
+      { width: '0px', opacity: 0 },
+      { width: 'min(240px, 62vw)', opacity: 0.85, duration: 0.8, ease: 'power2.inOut' },
+    4.9);
+
+    /* --- STAGE 4 (5.3s): Names reveal sequentially --- */
+    tl.fromTo('#intro-name-jigar',
+      { opacity: 0, x: -40, filter: 'blur(6px)' },
+      { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out' },
+    5.3);
+    tl.fromTo('#intro-name-amp',
+      { opacity: 0, scale: 0.4, filter: 'blur(4px)' },
+      { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.65, ease: 'back.out(2)' },
+    5.85);
+    tl.fromTo('#intro-name-seju',
+      { opacity: 0, x: 40, filter: 'blur(6px)' },
+      { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out' },
+    6.1);
+
+    /* --- STAGE 5 (6.7s): Tagline + divider 2 + date --- */
+    tl.fromTo('#intro-tagline',
+      { opacity: 0, y: 10, letterSpacing: '0.5em' },
+      { opacity: 1, y: 0, letterSpacing: '0.3em', duration: 0.8 },
+    6.7);
+    tl.fromTo('#intro-div2',
+      { width: '0px', opacity: 0 },
+      { width: 'min(200px, 55vw)', opacity: 0.7, duration: 0.7, ease: 'power2.inOut' },
+    7.2);
+    tl.fromTo('#intro-date',
+      { opacity: 0, y: 12, scale: 0.92 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'power2.out' },
+    7.65);
+
+    /* --- LIGHT SWEEP (7.8s): cinematic shimmer passes across --- */
+    tl.fromTo('#intro-light-sweep',
+      { opacity: 0, x: '-60%' },
+      { opacity: 1, x: '160%', duration: 1.4, ease: 'power1.inOut' },
+    7.8);
+
+    /* --- STAGE 6 (8.6s): ENTER button rises in + pulse starts --- */
+    tl.fromTo('#intro-enter-btn',
+      { opacity: 0, y: 24, scale: 0.88 },
+      { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'back.out(1.6)',
+        onComplete: function() {
+          /* Begin subtle button pulse after reveal */
+          gsap.to('#intro-enter-btn', {
+            boxShadow: '0 0 0 14px rgba(212,175,55,0.0), 0 8px 30px rgba(0,0,0,0.5)',
+            duration: 1.5, ease: 'power1.inOut', repeat: -1, yoyo: true,
+            keyframes: [
+              { boxShadow: '0 0 0 0px rgba(212,175,55,0.55), 0 8px 30px rgba(0,0,0,0.5)', duration: 0.01 },
+              { boxShadow: '0 0 0 14px rgba(212,175,55,0.0), 0 8px 30px rgba(0,0,0,0.5)', duration: 1.5 }
+            ]
+          });
+        }
+      },
+    8.6);
+
+    /* ================================================================
+       AUDIO LOGIC — unchanged from working implementation
+       ================================================================ */
+    var musicActive = false;
+    var musicMuted  = false;
+
+    function playMusic() {
+      if (!bgAudio || musicMuted) return;
+      bgAudio.volume = 0.65;
+      var p = bgAudio.play();
+      if (p && p.catch) p.catch(function(e) { console.info('Audio gesture required:', e.message); });
+    }
+
+    function syncMusicBtn() {
+      if (!musicCtrl || !musicIcon) return;
+      if (!bgAudio || bgAudio.paused || musicMuted) {
+        musicCtrl.classList.add('muted');
+        musicIcon.className = 'fas fa-volume-mute';
+        musicCtrl.setAttribute('aria-label', 'Music muted — click to unmute');
+        musicCtrl.setAttribute('data-tooltip', 'Music Off');
+      } else {
+        musicCtrl.classList.remove('muted');
+        musicIcon.className = 'fas fa-volume-up';
+        musicCtrl.setAttribute('aria-label', 'Music playing — click to mute');
+        musicCtrl.setAttribute('data-tooltip', 'Music On');
+      }
+    }
+
+    if (musicCtrl) {
+      musicCtrl.addEventListener('click', function() {
+        if (!bgAudio) return;
+        if (bgAudio.paused) { bgAudio.play().catch(function(){}); musicMuted = false; }
+        else                { bgAudio.pause(); musicMuted = true; }
+        syncMusicBtn();
+      });
+    }
+
+    /* ================================================================
+       ENTER BUTTON — cinematic exit
+       ================================================================ */
+    function setupEnterButton() {
+      enterBtn.addEventListener('click', function() {
+
+        /* Kill the entrance timeline to avoid conflicts */
+        tl.kill && tl.kill();
+
+        /* Start music inside user gesture */
+        if (!musicActive) { musicActive = true; playMusic(); }
+
+        /* --- EXIT ANIMATION SEQUENCE --- */
+        var exit = gsap.timeline({
+          onComplete: function() {
+            /* Fully remove intro from DOM flow */
+            introScreen.setAttribute('aria-hidden', 'true');
+            introScreen.style.display = 'none';
+            document.body.style.overflow = '';
+            particlesRunning = false;
+            /* Show music button */
+            if (musicCtrl) { musicCtrl.style.display = 'flex'; syncMusicBtn(); }
+          }
+        });
+
+        /* Button press feedback */
+        exit.to('#intro-enter-btn', { scale: 0.92, duration: 0.12, ease: 'power2.in' });
+
+        /* Glow expands outward — invitation 'opening' */
+        exit.to('#intro-glow', {
+          width: '200vw', height: '200vw',
+          opacity: 0.7, duration: 0.7, ease: 'power2.in'
+        }, 0.08);
+
+        /* Central ornament & names zoom forward */
+        exit.to(['#intro-ornament', '#intro-content'], {
+          scale: 1.18, opacity: 0, duration: 0.75, ease: 'power2.in'
+        }, 0.08);
+
+        /* Light sweep flashes through */
+        exit.fromTo('#intro-light-sweep',
+          { opacity: 0, x: '-60%' },
+          { opacity: 1, x: '160%', duration: 0.55, ease: 'power3.in' },
+        0.1);
+
+        /* Border fades */
+        exit.to(['#intro-border-svg', '#intro-canvas'], {
+          opacity: 0, duration: 0.6
+        }, 0.2);
+
+        /* Entire screen fades + zooms */
+        exit.to('#wedding-intro-screen', {
+          opacity: 0, scale: 1.06,
+          duration: 0.85, ease: 'power2.inOut'
+        }, 0.45);
+
+      });
+    }
+
+    setupEnterButton();
+
+    /* Global hook for any other code */
+    window.playWeddingMusic = function() {
+      if (!bgAudio || !bgAudio.paused) return;
+      musicMuted = false; playMusic(); syncMusicBtn();
+    };
+
+  }());
+  </script>
 </body>
 
 </html>

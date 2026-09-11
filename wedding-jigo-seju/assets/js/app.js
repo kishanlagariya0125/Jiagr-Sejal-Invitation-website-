@@ -1,61 +1,36 @@
 /**
- * Royal Wedding Invitation Website - Jigo & Seju (જીગો & સેજુ)
+ * Royal Wedding Invitation Website - Er. Jigar & Seju (એન્જી. જીગર & સેજુ)
  * Interactive Controller:
- * 1. 3D Royal Envelope Unboxing & Seal Button
+ * 1. Cinematic Red Curtain (Parda) Opening & Dori Pull Animation
  * 2. Interactive Gold Scratch-To-Reveal Date Card
- * 3. Countdown, Audio, Lightbox, RSVP, Maps, Petals
+ * 3. Countdown, Audio, Lightbox, Wishes redirect, Maps, Petals
  */
 
 document.addEventListener('DOMContentLoaded', () => {
   initLanguageSwitch();
-  initEnvelopeUnboxing();
   initScratchCard();
   initCountdown();
   initAudioPlayer();
   initPetalsEffect();
   initGalleryLightbox();
   initVenueTabs();
-  initRsvpAndWishes();
+  initWishesForm();
   initCalendarGenerator();
   initWhatsAppShare();
   initNavbarScroll();
   initMobileMenu();
+  initReopenBtns();
 });
 
 /* ==========================================================================
-   1. Royal Envelope & Opening Card Unboxing Animation
+   1. Reopen / Scroll-to-Top Buttons (formerly Curtain Reopen)
+   The old curtain animation is removed. These buttons now just scroll to top.
    ========================================================================== */
-function initEnvelopeUnboxing() {
-  const overlay = document.getElementById('envelope-overlay');
-  const sealBtn = document.getElementById('envelope-seal-btn');
+function initReopenBtns() {
   const reopenBtns = document.querySelectorAll('.btn-reopen-envelope');
-
-  if (!overlay || !sealBtn) return;
-
-  function openCard() {
-    overlay.classList.add('opening');
-
-    // Trigger golden confetti burst
-    triggerCelebrationConfetti(window.innerWidth / 2, window.innerHeight / 2);
-
-    // Optional audio autoplay attempt on user interaction
-    const musicBtn = document.getElementById('music-toggle-btn');
-    if (musicBtn && !musicBtn.classList.contains('playing')) {
-      musicBtn.click();
-    }
-
-    setTimeout(() => {
-      overlay.classList.add('opened');
-      document.body.style.overflow = '';
-    }, 1400);
-  }
-
-  sealBtn.addEventListener('click', openCard);
-
   reopenBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      overlay.classList.remove('opened', 'opening');
       window.scrollTo({ top: 0, behavior: 'smooth' });
     });
   });
@@ -186,7 +161,7 @@ function initScratchCard() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (hintBadge) {
-      hintBadge.innerHTML = '<i class="fas fa-check-circle" style="color: #2e7d32;"></i> 10 Dec 2026 Revealed! Save the date!';
+      hintBadge.innerHTML = '<i class="fas fa-check-circle" style="color: #2e7d32;"></i> 9 Dec 2026 Revealed! Save the date!';
     }
 
     const rect = canvas.getBoundingClientRect();
@@ -288,10 +263,10 @@ function triggerCelebrationConfetti(originX, originY) {
 }
 
 /* ==========================================================================
-   3. Live Countdown Timer (Target: 10 Dec 2026 10:00:00 AM IST)
+   3. Live Countdown Timer (Target: 9 Dec 2026 10:00:00 AM IST)
    ========================================================================== */
 function initCountdown() {
-  const targetDate = new Date('2026-12-10T10:00:00+05:30').getTime();
+  const targetDate = new Date('2026-12-09T10:00:00+05:30').getTime();
 
   const daysEl = document.getElementById('cd-days');
   const hoursEl = document.getElementById('cd-hours');
@@ -326,92 +301,19 @@ function initCountdown() {
 }
 
 /* ==========================================================================
-   4. Traditional Shehnai / Ambient Soundscape Engine (Web Audio API)
+   4. Traditional Wedding Music Player (HTML5 Audio)
    ========================================================================== */
+
 function initAudioPlayer() {
+  /* The intro screen owns the single audio element (#bg-wedding-audio, background.mp3).
+     The old floating music-toggle-btn (#music-toggle-btn) is superseded by #bg-music-ctrl
+     which is wired in the intro script. We keep this function as a no-op stub so that
+     any external callers don't throw. window.playWeddingMusic is set by the intro script. */
   const musicBtn = document.getElementById('music-toggle-btn');
-  if (!musicBtn) return;
-
-  let isPlaying = false;
-  let audioCtx = null;
-  let sequenceTimer = null;
-
-  const raagNotes = [
-    261.63, 293.66, 329.63, 369.99, 392.00, 440.00, 493.88, 523.25, 587.33, 659.25
-  ];
-
-  const melodyPattern = [
-    0, 2, 3, 4, 6, 7, 6, 4, 3, 2, 0, 4, 6, 7, 8, 7, 6, 4, 2, 0
-  ];
-  let noteIndex = 0;
-
-  function playShehnaiNote(freq, duration = 0.9) {
-    if (!audioCtx) return;
-    try {
-      const osc = audioCtx.createOscillator();
-      const gain = audioCtx.createGain();
-
-      osc.type = 'sawtooth';
-      osc.frequency.setValueAtTime(freq, audioCtx.currentTime);
-      osc.frequency.exponentialRampToValueAtTime(freq * 1.01, audioCtx.currentTime + duration * 0.5);
-      osc.frequency.exponentialRampToValueAtTime(freq, audioCtx.currentTime + duration);
-
-      const filter = audioCtx.createBiquadFilter();
-      filter.type = 'lowpass';
-      filter.frequency.setValueAtTime(1400, audioCtx.currentTime);
-
-      gain.gain.setValueAtTime(0.001, audioCtx.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.08, audioCtx.currentTime + 0.1);
-      gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + duration);
-
-      osc.connect(filter);
-      filter.connect(gain);
-      gain.connect(audioCtx.destination);
-
-      osc.start();
-      osc.stop(audioCtx.currentTime + duration);
-    } catch (e) {
-      console.warn('Audio note play error:', e);
-    }
+  if (musicBtn) {
+    // Keep the old button hidden – the new #bg-music-ctrl replaces it
+    musicBtn.style.display = 'none';
   }
-
-  function startIndianMelody() {
-    if (!audioCtx) {
-      audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-    }
-    if (audioCtx.state === 'suspended') {
-      audioCtx.resume();
-    }
-
-    sequenceTimer = setInterval(() => {
-      const noteFreq = raagNotes[melodyPattern[noteIndex % melodyPattern.length]];
-      playShehnaiNote(noteFreq, 0.85);
-      noteIndex++;
-    }, 700);
-  }
-
-  function stopIndianMelody() {
-    if (sequenceTimer) {
-      clearInterval(sequenceTimer);
-      sequenceTimer = null;
-    }
-  }
-
-  musicBtn.addEventListener('click', () => {
-    if (isPlaying) {
-      stopIndianMelody();
-      musicBtn.classList.remove('playing');
-      musicBtn.innerHTML = '<i class="fas fa-music"></i>';
-      musicBtn.setAttribute('title', 'Play Shehnai Music');
-      isPlaying = false;
-    } else {
-      startIndianMelody();
-      musicBtn.classList.add('playing');
-      musicBtn.innerHTML = '<i class="fas fa-volume-up"></i>';
-      musicBtn.setAttribute('title', 'Pause Shehnai Music');
-      isPlaying = true;
-    }
-  });
 }
 
 /* ==========================================================================
@@ -508,7 +410,7 @@ function initGalleryLightbox() {
 
   galleryItems.forEach((item, index) => {
     const img = item.querySelector('img');
-    const caption = item.getAttribute('data-caption') || 'Jigo & Seju Wedding Celebration';
+    const caption = item.getAttribute('data-caption') || 'Jigar & Seju Wedding Celebration';
     imageSources.push({ src: img.getAttribute('src'), caption: caption, category: item.getAttribute('data-category') });
 
     item.addEventListener('click', () => {
@@ -603,39 +505,39 @@ function initVenueTabs() {
 }
 
 /* ==========================================================================
-   8. Digital RSVP & Live Wishes Board
+   8. Simplified Blessings Form & Wishes Feed (Redirects to WhatsApp)
    ========================================================================== */
-function initRsvpAndWishes() {
-  const rsvpForm = document.getElementById('wedding-rsvp-form');
+function initWishesForm() {
+  const wishesForm = document.getElementById('wedding-rsvp-form');
   const wishesStream = document.getElementById('wishes-stream');
-  const rsvpSuccessAlert = document.getElementById('rsvp-success-alert');
+  const successAlert = document.getElementById('rsvp-success-alert');
 
   const defaultWishes = [
     {
       name: "Ahir Family & Elders (વડીલો ના આશીર્વાદ)",
       time: "Auspicious Blessing",
-      text: "જય દ્વારકાધીશ! જીગો અને સેજુ ને પ્રભુ શ્રી દ્વારકાધીશ સદાય સુખી અને સમૃદ્ધ રાખે. ખૂબ ખૂબ શુભેચ્છાઓ!"
+      text: "જય દ્વારકાધીશ! જીગર અને સેજુ ને પ્રભુ શ્રી દ્વારકાધીશ સદાય સુખી અને સમૃદ્ધ રાખે. ખૂબ ખૂબ શુભેચ્છાઓ!"
     },
     {
       name: "Rohit & Friends Group",
       time: "2 hours ago",
-      text: "Heartiest congratulations to Jigo Bhai & Seju Bhabhi! Super excited for the 3 days grand celebration in Kalyanpur!"
+      text: "Heartiest congratulations to Jigar Bhai & Seju Bhabhi! Super excited for the grand celebration in Kalyanpur!"
     },
     {
-      name: "Vanita Patel & Musical Troupe",
+      name: "Radhe Wedding & Teams",
       time: "1 day ago",
-      text: "વાગડ ના ઘરેણાં તરફથી નવદંપતી ને અનંત શુભકામનાઓ! સંગીતમય વધામણાં!"
+      text: "નવદંપતી ને અનંત શુભકામનાઓ! સદા સુખી ભવ!"
     }
   ];
 
   let storedWishes = [];
   try {
-    const local = localStorage.getItem('jigo_seju_wishes');
+    const local = localStorage.getItem('jigar_seju_wishes');
     if (local) {
       storedWishes = JSON.parse(local);
     } else {
       storedWishes = defaultWishes;
-      localStorage.setItem('jigo_seju_wishes', JSON.stringify(storedWishes));
+      localStorage.setItem('jigar_seju_wishes', JSON.stringify(storedWishes));
     }
   } catch (e) {
     storedWishes = defaultWishes;
@@ -660,37 +562,49 @@ function initRsvpAndWishes() {
 
   renderWishes();
 
-  if (rsvpForm) {
-    rsvpForm.addEventListener('submit', (e) => {
+  if (wishesForm) {
+    wishesForm.addEventListener('submit', (e) => {
       e.preventDefault();
 
       const name = document.getElementById('rsvp-name').value.trim();
-      const phone = document.getElementById('rsvp-phone').value.trim();
-      const events = Array.from(document.querySelectorAll('input[name="attending_events"]:checked')).map(cb => cb.value).join(', ');
-      const count = document.getElementById('rsvp-guests').value;
       const message = document.getElementById('rsvp-message').value.trim();
 
-      if (!name) return;
+      if (!name || !message) return;
 
+      // Add to local guest list
       const newWish = {
         name: name,
         time: "Just now",
-        text: message || `Warm wishes and RSVP confirmed for ${count} guest(s)! Excited to celebrate together!`
+        text: message
       };
 
       storedWishes.unshift(newWish);
       try {
-        localStorage.setItem('jigo_seju_wishes', JSON.stringify(storedWishes));
+        localStorage.setItem('jigar_seju_wishes', JSON.stringify(storedWishes));
       } catch (err) {}
 
       renderWishes();
+      wishesForm.reset();
 
-      rsvpForm.reset();
-      if (rsvpSuccessAlert) {
-        rsvpSuccessAlert.style.display = 'block';
+      // Format WhatsApp Pre-filled text message
+      const textMessage = 
+        `💐 *જીગર અને સેજુ શુભ લગ્ન શુભેચ્છા* 💐\n\n` +
+        `*તરફથી:* ${name}\n` +
+        `*શુભેચ્છા સંદેશ:* ${message}\n\n` +
+        `શ્રી જીગર અને સેજુ ના સુખી દાંપત્યજીવન ની શુભકામનાઓ! ❤️`;
+
+      const encodedText = encodeURIComponent(textMessage);
+      const whatsappNumber = "9313087211";
+      const whatsappUrl = `https://api.whatsapp.com/send?phone=91${whatsappNumber}&text=${encodedText}`;
+
+      // Open in a new tab to redirect to WhatsApp
+      window.open(whatsappUrl, '_blank');
+
+      if (successAlert) {
+        successAlert.style.display = 'block';
         setTimeout(() => {
-          rsvpSuccessAlert.style.display = 'none';
-        }, 6000);
+          successAlert.style.display = 'none';
+        }, 5000);
       }
     });
   }
@@ -715,15 +629,15 @@ function initCalendarGenerator() {
       const icsContent = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Jigo & Seju Wedding//IN",
+        "PRODID:-//Jigar & Seju Wedding//IN",
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
         "BEGIN:VEVENT",
-        "UID:jigo-seju-wedding-2026@ahir.dwarka",
+        "UID:jigar-seju-wedding-2026@ahir.dwarka",
         "DTSTART:20261208T043000Z",
         "DTEND:20261210T183000Z",
-        "SUMMARY:Jigo & Seju Royal Wedding Celebrations (જીગો & સેજુ શુભ લગ્ન)",
-        "DESCRIPTION:Three-day wedding festivities for Jigo & Seju: Sagai (8 Dec), Mandap Muhurt & Preetibhojan (9 Dec), Grand Wedding Ceremony (10 Dec).",
+        "SUMMARY:Er. Jigar & Seju Royal Wedding Celebrations (જીગર & સેજુ શુભ લગ્ન)",
+        "DESCRIPTION:Three-day wedding festivities for Er. Jigar & Seju: Sagai (8 Dec), Mandap Muhurt & Preetibhojan (9 Dec), Grand Wedding Ceremony (10 Dec).",
         "LOCATION:Ganeshgadh Ahir Samaj, Kalyanpur, Devbhumi Dwarka, Gujarat 361320",
         "STATUS:CONFIRMED",
         "END:VEVENT",
@@ -733,7 +647,7 @@ function initCalendarGenerator() {
       const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
       const link = document.createElement("a");
       link.href = window.URL.createObjectURL(blob);
-      link.setAttribute("download", "Jigo_Seju_Wedding_Dec2026.ics");
+      link.setAttribute("download", "Jigar_Seju_Wedding_Dec2026.ics");
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -753,13 +667,13 @@ function initWhatsAppShare() {
       const text = encodeURIComponent(
         `💐 *॥ શ્રી ગણેશાય નમઃ ॥ જય દ્વારકાધીશ ॥* 💐\n\n` +
         `You are cordially invited to the auspicious Wedding Celebrations of:\n` +
-        `💍 *JIGO & SEJU* (જીગો & સેજુ)\n\n` +
+        `💍 *Er. JIGAR & SEJU* (જીગર & સેજુ)\n\n` +
         `📅 *Dates:* 8, 9 & 10 December 2026\n` +
         `📍 *Ceremonies & Venues:*\n` +
         `• 8 Dec: Sagai (Sanosari Ahir Samaj)\n` +
         `• 9 Dec: Mandap Muhurt & Dinner 9:00 PM (Sanosari Ahir Samaj)\n` +
         `• 10 Dec: Grand Wedding Ceremony (Ganeshgadh Ahir Samaj, Kalyanpur, Devbhumi Dwarka)\n\n` +
-        `🌟 Special Performances by Singer Vanita Patel (વાગડ નું ઘરેનુ), Devin Odedra (બારડીનો મોરલો) & Fardin Khumbhiya Dhol Team!\n\n` +
+        `🌟 Special Performances by Singer Vanita Patel, Devin Odedra & Fardin Khumbhiya Dhol Team!\n\n` +
         `View our official digital invitation website and scratch to reveal the date here:\n` +
         window.location.href
       );
