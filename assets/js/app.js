@@ -13,6 +13,7 @@ document.addEventListener('DOMContentLoaded', () => {
   initAudioPlayer();
   initPetalsEffect();
   initGalleryLightbox();
+  initVideoModal();
   initVenueTabs();
   initWishesForm();
   initCalendarGenerator();
@@ -144,13 +145,15 @@ function initScratchCard() {
       const totalPixels = pixels.length / 4;
 
       // Sample every 16th pixel for performance
+      let sampledPixels = 0;
       for (let i = 3; i < pixels.length; i += 16) {
+        sampledPixels++;
         if (pixels[i] === 0) {
-          transparentPixels += 4;
+          transparentPixels++;
         }
       }
 
-      const percent = (transparentPixels / totalPixels) * 100;
+      const percent = (transparentPixels / sampledPixels) * 100;
       if (percent > 40) {
         revealFull();
       }
@@ -184,6 +187,7 @@ function initScratchCard() {
   }, { passive: false });
   canvas.addEventListener('touchmove', scratch, { passive: false });
   window.addEventListener('touchend', () => { isDrawing = false; });
+  canvas.style.touchAction = 'none';
 
   if (resetBtn) {
     resetBtn.addEventListener('click', (e) => {
@@ -200,13 +204,18 @@ function initScratchCard() {
    Language Switcher Controller
    ========================================================================== */
 function initLanguageSwitch() {
-  const savedLang = localStorage.getItem('wedding_lang') || 'gu';
+  let savedLang = 'gu';
+  try {
+    savedLang = localStorage.getItem('wedding_lang') || 'gu';
+  } catch (e) {}
   setAppLanguage(savedLang);
 }
 
 function setAppLanguage(lang) {
   document.documentElement.setAttribute('data-lang', lang);
-  localStorage.setItem('wedding_lang', lang);
+  try {
+    localStorage.setItem('wedding_lang', lang);
+  } catch (e) {}
 
   // Update button active states across top left and nav toggles
   document.querySelectorAll('.lang-btn, .nav-lang-btn').forEach(btn => {
@@ -323,6 +332,11 @@ function initAudioPlayer() {
 function initPetalsEffect() {
   const canvas = document.getElementById('petals-canvas');
   if (!canvas) return;
+  const reduceMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  if (reduceMotion) {
+    canvas.remove();
+    return;
+  }
   const ctx = canvas.getContext('2d');
 
   let width = (canvas.width = window.innerWidth);
@@ -333,7 +347,7 @@ function initPetalsEffect() {
     height = canvas.height = window.innerHeight;
   });
 
-  const count = 30;
+  const count = window.innerWidth < 600 ? 12 : 24;
   const particles = [];
 
   const colors = [
@@ -373,6 +387,7 @@ function initPetalsEffect() {
     ctx.restore();
   }
 
+  let animationFrame;
   function animate() {
     ctx.clearRect(0, 0, width, height);
     for (let i = 0; i < particles.length; i++) {
@@ -387,10 +402,17 @@ function initPetalsEffect() {
       }
       drawHeart(p);
     }
-    requestAnimationFrame(animate);
+    animationFrame = requestAnimationFrame(animate);
   }
 
   animate();
+  document.addEventListener('visibilitychange', () => {
+    if (document.hidden) {
+      cancelAnimationFrame(animationFrame);
+    } else {
+      animate();
+    }
+  });
 }
 
 /* ==========================================================================
@@ -408,6 +430,7 @@ function initGalleryLightbox() {
 
   let currentIndex = 0;
   const imageSources = [];
+  let visibleIndices = [];
 
   galleryItems.forEach((item, index) => {
     const img = item.querySelector('img');
@@ -419,6 +442,8 @@ function initGalleryLightbox() {
     });
   });
 
+  visibleIndices = imageSources.map((_, index) => index);
+
   filterBtns.forEach(btn => {
     btn.addEventListener('click', () => {
       filterBtns.forEach(b => b.classList.remove('active'));
@@ -426,12 +451,17 @@ function initGalleryLightbox() {
       const filter = btn.getAttribute('data-filter');
 
       galleryItems.forEach(item => {
-        if (filter === 'all' || item.getAttribute('data-category') === filter) {
+        const isVisible = filter === 'all' || item.getAttribute('data-category') === filter;
+        if (isVisible) {
           item.style.display = 'block';
         } else {
           item.style.display = 'none';
         }
       });
+
+      visibleIndices = imageSources
+        .map((source, index) => source.category === filter || filter === 'all' ? index : -1)
+        .filter(index => index !== -1);
     });
   });
 
@@ -439,11 +469,13 @@ function initGalleryLightbox() {
     currentIndex = index;
     updateLightbox();
     modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
   }
 
   function closeLightbox() {
     modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
   }
 
@@ -455,12 +487,14 @@ function initGalleryLightbox() {
   }
 
   function showPrev() {
-    currentIndex = (currentIndex - 1 + imageSources.length) % imageSources.length;
+    const currentVisiblePosition = Math.max(0, visibleIndices.indexOf(currentIndex));
+    currentIndex = visibleIndices[(currentVisiblePosition - 1 + visibleIndices.length) % visibleIndices.length];
     updateLightbox();
   }
 
   function showNext() {
-    currentIndex = (currentIndex + 1) % imageSources.length;
+    const currentVisiblePosition = Math.max(0, visibleIndices.indexOf(currentIndex));
+    currentIndex = visibleIndices[(currentVisiblePosition + 1) % visibleIndices.length];
     updateLightbox();
   }
 
@@ -482,8 +516,43 @@ function initGalleryLightbox() {
   });
 }
 
-/* ==========================================================================
-   7. Interactive Venue Tabs (Sanosari & Ganeshgadh Ahir Samaj)
+/* ============================================================================
+   7. Video teaser modal
+   ========================================================================== */
+function initVideoModal() {
+  const trigger = document.getElementById('video-play-btn');
+  const modal = document.getElementById('video-modal');
+  const closeBtn = document.getElementById('video-modal-close');
+  const video = document.getElementById('wedding-video');
+
+  if (!trigger || !modal || !closeBtn || !video) return;
+
+  function closeVideo() {
+    modal.classList.remove('active');
+    modal.setAttribute('aria-hidden', 'true');
+    video.pause();
+    document.body.style.overflow = '';
+  }
+
+  function openVideo() {
+    modal.classList.add('active');
+    modal.setAttribute('aria-hidden', 'false');
+    document.body.style.overflow = 'hidden';
+    video.play().catch(() => {});
+  }
+
+  trigger.addEventListener('click', openVideo);
+  closeBtn.addEventListener('click', closeVideo);
+  modal.addEventListener('click', (event) => {
+    if (event.target === modal) closeVideo();
+  });
+  document.addEventListener('keydown', (event) => {
+    if (event.key === 'Escape' && modal.classList.contains('active')) closeVideo();
+  });
+}
+
+/* ============================================================================
+   8. Interactive Venue Tabs (Sanosari & Ganeshgadh Ahir Samaj)
    ========================================================================== */
 function initVenueTabs() {
   const tabs = document.querySelectorAll('.venue-tab-btn');
@@ -599,7 +668,7 @@ function initWishesForm() {
       const whatsappUrl = `https://api.whatsapp.com/send?phone=91${whatsappNumber}&text=${encodedText}`;
 
       // Open in a new tab to redirect to WhatsApp
-      window.open(whatsappUrl, '_blank');
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
       if (successAlert) {
         successAlert.style.display = 'block';
@@ -679,7 +748,7 @@ function initWhatsAppShare() {
         window.location.href
       );
 
-      window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank');
+      window.open(`https://api.whatsapp.com/send?text=${text}`, '_blank', 'noopener,noreferrer');
     });
   });
 }
@@ -691,13 +760,34 @@ function initNavbarScroll() {
   const navbar = document.querySelector('.site-navbar');
   if (!navbar) return;
 
-  window.addEventListener('scroll', () => {
+  const updateNavbar = () => {
     if (window.scrollY > 50) {
       navbar.classList.add('scrolled');
     } else {
       navbar.classList.remove('scrolled');
     }
-  });
+  };
+
+  updateNavbar();
+  window.addEventListener('scroll', updateNavbar, { passive: true });
+
+  const navLinks = [...document.querySelectorAll('.nav-link[href^="#"]')];
+  const sections = navLinks
+    .map(link => document.querySelector(link.getAttribute('href')))
+    .filter(Boolean);
+
+  if ('IntersectionObserver' in window && sections.length) {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (!entry.isIntersecting) return;
+        navLinks.forEach(link => {
+          link.classList.toggle('active', link.getAttribute('href') === `#${entry.target.id}`);
+        });
+      });
+    }, { rootMargin: '-30% 0px -60% 0px', threshold: 0 });
+
+    sections.forEach(section => observer.observe(section));
+  }
 }
 
 /* ==========================================================================
@@ -709,11 +799,26 @@ function initMobileMenu() {
   const navLinks = document.querySelectorAll('.nav-link');
 
   if (toggleBtn && navMenu) {
-    toggleBtn.addEventListener('click', () => {
-      navMenu.classList.toggle('open');
+    toggleBtn.setAttribute('aria-expanded', 'false');
+    navMenu.id = navMenu.id || 'primary-navigation';
+    toggleBtn.setAttribute('aria-controls', navMenu.id);
+
+    const closeMenu = () => {
+      navMenu.classList.remove('open');
+      toggleBtn.setAttribute('aria-expanded', 'false');
       const icon = toggleBtn.querySelector('i');
       if (icon) {
-        if (navMenu.classList.contains('open')) {
+        icon.classList.remove('fa-times');
+        icon.classList.add('fa-bars');
+      }
+    };
+
+    toggleBtn.addEventListener('click', () => {
+      const isOpen = navMenu.classList.toggle('open');
+      toggleBtn.setAttribute('aria-expanded', String(isOpen));
+      const icon = toggleBtn.querySelector('i');
+      if (icon) {
+        if (isOpen) {
           icon.classList.remove('fa-bars');
           icon.classList.add('fa-times');
         } else {
@@ -724,14 +829,13 @@ function initMobileMenu() {
     });
 
     navLinks.forEach(link => {
-      link.addEventListener('click', () => {
-        navMenu.classList.remove('open');
-        const icon = toggleBtn.querySelector('i');
-        if (icon) {
-          icon.classList.remove('fa-times');
-          icon.classList.add('fa-bars');
-        }
-      });
+      link.addEventListener('click', closeMenu);
+    });
+
+    document.addEventListener('click', (event) => {
+      if (navMenu.classList.contains('open') && !navMenu.contains(event.target) && !toggleBtn.contains(event.target)) {
+        closeMenu();
+      }
     });
   }
 }

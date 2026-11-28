@@ -4,6 +4,8 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#4d0a16">
+  <meta name="color-scheme" content="light">
   <title>Er. Jigar & Seju | Royal Wedding Invitation (એન્જી. જીગર & સેજુ શુભ લગ્ન)</title>
   <meta name="description"
     content="Official Wedding Invitation of Er. Jigar & Seju. Join us in celebrating 3 days of joyous festivities from 8th to 10th December 2026 in Devbhumi Dwarka, Gujarat.">
@@ -352,6 +354,8 @@
 
 <body>
 
+  <a class="skip-link" href="#hero">Skip to invitation</a>
+
   <!-- =====================================================================
        CINEMATIC WEDDING INTRO — HTML
        ===================================================================== -->
@@ -483,6 +487,10 @@
         <i class="fas fa-envelope-open-text" aria-hidden="true"></i>
         <span class="lang-en">Open Invitation</span>
         <span class="lang-gu">નિમંત્રણ પત્રિકા ખોલો</span>
+      </button>
+      <button id="intro-skip-btn" type="button" aria-label="Skip the opening animation">
+        <span class="lang-en">Skip intro</span>
+        <span class="lang-gu">પરિચય છોડો</span>
       </button>
 
     </div>
@@ -1279,9 +1287,9 @@
       <div class="video-teaser-card">
         <img src="assets/images/couple-3.jpg" alt="Pre-Wedding Film Poster" class="video-poster-img">
         <div class="video-teaser-overlay">
-          <div class="video-play-pulse" title="Play Film Teaser">
+          <button class="video-play-pulse" id="video-play-btn" type="button" title="Play Film Teaser" aria-label="Play the wedding film teaser">
             <i class="fas fa-play" style="margin-left: 4px;"></i>
-          </div>
+          </button>
           <h3 class="video-title"><span class="lang-en">The Royal Wedding Film Teaser</span><span class="lang-gu">ધ રોયલ
               વેડિંગ ફિલ્મ ટીઝર</span></h3>
           <p style="color: var(--color-gold-light); font-size: 1.05rem; margin-bottom: 14px;">
@@ -1578,15 +1586,27 @@
   <!-- (Old music toggle btn removed — replaced by #bg-music-ctrl above) -->
 
   <!-- Lightbox Viewer Modal -->
-  <div id="lightbox-modal" class="lightbox-modal">
+  <div id="lightbox-modal" class="lightbox-modal" role="dialog" aria-modal="true" aria-labelledby="lightbox-caption" aria-hidden="true">
     <div class="lightbox-content-box">
-      <span id="lightbox-close" class="lightbox-close-btn">&times;</span>
+      <button id="lightbox-close" class="lightbox-close-btn" type="button" aria-label="Close photo viewer">&times;</button>
       <button id="lightbox-prev" class="lightbox-nav-btn lightbox-prev-btn" aria-label="Previous image"><i
           class="fas fa-chevron-left"></i></button>
       <img id="lightbox-img" src="" alt="Zoomed Couple Photo">
       <button id="lightbox-next" class="lightbox-nav-btn lightbox-next-btn" aria-label="Next image"><i
           class="fas fa-chevron-right"></i></button>
       <div id="lightbox-caption" class="lightbox-caption"></div>
+    </div>
+  </div>
+
+  <div id="video-modal" class="video-modal" role="dialog" aria-modal="true" aria-labelledby="video-modal-title" aria-hidden="true">
+    <div class="video-modal-card">
+      <button id="video-modal-close" class="video-modal-close" type="button" aria-label="Close video">&times;</button>
+      <p class="video-modal-kicker"><i class="fas fa-film"></i> <span class="lang-en">Wedding film teaser</span><span class="lang-gu">લગ્ન ફિલ્મ ટીઝર</span></p>
+      <h2 id="video-modal-title"><span class="lang-en">Jigar &amp; Seju — Together Forever</span><span class="lang-gu">જીગર અને સેજુ — સદાય સાથે</span></h2>
+      <video id="wedding-video" controls preload="metadata" playsinline poster="assets/images/couple-3.jpg">
+        <source src="WhatsApp%20Video%202026-08-26%20at%208.55.10%20PM.mp4" type="video/mp4">
+        <span class="lang-en">Your browser does not support video playback.</span><span class="lang-gu">તમારું બ્રાઉઝર વિડિયો ચલાવી શકતું નથી.</span>
+      </video>
     </div>
   </div>
 
@@ -1628,7 +1648,7 @@
       ['#intro-canvas','#intro-glow','#intro-ornament','#intro-lang-select',
        '#intro-om','#intro-shloka','#intro-div1','#intro-div2',
        '#intro-name-jigar','#intro-name-amp','#intro-name-seju',
-       '#intro-tagline','#intro-date','#intro-enter-btn'].forEach(function(id){
+       '#intro-tagline','#intro-date','#intro-enter-btn','#intro-skip-btn'].forEach(function(id){
         var el = document.querySelector(id);
         if (el) el.style.opacity = '1';
       });
@@ -1810,6 +1830,11 @@
       },
     8.6);
 
+    tl.fromTo('#intro-skip-btn',
+      { opacity: 0, y: 8 },
+      { opacity: 1, y: 0, duration: 0.5 },
+    9.1);
+
     /* ================================================================
        AUDIO LOGIC — unchanged from working implementation
        ================================================================ */
@@ -1850,25 +1875,32 @@
     /* ================================================================
        ENTER BUTTON — cinematic exit
        ================================================================ */
-    function setupEnterButton() {
-      enterBtn.addEventListener('click', function() {
+    function closeIntro() {
+        if (introScreen.style.display === 'none') return;
 
         /* Kill the entrance timeline to avoid conflicts */
-        tl.kill && tl.kill();
+        if (typeof tl !== 'undefined' && tl && tl.kill) tl.kill();
 
-        /* Start music inside user gesture */
+        /* Start music inside user gesture when the full button is used. */
         if (!musicActive) { musicActive = true; playMusic(); }
 
-        /* --- EXIT ANIMATION SEQUENCE --- */
-        var exit = gsap.timeline({
-          onComplete: function() {
-            /* Fully remove intro from DOM flow */
+        function finishIntro() {
             introScreen.setAttribute('aria-hidden', 'true');
             introScreen.style.display = 'none';
             document.body.style.overflow = '';
             particlesRunning = false;
-            /* Show music button */
             if (musicCtrl) { musicCtrl.style.display = 'flex'; syncMusicBtn(); }
+        }
+
+        if (typeof gsap === 'undefined') {
+          finishIntro();
+          return;
+        }
+
+        /* --- EXIT ANIMATION SEQUENCE --- */
+        var exit = gsap.timeline({
+          onComplete: function() {
+            finishIntro();
           }
         });
 
@@ -1903,6 +1935,23 @@
           duration: 0.85, ease: 'power2.inOut'
         }, 0.45);
 
+    }
+
+    function setupEnterButton() {
+      enterBtn.addEventListener('click', closeIntro);
+      var skipBtn = document.getElementById('intro-skip-btn');
+      if (skipBtn) {
+        skipBtn.addEventListener('click', function() {
+          /* Skipping does not force audio on; visitors can enable it later. */
+          musicMuted = true;
+          closeIntro();
+        });
+      }
+      document.addEventListener('keydown', function(event) {
+        if (event.key === 'Escape' && introScreen.style.display !== 'none') {
+          musicMuted = true;
+          closeIntro();
+        }
       });
     }
 

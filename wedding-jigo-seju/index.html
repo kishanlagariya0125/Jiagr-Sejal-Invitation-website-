@@ -69,6 +69,7 @@
       height: 100%;
       pointer-events: none;
     }
+
     #intro-border-path {
       fill: none;
       stroke: #c59b27;
@@ -87,12 +88,18 @@
       pointer-events: none;
       opacity: 0;
     }
-    #intro-ornament circle, #intro-ornament line, #intro-ornament polygon {
+
+    * #intro-ornament circle,
+    #intro-ornament line,
+    #intro-ornament polygon {
       transform-origin: center;
       transform-box: fill-box;
     }
+
     /* Inner ring counter-rotates via GSAP */
-    .orn-ring-inner { transform-origin: 100px 100px; }
+    .orn-ring-inner {
+      transform-origin: 100px 100px;
+    }
 
     /* Central radial glow */
     #intro-glow {
@@ -103,7 +110,7 @@
       width: min(360px, 65vw);
       height: min(360px, 65vw);
       border-radius: 50%;
-      background: radial-gradient(circle, rgba(197,155,39,0.18) 0%, transparent 70%);
+      background: radial-gradient(circle, rgba(197, 155, 39, 0.18) 0%, transparent 70%);
       pointer-events: none;
       opacity: 0;
     }
@@ -116,11 +123,11 @@
       width: 50%;
       height: 140%;
       background: linear-gradient(105deg,
-        transparent 0%,
-        rgba(255,230,130,0.08) 40%,
-        rgba(255,220,100,0.16) 50%,
-        rgba(255,230,130,0.08) 60%,
-        transparent 100%);
+          transparent 0%,
+          rgba(255, 230, 130, 0.08) 40%,
+          rgba(255, 220, 100, 0.16) 50%,
+          rgba(255, 230, 130, 0.08) 60%,
+          transparent 100%);
       pointer-events: none;
       opacity: 0;
     }
@@ -134,9 +141,10 @@
       align-items: center;
       gap: 6px;
     }
+
     .intro-lang-title {
       font-size: 0.72rem;
-      color: rgba(245,230,178,0.7);
+      color: rgba(245, 230, 178, 0.7);
       letter-spacing: 1.2px;
       text-transform: uppercase;
       font-family: 'Montserrat', sans-serif;
@@ -157,7 +165,7 @@
     #intro-om {
       font-size: clamp(2rem, 5vw, 3rem);
       color: #d4af37;
-      text-shadow: 0 0 20px rgba(212,175,55,0.9), 0 0 50px rgba(212,175,55,0.4);
+      text-shadow: 0 0 20px rgba(212, 175, 55, 0.9), 0 0 50px rgba(212, 175, 55, 0.4);
       letter-spacing: 0.15em;
       margin-bottom: 4px;
       opacity: 0;
@@ -167,7 +175,7 @@
     #intro-shloka {
       font-family: 'Anek Gujarati', 'Rasa', serif;
       font-size: clamp(0.7rem, 2vw, 0.95rem);
-      color: rgba(212,175,55,0.7);
+      color: rgba(212, 175, 55, 0.7);
       letter-spacing: 0.06em;
       margin-bottom: 2px;
       opacity: 0;
@@ -187,24 +195,26 @@
       font-family: 'Great Vibes', cursive;
       font-size: clamp(2.4rem, 7.5vw, 4.8rem);
       color: #f5e6b2;
-      text-shadow: 0 4px 18px rgba(0,0,0,0.6), 0 0 28px rgba(212,175,55,0.25);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6), 0 0 28px rgba(212, 175, 55, 0.25);
       line-height: 1;
       display: block;
       opacity: 0;
     }
+
     #intro-name-amp {
       font-family: 'Great Vibes', cursive;
       font-size: clamp(1.6rem, 4vw, 2.8rem);
       color: #d4af37;
-      text-shadow: 0 0 18px rgba(212,175,55,0.7);
+      text-shadow: 0 0 18px rgba(212, 175, 55, 0.7);
       display: block;
       opacity: 0;
     }
+
     #intro-name-seju {
       font-family: 'Great Vibes', cursive;
       font-size: clamp(2.4rem, 7.5vw, 4.8rem);
       color: #f5e6b2;
-      text-shadow: 0 4px 18px rgba(0,0,0,0.6), 0 0 28px rgba(212,175,55,0.25);
+      text-shadow: 0 4px 18px rgba(0, 0, 0, 0.6), 0 0 28px rgba(212, 175, 55, 0.25);
       line-height: 1;
       display: block;
       opacity: 0;
@@ -214,7 +224,7 @@
     #intro-tagline {
       font-family: 'Montserrat', sans-serif;
       font-size: clamp(0.58rem, 1.6vw, 0.75rem);
-      color: rgba(245,230,178,0.65);
+      color: rgba(245, 230, 178, 0.65);
       letter-spacing: 0.3em;
       text-transform: uppercase;
       margin-top: 6px;
@@ -226,8 +236,8 @@
       display: inline-flex;
       align-items: center;
       gap: 8px;
-      background: rgba(197,155,39,0.1);
-      border: 1px solid rgba(197,155,39,0.32);
+      background: rgba(197, 155, 39, 0.1);
+      border: 1px solid rgba(197, 155, 39, 0.32);
       border-radius: 40px;
       padding: 6px 18px;
       font-family: 'Cormorant Garamond', serif;
@@ -237,7 +247,11 @@
       margin-top: 14px;
       opacity: 0;
     }
-    #intro-date i { color: #d4af37; font-size: 0.8em; }
+
+    #intro-date i {
+      color: #d4af37;
+      font-size: 0.8em;
+    }
 
     /* Enter button — starts invisible, GSAP reveals it */
     #intro-enter-btn {
@@ -259,18 +273,25 @@
       position: relative;
       overflow: hidden;
       opacity: 0;
-      box-shadow: 0 8px 30px rgba(0,0,0,0.5), inset 0 1px 0 rgba(255,255,255,0.4);
+      box-shadow: 0 8px 30px rgba(0, 0, 0, 0.5), inset 0 1px 0 rgba(255, 255, 255, 0.4);
       transition: transform 0.18s ease;
     }
+
     #intro-enter-btn::before {
       content: '';
       position: absolute;
       inset: 0;
-      background: linear-gradient(135deg, rgba(255,255,255,0.28) 0%, transparent 55%);
+      background: linear-gradient(135deg, rgba(255, 255, 255, 0.28) 0%, transparent 55%);
       pointer-events: none;
     }
-    #intro-enter-btn:hover  { transform: scale(1.05); }
-    #intro-enter-btn:active { transform: scale(0.96); }
+
+    #intro-enter-btn:hover {
+      transform: scale(1.05);
+    }
+
+    #intro-enter-btn:active {
+      transform: scale(0.96);
+    }
 
     /* Corner ornaments */
     .intro-corner {
@@ -280,11 +301,34 @@
       pointer-events: none;
       opacity: 0;
     }
-    .intro-corner svg { width: 100%; height: 100%; }
-    .intro-corner-tl { top: 10px; left: 10px; }
-    .intro-corner-tr { top: 10px; right: 10px; transform: scaleX(-1); }
-    .intro-corner-bl { bottom: 10px; left: 10px; transform: scaleY(-1); }
-    .intro-corner-br { bottom: 10px; right: 10px; transform: scale(-1); }
+
+    .intro-corner svg {
+      width: 100%;
+      height: 100%;
+    }
+
+    .intro-corner-tl {
+      top: 10px;
+      left: 10px;
+    }
+
+    .intro-corner-tr {
+      top: 10px;
+      right: 10px;
+      transform: scaleX(-1);
+    }
+
+    .intro-corner-bl {
+      bottom: 10px;
+      left: 10px;
+      transform: scaleY(-1);
+    }
+
+    .intro-corner-br {
+      bottom: 10px;
+      right: 10px;
+      transform: scale(-1);
+    }
 
     /* ================================================================
        AUDIO — always hidden
@@ -293,7 +337,8 @@
       display: none !important;
       visibility: hidden !important;
       position: absolute !important;
-      width: 0 !important; height: 0 !important;
+      width: 0 !important;
+      height: 0 !important;
     }
 
     /* ================================================================
@@ -301,11 +346,13 @@
        ================================================================ */
     #bg-music-ctrl {
       position: fixed;
-      bottom: 24px; right: 24px;
+      bottom: 24px;
+      right: 24px;
       z-index: 9999;
-      width: 50px; height: 50px;
+      width: 50px;
+      height: 50px;
       border-radius: 50%;
-      border: 2px solid rgba(212,175,55,0.5);
+      border: 2px solid rgba(212, 175, 55, 0.5);
       cursor: pointer;
       background: linear-gradient(135deg, #781324 0%, #4d0a16 100%);
       color: #d4af37;
@@ -313,39 +360,84 @@
       display: none;
       align-items: center;
       justify-content: center;
-      box-shadow: 0 4px 20px rgba(0,0,0,0.45);
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.45);
       transition: transform 0.22s ease, box-shadow 0.22s ease, background 0.3s ease;
       outline: none;
     }
-    #bg-music-ctrl:hover     { transform: scale(1.13); box-shadow: 0 6px 28px rgba(0,0,0,0.5), 0 0 0 6px rgba(212,175,55,0.12); }
-    #bg-music-ctrl:focus-visible { outline: 2px solid #d4af37; outline-offset: 3px; }
-    #bg-music-ctrl.muted     { background: linear-gradient(135deg, #2a2a2a 0%, #111 100%); color: #666; border-color: rgba(255,255,255,0.1); }
+
+    #bg-music-ctrl:hover {
+      transform: scale(1.13);
+      box-shadow: 0 6px 28px rgba(0, 0, 0, 0.5), 0 0 0 6px rgba(212, 175, 55, 0.12);
+    }
+
+    #bg-music-ctrl:focus-visible {
+      outline: 2px solid #d4af37;
+      outline-offset: 3px;
+    }
+
+    #bg-music-ctrl.muted {
+      background: linear-gradient(135deg, #2a2a2a 0%, #111 100%);
+      color: #666;
+      border-color: rgba(255, 255, 255, 0.1);
+    }
+
     #bg-music-ctrl::after {
       content: attr(data-tooltip);
-      position: absolute; right: calc(100% + 10px); top: 50%;
+      position: absolute;
+      right: calc(100% + 10px);
+      top: 50%;
       transform: translateY(-50%);
-      background: rgba(30,5,5,0.92); color: #f3e5ab;
-      font-family: 'Montserrat', sans-serif; font-size: 0.7rem; letter-spacing: 0.06em;
-      white-space: nowrap; padding: 5px 10px; border-radius: 6px;
-      pointer-events: none; opacity: 0; transition: opacity 0.2s ease;
-      border: 1px solid rgba(212,175,55,0.25);
+      background: rgba(30, 5, 5, 0.92);
+      color: #f3e5ab;
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.06em;
+      white-space: nowrap;
+      padding: 5px 10px;
+      border-radius: 6px;
+      pointer-events: none;
+      opacity: 0;
+      transition: opacity 0.2s ease;
+      border: 1px solid rgba(212, 175, 55, 0.25);
     }
-    #bg-music-ctrl:hover::after { opacity: 1; }
+
+    #bg-music-ctrl:hover::after {
+      opacity: 1;
+    }
 
     /* ================================================================
        RESPONSIVE
        ================================================================ */
     @media (max-width: 480px) {
-      .intro-corner          { width: 64px; height: 64px; }
-      #intro-enter-btn       { padding: 12px 26px; }
-      #bg-music-ctrl         { width: 44px; height: 44px; bottom: 16px; right: 16px; }
-      #bg-music-ctrl::after  { display: none; }
+      .intro-corner {
+        width: 64px;
+        height: 64px;
+      }
+
+      #intro-enter-btn {
+        padding: 12px 26px;
+      }
+
+      #bg-music-ctrl {
+        width: 44px;
+        height: 44px;
+        bottom: 16px;
+        right: 16px;
+      }
+
+      #bg-music-ctrl::after {
+        display: none;
+      }
     }
+
     /* ================================================================
        REDUCED MOTION — skip to final state
        ================================================================ */
     @media (prefers-reduced-motion: reduce) {
-      #wedding-intro-screen * { animation: none !important; transition: none !important; }
+      #wedding-intro-screen * {
+        animation: none !important;
+        transition: none !important;
+      }
     }
   </style>
 </head>
@@ -363,23 +455,21 @@
     <!-- Full-screen animated border frame -->
     <svg id="intro-border-svg" viewBox="0 0 1000 600" preserveAspectRatio="none">
       <!-- Border drawn via GSAP stroke-dashoffset -->
-      <rect id="intro-border-path" x="18" y="14" width="964" height="572" rx="4"
-            stroke="#c59b27" stroke-width="1.2" fill="none"
-            stroke-dasharray="3032" stroke-dashoffset="3032"/>
+      <rect id="intro-border-path" x="18" y="14" width="964" height="572" rx="4" stroke="#c59b27" stroke-width="1.2"
+        fill="none" stroke-dasharray="3032" stroke-dashoffset="3032" />
       <!-- Inner border -->
-      <rect id="intro-border-inner" x="26" y="22" width="948" height="556" rx="2"
-            stroke="rgba(197,155,39,0.4)" stroke-width="0.6" fill="none"
-            stroke-dasharray="3000" stroke-dashoffset="3000"/>
+      <rect id="intro-border-inner" x="26" y="22" width="948" height="556" rx="2" stroke="rgba(197,155,39,0.4)"
+        stroke-width="0.6" fill="none" stroke-dasharray="3000" stroke-dashoffset="3000" />
       <!-- Corner diamonds -->
       <g id="intro-corner-diamonds" opacity="0">
-        <polygon points="18,14 28,14 18,24" fill="#c59b27"/>
-        <polygon points="982,14 972,14 982,24" fill="#c59b27"/>
-        <polygon points="18,586 28,586 18,576" fill="#c59b27"/>
-        <polygon points="982,586 972,586 982,576" fill="#c59b27"/>
-        <circle cx="18"  cy="14"  r="3" fill="#d4af37"/>
-        <circle cx="982" cy="14"  r="3" fill="#d4af37"/>
-        <circle cx="18"  cy="586" r="3" fill="#d4af37"/>
-        <circle cx="982" cy="586" r="3" fill="#d4af37"/>
+        <polygon points="18,14 28,14 18,24" fill="#c59b27" />
+        <polygon points="982,14 972,14 982,24" fill="#c59b27" />
+        <polygon points="18,586 28,586 18,576" fill="#c59b27" />
+        <polygon points="982,586 972,586 982,576" fill="#c59b27" />
+        <circle cx="18" cy="14" r="3" fill="#d4af37" />
+        <circle cx="982" cy="14" r="3" fill="#d4af37" />
+        <circle cx="18" cy="586" r="3" fill="#d4af37" />
+        <circle cx="982" cy="586" r="3" fill="#d4af37" />
       </g>
     </svg>
 
@@ -392,38 +482,40 @@
     <!-- Central ornament SVG -->
     <svg id="intro-ornament" viewBox="0 0 200 200" xmlns="http://www.w3.org/2000/svg" fill="none">
       <!-- Outer ring -->
-      <circle id="orn-r1" cx="100" cy="100" r="96" stroke="#c59b27" stroke-width="0.7"
-              opacity="0" stroke-dasharray="603" stroke-dashoffset="603"/>
+      <circle id="orn-r1" cx="100" cy="100" r="96" stroke="#c59b27" stroke-width="0.7" opacity="0"
+        stroke-dasharray="603" stroke-dashoffset="603" />
       <!-- Dashed ring -->
-      <circle id="orn-r2" cx="100" cy="100" r="78" stroke="#c59b27" stroke-width="0.45"
-              stroke-dasharray="4 5" opacity="0"/>
+      <circle id="orn-r2" cx="100" cy="100" r="78" stroke="#c59b27" stroke-width="0.45" stroke-dasharray="4 5"
+        opacity="0" />
       <!-- Mid ring (counter-rotates) -->
-      <circle id="orn-r3" cx="100" cy="100" r="60" stroke="#c59b27" stroke-width="0.55"
-              opacity="0" stroke-dasharray="377" stroke-dashoffset="377"/>
+      <circle id="orn-r3" cx="100" cy="100" r="60" stroke="#c59b27" stroke-width="0.55" opacity="0"
+        stroke-dasharray="377" stroke-dashoffset="377" />
       <!-- Inner ring -->
       <circle id="orn-r4" cx="100" cy="100" r="42" stroke="rgba(197,155,39,0.5)" stroke-width="0.4"
-              stroke-dasharray="264" stroke-dashoffset="264" opacity="0"/>
+        stroke-dasharray="264" stroke-dashoffset="264" opacity="0" />
       <!-- Radial lines (8 spokes) -->
       <g id="orn-spokes" stroke="#c59b27" stroke-width="0.4" opacity="0">
-        <line x1="100" y1="4"   x2="100" y2="196"/>
-        <line x1="4"   y1="100" x2="196" y2="100"/>
-        <line x1="29"  y1="29"  x2="171" y2="171"/>
-        <line x1="171" y1="29"  x2="29"  y2="171"/>
+        <line x1="100" y1="4" x2="100" y2="196" />
+        <line x1="4" y1="100" x2="196" y2="100" />
+        <line x1="29" y1="29" x2="171" y2="171" />
+        <line x1="171" y1="29" x2="29" y2="171" />
       </g>
       <!-- Diamond accents at cardinal points -->
       <g id="orn-diamonds" opacity="0" fill="#c59b27">
-        <polygon points="100,8  104,96 100,100 96,96"/>
-        <polygon points="100,192 104,104 100,100 96,104"/>
-        <polygon points="8,100  96,104  100,100 96,96"/>
-        <polygon points="192,100 104,104 100,100 104,96"/>
+        <polygon points="100,8  104,96 100,100 96,96" />
+        <polygon points="100,192 104,104 100,100 96,104" />
+        <polygon points="8,100  96,104  100,100 96,96" />
+        <polygon points="192,100 104,104 100,100 104,96" />
       </g>
       <!-- Center glow dot -->
-      <circle id="orn-center" cx="100" cy="100" r="5" fill="#d4af37" opacity="0"
-              filter="url(#orn-glow-filter)"/>
+      <circle id="orn-center" cx="100" cy="100" r="5" fill="#d4af37" opacity="0" filter="url(#orn-glow-filter)" />
       <defs>
         <filter id="orn-glow-filter" x="-100%" y="-100%" width="300%" height="300%">
-          <feGaussianBlur stdDeviation="4" result="blur"/>
-          <feMerge><feMergeNode in="blur"/><feMergeNode in="SourceGraphic"/></feMerge>
+          <feGaussianBlur stdDeviation="4" result="blur" />
+          <feMerge>
+            <feMergeNode in="blur" />
+            <feMergeNode in="SourceGraphic" />
+          </feMerge>
         </filter>
       </defs>
     </svg>
@@ -438,7 +530,8 @@
           <span class="lang-gu">ભાષા પસંદ કરો</span>
         </span>
         <div class="navbar-lang-switcher" title="Toggle Language (ભાષા બદલો)">
-          <button class="lang-btn active" id="intro-btn-gu" data-lang="gu" onclick="switchLanguage('gu')">ગુજરાતી</button>
+          <button class="lang-btn active" id="intro-btn-gu" data-lang="gu"
+            onclick="switchLanguage('gu')">ગુજરાતી</button>
           <span class="lang-sep">|</span>
           <button class="lang-btn" id="intro-btn-en" data-lang="en" onclick="switchLanguage('en')">English</button>
         </div>
@@ -488,9 +581,7 @@
     </div>
   </div>
   <!-- Custom floating music control (revealed after intro exits) -->
-  <button id="bg-music-ctrl"
-          aria-label="Music playing — click to mute"
-          data-tooltip="Music On">
+  <button id="bg-music-ctrl" aria-label="Music playing — click to mute" data-tooltip="Music On">
     <i class="fas fa-volume-up" id="bg-music-icon"></i>
   </button>
 
@@ -529,12 +620,13 @@
   <!-- Sticky Navbar -->
   <header class="site-navbar">
     <div class="container navbar-container">
-      
+
       <a href="#hero" class="nav-brand">
         <div class="brand-monogram">J&amp;S</div>
         <div class="brand-text">
           <span class="brand-title">Jigar &amp; Seju</span>
-          <span class="brand-date"><span class="lang-en">9 DEC 2026 • DWARKA</span><span class="lang-gu">૯ ડિસે ૨૦૨૬ • દ્વારકા</span></span>
+          <span class="brand-date"><span class="lang-en">9 DEC 2026 • DWARKA</span><span class="lang-gu">૯ ડિસે ૨૦૨૬ •
+              દ્વારકા</span></span>
         </div>
       </a>
 
@@ -1171,16 +1263,18 @@
         <div class="well-wisher-logo-circle">
           <img src="assets/images/lct.jpeg" alt="LAGARIYA CONSTRUCTION AND TEAMS">
         </div>
-        
+
         <!-- Elegant Connector -->
         <div class="well-wisher-connector"></div>
-        
+
         <!-- Rectangular Wish Card -->
         <div class="well-wisher-wishes-card">
           <h3 class="well-wisher-name">LAGARIYA CONSTRUCTION AND TEAMS</h3>
           <p class="well-wisher-wishes-text">
-            <span class="lang-en">Heartiest congratulations to Jigar &amp; Seju on their wedding! Wishing the couple a lifetime of love, happiness, and prosperity.</span>
-            <span class="lang-gu">નવદંપતી જીગર અને સેજુને શુભ લગ્ન પ્રસંગે હાર્દિક શુભેચ્છાઓ! આપ બંનેનું નવું જીવન સુખ, પ્રેમ અને સફળતાથી સભર રહે તેવી સ્નેહભરી મંગલ કામનાઓ.</span>
+            <span class="lang-en">Heartiest congratulations to Jigar &amp; Seju on their wedding! Wishing the couple a
+              lifetime of love, happiness, and prosperity.</span>
+            <span class="lang-gu">નવદંપતી જીગર અને સેજુને શુભ લગ્ન પ્રસંગે હાર્દિક શુભેચ્છાઓ! આપ બંનેનું નવું જીવન સુખ,
+              પ્રેમ અને સફળતાથી સભર રહે તેવી સ્નેહભરી મંગલ કામનાઓ.</span>
           </p>
         </div>
       </div>
@@ -1531,8 +1625,11 @@
         <p class="credit-hero-name-guj">કિશન લગારીયા</p>
         <div class="credit-gold-divider"></div>
         <p class="credit-blessing-quote">
-          <span class="lang-en">"Heartiest congratulations to my dearest brother Jigar &amp; sister-in-law Seju! May your holy union be blessed with eternal love, boundless joy, and divine grace."</span>
-          <span class="lang-gu">"મારા વહાલા મોટાભાઈ જીગર અને ભાભી સેજુને શુભ લગ્ન પ્રસંગે અંતઃકરણપૂર્વક હાર્દિક મંગલકામનાઓ! આપ બંનેનું દાંપત્ય જીવન સ્નેહ, સમૃદ્ધિ અને અપાર ખુશીઓથી સદા મહેકતું રહે તેવી પ્રભુ ચરણોમાં પ્રાર્થના."</span>
+          <span class="lang-en">"Heartiest congratulations to my dearest brother Jigar &amp; sister-in-law Seju! May
+            your holy union be blessed with eternal love, boundless joy, and divine grace."</span>
+          <span class="lang-gu">"મારા વહાલા મોટાભાઈ જીગર અને ભાભી સેજુને શુભ લગ્ન પ્રસંગે અંતઃકરણપૂર્વક હાર્દિક
+            મંગલકામનાઓ! આપ બંનેનું દાંપત્ય જીવન સ્નેહ, સમૃદ્ધિ અને અપાર ખુશીઓથી સદા મહેકતું રહે તેવી પ્રભુ ચરણોમાં
+            પ્રાર્થના."</span>
         </p>
         <div class="credit-badge-bottom">
           <i class="fas fa-crown"></i>
@@ -1597,324 +1694,325 @@
        CINEMATIC WEDDING INTRO — Logic
        ===================================================================== -->
   <script>
-  /* ================================================================
-     CINEMATIC WEDDING INTRO — GSAP Timeline
-     ================================================================ */
-  (function () {
-    'use strict';
-
-    /* ---- DOM refs ---- */
-    var introScreen = document.getElementById('wedding-intro-screen');
-    var enterBtn    = document.getElementById('intro-enter-btn');
-    var bgAudio     = document.getElementById('bg-wedding-audio');
-    var musicCtrl   = document.getElementById('bg-music-ctrl');
-    var musicIcon   = document.getElementById('bg-music-icon');
-
-    if (!introScreen || !enterBtn) return;
-
-    /* Guard: clean up any stray controls attribute */
-    if (bgAudio) bgAudio.removeAttribute('controls');
-
-    /* Lock scroll */
-    document.body.style.overflow = 'hidden';
-
     /* ================================================================
-       REDUCED MOTION FALLBACK
-       Skip straight to final state, no GSAP timeline
+       CINEMATIC WEDDING INTRO — GSAP Timeline
        ================================================================ */
-    var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-    if (reducedMotion || typeof gsap === 'undefined') {
-      /* Fallback: show everything immediately */
-      ['#intro-canvas','#intro-glow','#intro-ornament','#intro-lang-select',
-       '#intro-om','#intro-shloka','#intro-div1','#intro-div2',
-       '#intro-name-jigar','#intro-name-amp','#intro-name-seju',
-       '#intro-tagline','#intro-date','#intro-enter-btn'].forEach(function(id){
-        var el = document.querySelector(id);
-        if (el) el.style.opacity = '1';
-      });
-      document.querySelector('#intro-border-path').style.strokeDashoffset = '0';
-      document.querySelector('#intro-ornament').style.opacity = '1';
-      setupEnterButton();
-      return;
-    }
+    (function () {
+      'use strict';
 
-    /* ================================================================
-       PARTICLE CANVAS — Canvas 2D gold dust
-       ================================================================ */
-    var canvas = document.getElementById('intro-canvas');
-    var particlesRunning = false;
-    if (canvas) {
-      var ctx = canvas.getContext('2d');
-      var cw, ch;
-      function sizeCanvas() { cw = canvas.width = window.innerWidth; ch = canvas.height = window.innerHeight; }
-      sizeCanvas();
-      window.addEventListener('resize', sizeCanvas);
+      /* ---- DOM refs ---- */
+      var introScreen = document.getElementById('wedding-intro-screen');
+      var enterBtn = document.getElementById('intro-enter-btn');
+      var bgAudio = document.getElementById('bg-wedding-audio');
+      var musicCtrl = document.getElementById('bg-music-ctrl');
+      var musicIcon = document.getElementById('bg-music-icon');
 
-      var pts = [];
-      for (var i = 0; i < 70; i++) {
-        pts.push({
-          x: Math.random() * window.innerWidth,
-          y: Math.random() * window.innerHeight,
-          r: Math.random() * 1.8 + 0.4,
-          sx: (Math.random() - 0.5) * 0.28,
-          sy: -(Math.random() * 0.42 + 0.12),
-          o: Math.random() * 0.45 + 0.1,
-          ph: Math.random() * Math.PI * 2
-        });
+      if (!introScreen || !enterBtn) return;
+
+      /* Guard: clean up any stray controls attribute */
+      if (bgAudio) bgAudio.removeAttribute('controls');
+
+      /* Lock scroll */
+      document.body.style.overflow = 'hidden';
+
+      /* ================================================================
+         REDUCED MOTION FALLBACK
+         Skip straight to final state, no GSAP timeline
+         ================================================================ */
+      var reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      if (reducedMotion || typeof gsap === 'undefined') {
+        /* Fallback: show everything immediately */
+        ['#intro-canvas', '#intro-glow', '#intro-ornament', '#intro-lang-select',
+          '#intro-om', '#intro-shloka', '#intro-div1', '#intro-div2',
+          '#intro-name-jigar', '#intro-name-amp', '#intro-name-seju',
+          '#intro-tagline', '#intro-date', '#intro-enter-btn'].forEach(function (id) {
+            var el = document.querySelector(id);
+            if (el) el.style.opacity = '1';
+          });
+        document.querySelector('#intro-border-path').style.strokeDashoffset = '0';
+        document.querySelector('#intro-ornament').style.opacity = '1';
+        setupEnterButton();
+        return;
       }
-      particlesRunning = true;
-      (function drawPts() {
-        if (!particlesRunning) return;
-        ctx.clearRect(0, 0, cw, ch);
-        for (var k = 0; k < pts.length; k++) {
-          var p = pts[k]; p.ph += 0.028;
-          var a = p.o * (0.6 + 0.4 * Math.sin(p.ph));
-          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832);
-          ctx.fillStyle = 'rgba(212,175,55,' + a + ')'; ctx.fill();
-          p.x += p.sx; p.y += p.sy;
-          if (p.y < -5) { p.y = ch + 5; p.x = Math.random() * cw; }
-          if (p.x < -5) { p.x = cw + 5; }
-          if (p.x > cw + 5) { p.x = -5; }
-        }
-        requestAnimationFrame(drawPts);
-      }());
-    }
 
-    /* ================================================================
-       GSAP TIMELINE — 8 SEQUENTIAL STAGES
-       ================================================================ */
-    var tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+      /* ================================================================
+         PARTICLE CANVAS — Canvas 2D gold dust
+         ================================================================ */
+      var canvas = document.getElementById('intro-canvas');
+      var particlesRunning = false;
+      if (canvas) {
+        var ctx = canvas.getContext('2d');
+        var cw, ch;
+        function sizeCanvas() { cw = canvas.width = window.innerWidth; ch = canvas.height = window.innerHeight; }
+        sizeCanvas();
+        window.addEventListener('resize', sizeCanvas);
 
-    /* --- STAGE 0 (0s): Background tints from near-black to deep crimson --- */
-    tl.to('#wedding-intro-screen', {
-      background: 'radial-gradient(ellipse at 50% 40%, #5c0d18 0%, #2d0006 50%, #0e0002 100%)',
-      duration: 1.8, ease: 'none'
-    }, 0);
-
-    /* --- STAGE 1 (0.3s): Border draws around the screen --- */
-    tl.to('#intro-border-path', {
-      strokeDashoffset: 0, duration: 2.2, ease: 'power1.inOut'
-    }, 0.3);
-    tl.to('#intro-border-inner', {
-      strokeDashoffset: 0, duration: 2.0, ease: 'power1.inOut'
-    }, 0.6);
-    tl.to('#intro-corner-diamonds', {
-      opacity: 1, duration: 0.5
-    }, 2.2);
-
-    /* --- STAGE 1b: Canvas particles fade in --- */
-    tl.to('#intro-canvas', { opacity: 0.6, duration: 1.2 }, 0.8);
-
-    /* --- STAGE 1c (1.0s): Language selector prompt fades/slides in --- */
-    tl.fromTo('#intro-lang-select',
-      { opacity: 0, y: -12 },
-      { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' },
-    1.0);
-
-    /* --- STAGE 2 (1.6s): Central glow expands --- */
-    tl.fromTo('#intro-glow',
-      { opacity: 0, scale: 0.3 },
-      { opacity: 1, scale: 1, duration: 1.1, ease: 'power3.out' },
-    1.6);
-
-    /* --- STAGE 2b: Ornament rings reveal one by one --- */
-    tl.fromTo('#intro-ornament',
-      { opacity: 0, scale: 0.5, rotation: -15, transformOrigin: '50% 50%' },
-      { opacity: 1, scale: 1, rotation: 0, duration: 1.0, ease: 'back.out(1.4)' },
-    1.8);
-    /* Outer ring stroke draw */
-    tl.to('#orn-r1', { strokeDashoffset: 0, opacity: 0.9, duration: 1.1, ease: 'power2.inOut' }, 2.0);
-    tl.to('#orn-r2', { opacity: 0.5, duration: 0.5 }, 2.8);
-    tl.to('#orn-r3', { strokeDashoffset: 0, opacity: 0.75, duration: 0.9, ease: 'power2.inOut' }, 2.5);
-    tl.to('#orn-r4', { strokeDashoffset: 0, opacity: 0.55, duration: 0.8, ease: 'power2.inOut' }, 2.9);
-    /* Spokes fan in */
-    tl.fromTo('#orn-spokes', { opacity: 0, scale: 0.6, transformOrigin: '100px 100px' },
-      { opacity: 0.55, scale: 1, duration: 0.7 }, 3.0);
-    /* Diamond accents pop in */
-    tl.to('#orn-diamonds', { opacity: 0.8, duration: 0.35 }, 3.4);
-    /* Center glow dot */
-    tl.fromTo('#orn-center',
-      { opacity: 0, r: 2 },
-      { opacity: 1, r: 6, duration: 0.6, ease: 'elastic.out(1.5, 0.5)', attr: { r: 6 } }, 3.6);
-
-    /* Slow continuous outer ring rotation — looping */
-    gsap.to('#orn-r1', { rotation: 360, transformOrigin: '100px 100px', duration: 35, ease: 'none', repeat: -1 });
-    /* Counter-rotation on inner ring */
-    gsap.to('#orn-r3', { rotation: -360, transformOrigin: '100px 100px', duration: 22, ease: 'none', repeat: -1 });
-
-    /* --- STAGE 3 (3.8s): OM + shloka blessing --- */
-    tl.fromTo('#intro-om',
-      { opacity: 0, y: 18, filter: 'blur(8px)' },
-      { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out' },
-    3.8);
-    tl.fromTo('#intro-shloka',
-      { opacity: 0, y: 10 },
-      { opacity: 1, y: 0, duration: 0.7 },
-    4.4);
-
-    /* --- Divider 1 draws --- */
-    tl.fromTo('#intro-div1',
-      { width: '0px', opacity: 0 },
-      { width: 'min(240px, 62vw)', opacity: 0.85, duration: 0.8, ease: 'power2.inOut' },
-    4.9);
-
-    /* --- STAGE 4 (5.3s): Names reveal sequentially --- */
-    tl.fromTo('#intro-name-jigar',
-      { opacity: 0, x: -40, filter: 'blur(6px)' },
-      { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out' },
-    5.3);
-    tl.fromTo('#intro-name-amp',
-      { opacity: 0, scale: 0.4, filter: 'blur(4px)' },
-      { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.65, ease: 'back.out(2)' },
-    5.85);
-    tl.fromTo('#intro-name-seju',
-      { opacity: 0, x: 40, filter: 'blur(6px)' },
-      { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out' },
-    6.1);
-
-    /* --- STAGE 5 (6.7s): Tagline + divider 2 + date --- */
-    tl.fromTo('#intro-tagline',
-      { opacity: 0, y: 10, letterSpacing: '0.5em' },
-      { opacity: 1, y: 0, letterSpacing: '0.3em', duration: 0.8 },
-    6.7);
-    tl.fromTo('#intro-div2',
-      { width: '0px', opacity: 0 },
-      { width: 'min(200px, 55vw)', opacity: 0.7, duration: 0.7, ease: 'power2.inOut' },
-    7.2);
-    tl.fromTo('#intro-date',
-      { opacity: 0, y: 12, scale: 0.92 },
-      { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'power2.out' },
-    7.65);
-
-    /* --- LIGHT SWEEP (7.8s): cinematic shimmer passes across --- */
-    tl.fromTo('#intro-light-sweep',
-      { opacity: 0, x: '-60%' },
-      { opacity: 1, x: '160%', duration: 1.4, ease: 'power1.inOut' },
-    7.8);
-
-    /* --- STAGE 6 (8.6s): ENTER button rises in + pulse starts --- */
-    tl.fromTo('#intro-enter-btn',
-      { opacity: 0, y: 24, scale: 0.88 },
-      { opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'back.out(1.6)',
-        onComplete: function() {
-          /* Begin subtle button pulse after reveal */
-          gsap.to('#intro-enter-btn', {
-            boxShadow: '0 0 0 14px rgba(212,175,55,0.0), 0 8px 30px rgba(0,0,0,0.5)',
-            duration: 1.5, ease: 'power1.inOut', repeat: -1, yoyo: true,
-            keyframes: [
-              { boxShadow: '0 0 0 0px rgba(212,175,55,0.55), 0 8px 30px rgba(0,0,0,0.5)', duration: 0.01 },
-              { boxShadow: '0 0 0 14px rgba(212,175,55,0.0), 0 8px 30px rgba(0,0,0,0.5)', duration: 1.5 }
-            ]
+        var pts = [];
+        for (var i = 0; i < 70; i++) {
+          pts.push({
+            x: Math.random() * window.innerWidth,
+            y: Math.random() * window.innerHeight,
+            r: Math.random() * 1.8 + 0.4,
+            sx: (Math.random() - 0.5) * 0.28,
+            sy: -(Math.random() * 0.42 + 0.12),
+            o: Math.random() * 0.45 + 0.1,
+            ph: Math.random() * Math.PI * 2
           });
         }
-      },
-    8.6);
-
-    /* ================================================================
-       AUDIO LOGIC — unchanged from working implementation
-       ================================================================ */
-    var musicActive = false;
-    var musicMuted  = false;
-
-    function playMusic() {
-      if (!bgAudio || musicMuted) return;
-      bgAudio.volume = 0.65;
-      var p = bgAudio.play();
-      if (p && p.catch) p.catch(function(e) { console.info('Audio gesture required:', e.message); });
-    }
-
-    function syncMusicBtn() {
-      if (!musicCtrl || !musicIcon) return;
-      if (!bgAudio || bgAudio.paused || musicMuted) {
-        musicCtrl.classList.add('muted');
-        musicIcon.className = 'fas fa-volume-mute';
-        musicCtrl.setAttribute('aria-label', 'Music muted — click to unmute');
-        musicCtrl.setAttribute('data-tooltip', 'Music Off');
-      } else {
-        musicCtrl.classList.remove('muted');
-        musicIcon.className = 'fas fa-volume-up';
-        musicCtrl.setAttribute('aria-label', 'Music playing — click to mute');
-        musicCtrl.setAttribute('data-tooltip', 'Music On');
-      }
-    }
-
-    if (musicCtrl) {
-      musicCtrl.addEventListener('click', function() {
-        if (!bgAudio) return;
-        if (bgAudio.paused) { bgAudio.play().catch(function(){}); musicMuted = false; }
-        else                { bgAudio.pause(); musicMuted = true; }
-        syncMusicBtn();
-      });
-    }
-
-    /* ================================================================
-       ENTER BUTTON — cinematic exit
-       ================================================================ */
-    function setupEnterButton() {
-      enterBtn.addEventListener('click', function() {
-
-        /* Kill the entrance timeline to avoid conflicts */
-        tl.kill && tl.kill();
-
-        /* Start music inside user gesture */
-        if (!musicActive) { musicActive = true; playMusic(); }
-
-        /* --- EXIT ANIMATION SEQUENCE --- */
-        var exit = gsap.timeline({
-          onComplete: function() {
-            /* Fully remove intro from DOM flow */
-            introScreen.setAttribute('aria-hidden', 'true');
-            introScreen.style.display = 'none';
-            document.body.style.overflow = '';
-            particlesRunning = false;
-            /* Show music button */
-            if (musicCtrl) { musicCtrl.style.display = 'flex'; syncMusicBtn(); }
+        particlesRunning = true;
+        (function drawPts() {
+          if (!particlesRunning) return;
+          ctx.clearRect(0, 0, cw, ch);
+          for (var k = 0; k < pts.length; k++) {
+            var p = pts[k]; p.ph += 0.028;
+            var a = p.o * (0.6 + 0.4 * Math.sin(p.ph));
+            ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 6.2832);
+            ctx.fillStyle = 'rgba(212,175,55,' + a + ')'; ctx.fill();
+            p.x += p.sx; p.y += p.sy;
+            if (p.y < -5) { p.y = ch + 5; p.x = Math.random() * cw; }
+            if (p.x < -5) { p.x = cw + 5; }
+            if (p.x > cw + 5) { p.x = -5; }
           }
+          requestAnimationFrame(drawPts);
+        }());
+      }
+
+      /* ================================================================
+         GSAP TIMELINE — 8 SEQUENTIAL STAGES
+         ================================================================ */
+      var tl = gsap.timeline({ defaults: { ease: 'power2.out' } });
+
+      /* --- STAGE 0 (0s): Background tints from near-black to deep crimson --- */
+      tl.to('#wedding-intro-screen', {
+        background: 'radial-gradient(ellipse at 50% 40%, #5c0d18 0%, #2d0006 50%, #0e0002 100%)',
+        duration: 1.8, ease: 'none'
+      }, 0);
+
+      /* --- STAGE 1 (0.3s): Border draws around the screen --- */
+      tl.to('#intro-border-path', {
+        strokeDashoffset: 0, duration: 2.2, ease: 'power1.inOut'
+      }, 0.3);
+      tl.to('#intro-border-inner', {
+        strokeDashoffset: 0, duration: 2.0, ease: 'power1.inOut'
+      }, 0.6);
+      tl.to('#intro-corner-diamonds', {
+        opacity: 1, duration: 0.5
+      }, 2.2);
+
+      /* --- STAGE 1b: Canvas particles fade in --- */
+      tl.to('#intro-canvas', { opacity: 0.6, duration: 1.2 }, 0.8);
+
+      /* --- STAGE 1c (1.0s): Language selector prompt fades/slides in --- */
+      tl.fromTo('#intro-lang-select',
+        { opacity: 0, y: -12 },
+        { opacity: 1, y: 0, duration: 0.9, ease: 'power2.out' },
+        1.0);
+
+      /* --- STAGE 2 (1.6s): Central glow expands --- */
+      tl.fromTo('#intro-glow',
+        { opacity: 0, scale: 0.3 },
+        { opacity: 1, scale: 1, duration: 1.1, ease: 'power3.out' },
+        1.6);
+
+      /* --- STAGE 2b: Ornament rings reveal one by one --- */
+      tl.fromTo('#intro-ornament',
+        { opacity: 0, scale: 0.5, rotation: -15, transformOrigin: '50% 50%' },
+        { opacity: 1, scale: 1, rotation: 0, duration: 1.0, ease: 'back.out(1.4)' },
+        1.8);
+      /* Outer ring stroke draw */
+      tl.to('#orn-r1', { strokeDashoffset: 0, opacity: 0.9, duration: 1.1, ease: 'power2.inOut' }, 2.0);
+      tl.to('#orn-r2', { opacity: 0.5, duration: 0.5 }, 2.8);
+      tl.to('#orn-r3', { strokeDashoffset: 0, opacity: 0.75, duration: 0.9, ease: 'power2.inOut' }, 2.5);
+      tl.to('#orn-r4', { strokeDashoffset: 0, opacity: 0.55, duration: 0.8, ease: 'power2.inOut' }, 2.9);
+      /* Spokes fan in */
+      tl.fromTo('#orn-spokes', { opacity: 0, scale: 0.6, transformOrigin: '100px 100px' },
+        { opacity: 0.55, scale: 1, duration: 0.7 }, 3.0);
+      /* Diamond accents pop in */
+      tl.to('#orn-diamonds', { opacity: 0.8, duration: 0.35 }, 3.4);
+      /* Center glow dot */
+      tl.fromTo('#orn-center',
+        { opacity: 0, r: 2 },
+        { opacity: 1, r: 6, duration: 0.6, ease: 'elastic.out(1.5, 0.5)', attr: { r: 6 } }, 3.6);
+
+      /* Slow continuous outer ring rotation — looping */
+      gsap.to('#orn-r1', { rotation: 360, transformOrigin: '100px 100px', duration: 35, ease: 'none', repeat: -1 });
+      /* Counter-rotation on inner ring */
+      gsap.to('#orn-r3', { rotation: -360, transformOrigin: '100px 100px', duration: 22, ease: 'none', repeat: -1 });
+
+      /* --- STAGE 3 (3.8s): OM + shloka blessing --- */
+      tl.fromTo('#intro-om',
+        { opacity: 0, y: 18, filter: 'blur(8px)' },
+        { opacity: 1, y: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out' },
+        3.8);
+      tl.fromTo('#intro-shloka',
+        { opacity: 0, y: 10 },
+        { opacity: 1, y: 0, duration: 0.7 },
+        4.4);
+
+      /* --- Divider 1 draws --- */
+      tl.fromTo('#intro-div1',
+        { width: '0px', opacity: 0 },
+        { width: 'min(240px, 62vw)', opacity: 0.85, duration: 0.8, ease: 'power2.inOut' },
+        4.9);
+
+      /* --- STAGE 4 (5.3s): Names reveal sequentially --- */
+      tl.fromTo('#intro-name-jigar',
+        { opacity: 0, x: -40, filter: 'blur(6px)' },
+        { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out' },
+        5.3);
+      tl.fromTo('#intro-name-amp',
+        { opacity: 0, scale: 0.4, filter: 'blur(4px)' },
+        { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.65, ease: 'back.out(2)' },
+        5.85);
+      tl.fromTo('#intro-name-seju',
+        { opacity: 0, x: 40, filter: 'blur(6px)' },
+        { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out' },
+        6.1);
+
+      /* --- STAGE 5 (6.7s): Tagline + divider 2 + date --- */
+      tl.fromTo('#intro-tagline',
+        { opacity: 0, y: 10, letterSpacing: '0.5em' },
+        { opacity: 1, y: 0, letterSpacing: '0.3em', duration: 0.8 },
+        6.7);
+      tl.fromTo('#intro-div2',
+        { width: '0px', opacity: 0 },
+        { width: 'min(200px, 55vw)', opacity: 0.7, duration: 0.7, ease: 'power2.inOut' },
+        7.2);
+      tl.fromTo('#intro-date',
+        { opacity: 0, y: 12, scale: 0.92 },
+        { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: 'power2.out' },
+        7.65);
+
+      /* --- LIGHT SWEEP (7.8s): cinematic shimmer passes across --- */
+      tl.fromTo('#intro-light-sweep',
+        { opacity: 0, x: '-60%' },
+        { opacity: 1, x: '160%', duration: 1.4, ease: 'power1.inOut' },
+        7.8);
+
+      /* --- STAGE 6 (8.6s): ENTER button rises in + pulse starts --- */
+      tl.fromTo('#intro-enter-btn',
+        { opacity: 0, y: 24, scale: 0.88 },
+        {
+          opacity: 1, y: 0, scale: 1, duration: 0.8, ease: 'back.out(1.6)',
+          onComplete: function () {
+            /* Begin subtle button pulse after reveal */
+            gsap.to('#intro-enter-btn', {
+              boxShadow: '0 0 0 14px rgba(212,175,55,0.0), 0 8px 30px rgba(0,0,0,0.5)',
+              duration: 1.5, ease: 'power1.inOut', repeat: -1, yoyo: true,
+              keyframes: [
+                { boxShadow: '0 0 0 0px rgba(212,175,55,0.55), 0 8px 30px rgba(0,0,0,0.5)', duration: 0.01 },
+                { boxShadow: '0 0 0 14px rgba(212,175,55,0.0), 0 8px 30px rgba(0,0,0,0.5)', duration: 1.5 }
+              ]
+            });
+          }
+        },
+        8.6);
+
+      /* ================================================================
+         AUDIO LOGIC — unchanged from working implementation
+         ================================================================ */
+      var musicActive = false;
+      var musicMuted = false;
+
+      function playMusic() {
+        if (!bgAudio || musicMuted) return;
+        bgAudio.volume = 0.65;
+        var p = bgAudio.play();
+        if (p && p.catch) p.catch(function (e) { console.info('Audio gesture required:', e.message); });
+      }
+
+      function syncMusicBtn() {
+        if (!musicCtrl || !musicIcon) return;
+        if (!bgAudio || bgAudio.paused || musicMuted) {
+          musicCtrl.classList.add('muted');
+          musicIcon.className = 'fas fa-volume-mute';
+          musicCtrl.setAttribute('aria-label', 'Music muted — click to unmute');
+          musicCtrl.setAttribute('data-tooltip', 'Music Off');
+        } else {
+          musicCtrl.classList.remove('muted');
+          musicIcon.className = 'fas fa-volume-up';
+          musicCtrl.setAttribute('aria-label', 'Music playing — click to mute');
+          musicCtrl.setAttribute('data-tooltip', 'Music On');
+        }
+      }
+
+      if (musicCtrl) {
+        musicCtrl.addEventListener('click', function () {
+          if (!bgAudio) return;
+          if (bgAudio.paused) { bgAudio.play().catch(function () { }); musicMuted = false; }
+          else { bgAudio.pause(); musicMuted = true; }
+          syncMusicBtn();
         });
+      }
 
-        /* Button press feedback */
-        exit.to('#intro-enter-btn', { scale: 0.92, duration: 0.12, ease: 'power2.in' });
+      /* ================================================================
+         ENTER BUTTON — cinematic exit
+         ================================================================ */
+      function setupEnterButton() {
+        enterBtn.addEventListener('click', function () {
 
-        /* Glow expands outward — invitation 'opening' */
-        exit.to('#intro-glow', {
-          width: '200vw', height: '200vw',
-          opacity: 0.7, duration: 0.7, ease: 'power2.in'
-        }, 0.08);
+          /* Kill the entrance timeline to avoid conflicts */
+          tl.kill && tl.kill();
 
-        /* Central ornament & names zoom forward */
-        exit.to(['#intro-ornament', '#intro-content'], {
-          scale: 1.18, opacity: 0, duration: 0.75, ease: 'power2.in'
-        }, 0.08);
+          /* Start music inside user gesture */
+          if (!musicActive) { musicActive = true; playMusic(); }
 
-        /* Light sweep flashes through */
-        exit.fromTo('#intro-light-sweep',
-          { opacity: 0, x: '-60%' },
-          { opacity: 1, x: '160%', duration: 0.55, ease: 'power3.in' },
-        0.1);
+          /* --- EXIT ANIMATION SEQUENCE --- */
+          var exit = gsap.timeline({
+            onComplete: function () {
+              /* Fully remove intro from DOM flow */
+              introScreen.setAttribute('aria-hidden', 'true');
+              introScreen.style.display = 'none';
+              document.body.style.overflow = '';
+              particlesRunning = false;
+              /* Show music button */
+              if (musicCtrl) { musicCtrl.style.display = 'flex'; syncMusicBtn(); }
+            }
+          });
 
-        /* Border fades */
-        exit.to(['#intro-border-svg', '#intro-canvas'], {
-          opacity: 0, duration: 0.6
-        }, 0.2);
+          /* Button press feedback */
+          exit.to('#intro-enter-btn', { scale: 0.92, duration: 0.12, ease: 'power2.in' });
 
-        /* Entire screen fades + zooms */
-        exit.to('#wedding-intro-screen', {
-          opacity: 0, scale: 1.06,
-          duration: 0.85, ease: 'power2.inOut'
-        }, 0.45);
+          /* Glow expands outward — invitation 'opening' */
+          exit.to('#intro-glow', {
+            width: '200vw', height: '200vw',
+            opacity: 0.7, duration: 0.7, ease: 'power2.in'
+          }, 0.08);
 
-      });
-    }
+          /* Central ornament & names zoom forward */
+          exit.to(['#intro-ornament', '#intro-content'], {
+            scale: 1.18, opacity: 0, duration: 0.75, ease: 'power2.in'
+          }, 0.08);
 
-    setupEnterButton();
+          /* Light sweep flashes through */
+          exit.fromTo('#intro-light-sweep',
+            { opacity: 0, x: '-60%' },
+            { opacity: 1, x: '160%', duration: 0.55, ease: 'power3.in' },
+            0.1);
 
-    /* Global hook for any other code */
-    window.playWeddingMusic = function() {
-      if (!bgAudio || !bgAudio.paused) return;
-      musicMuted = false; playMusic(); syncMusicBtn();
-    };
+          /* Border fades */
+          exit.to(['#intro-border-svg', '#intro-canvas'], {
+            opacity: 0, duration: 0.6
+          }, 0.2);
 
-  }());
+          /* Entire screen fades + zooms */
+          exit.to('#wedding-intro-screen', {
+            opacity: 0, scale: 1.06,
+            duration: 0.85, ease: 'power2.inOut'
+          }, 0.45);
+
+        });
+      }
+
+      setupEnterButton();
+
+      /* Global hook for any other code */
+      window.playWeddingMusic = function () {
+        if (!bgAudio || !bgAudio.paused) return;
+        musicMuted = false; playMusic(); syncMusicBtn();
+      };
+
+    }());
   </script>
 </body>
 
