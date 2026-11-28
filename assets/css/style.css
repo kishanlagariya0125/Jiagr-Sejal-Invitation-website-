@@ -3101,9 +3101,9 @@ button {
 
 /* Heart-shaped date reveal */
 .scratch-canvas-container {
-  width: min(92vw, 380px);
-  max-width: 380px;
-  height: 300px;
+  width: min(88vw, 340px);
+  max-width: 340px;
+  height: 360px;
   border: 0;
   border-radius: 0;
   clip-path: polygon(
@@ -3204,8 +3204,8 @@ button {
   }
 
   .scratch-canvas-container {
-    width: min(94vw, 340px);
-    height: 270px;
+    width: min(88vw, 310px);
+    height: 330px;
   }
 }
 
