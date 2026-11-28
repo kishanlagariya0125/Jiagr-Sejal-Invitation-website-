@@ -4,14 +4,14 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Er. Jigar & Seju | Royal Wedding Invitation (એન્જી. જીગર & સેજુ શુભ લગ્ન)</title>
+  <title>Er. Jigar & Sejal | Royal Wedding Invitation (એન્જી. જીગર & સેજલ શુભ લગ્ન)</title>
   <meta name="description"
-    content="Official Wedding Invitation of Er. Jigar & Seju. Join us in celebrating 3 days of joyous festivities from 8th to 10th December 2026 in Devbhumi Dwarka, Gujarat.">
+    content="Official Wedding Invitation of Er. Jigar & Sejal. Join us in celebrating 3 days of joyous festivities from 8th to 10th December 2026 in Devbhumi Dwarka, Gujarat.">
   <meta name="keywords"
-    content="Er. Jigar and Seju Wedding, Ahir Samaj Wedding, Kalyanpur Dwarka, Devin Odedra, Gujarati Wedding Invitation">
+    content="Er. Jigar and Sejal Wedding, Ahir Samaj Wedding, Kalyanpur Dwarka, Devin Odedra, Gujarati Wedding Invitation">
 
 
-  <meta property="og:title" content="Er. Jigar & Seju | Royal Wedding Invitation">
+  <meta property="og:title" content="Er. Jigar & Sejal | Royal Wedding Invitation">
   <meta property="og:description"
     content="8th, 9th & 10th December 2026 - Sanosari & Ganeshgadh Ahir Samaj, Devbhumi Dwarka. Click to view invitation details.">
   <meta property="og:image" content="assets/images/couple-1.jpg">
@@ -210,7 +210,7 @@
       opacity: 0;
     }
 
-    #intro-name-seju {
+    #intro-name-sejal {
       font-family: 'Great Vibes', cursive;
       font-size: clamp(2.4rem, 7.5vw, 4.8rem);
       color: #f5e6b2;
@@ -431,6 +431,45 @@
     }
 
     /* ================================================================
+       ANIMATED CLICK-HINT ARROW
+       ================================================================ */
+    #intro-click-hint {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 4px;
+      margin-top: 14px;
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .click-hint-arrow {
+      width: 32px;
+      height: 40px;
+      animation: hintBounce 1.3s ease-in-out infinite;
+      filter: drop-shadow(0 0 6px rgba(212, 175, 55, 0.7));
+    }
+
+    .click-hint-text {
+      font-family: 'Montserrat', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(212, 175, 55, 0.75);
+      animation: hintPulse 1.3s ease-in-out infinite;
+    }
+
+    @keyframes hintBounce {
+      0%, 100% { transform: translateY(0);   opacity: 0.5; }
+      50%       { transform: translateY(7px); opacity: 1;   }
+    }
+
+    @keyframes hintPulse {
+      0%, 100% { opacity: 0.4; }
+      50%       { opacity: 1;   }
+    }
+
+    /* ================================================================
        REDUCED MOTION — skip to final state
        ================================================================ */
     @media (prefers-reduced-motion: reduce) {
@@ -550,8 +589,8 @@
       <!-- Stage 4: Names — each on its own line for staggered reveal -->
       <div style="line-height:1.15; margin: 4px 0;">
         <span id="intro-name-jigar">Jigar</span>
-        <span id="intro-name-amp">&amp;</span>
-        <span id="intro-name-seju">Seju</span>
+        <span id="intro-name-amp" aria-label="Hastmelap"><i class="fas fa-handshake" aria-hidden="true"></i></span>
+        <span id="intro-name-sejal">Sejal</span>
       </div>
 
       <!-- Stage 5: Supporting text -->
@@ -577,6 +616,20 @@
         <span class="lang-en">Open Invitation</span>
         <span class="lang-gu">નિમંત્રણ પત્રિકા ખોલો</span>
       </button>
+
+      <!-- Animated click-hint arrow -->
+      <div id="intro-click-hint">
+        <div class="click-hint-arrow">
+          <svg viewBox="0 0 40 50" xmlns="http://www.w3.org/2000/svg" fill="none">
+            <path d="M20 2 L20 36" stroke="#d4af37" stroke-width="2" stroke-linecap="round"/>
+            <path d="M8 24 L20 38 L32 24" stroke="#d4af37" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+          </svg>
+        </div>
+        <span class="click-hint-text">
+          <span class="lang-en">Tap here to open</span>
+          <span class="lang-gu">અહીં ટૅપ કરો</span>
+        </span>
+      </div>
 
     </div>
   </div>
@@ -624,7 +677,7 @@
       <a href="#hero" class="nav-brand">
         <div class="brand-monogram">J&amp;S</div>
         <div class="brand-text">
-          <span class="brand-title">Jigar &amp; Seju</span>
+          <span class="brand-title">Jigar &amp; Sejal</span>
           <span class="brand-date"><span class="lang-en">9 DEC 2026 • DWARKA</span><span class="lang-gu">૯ ડિસે ૨૦૨૬ •
               દ્વારકા</span></span>
         </div>
@@ -680,11 +733,11 @@
           <h2 class="hero-tagline"><span class="lang-en">Save The Date For The Wedding Of</span><span
               class="lang-gu">શુભ લગ્ન મહોત્સવ નું ભાવભર્યું નિમંત્રણ</span></h2>
           <h1 class="hero-title">
-            <span class="lang-en">Er. Jigar <span class="ampersand">&amp;</span> Seju</span>
-            <span class="lang-gu">જીગર <span class="ampersand">&amp;</span> સેજુ</span>
+            <span class="lang-en">Er. Jigar <span class="ampersand" aria-label="Hastmelap"><i class="fas fa-handshake" aria-hidden="true"></i></span> Sejal</span>
+            <span class="lang-gu">જીગર <span class="ampersand" aria-label="Hastmelap"><i class="fas fa-handshake" aria-hidden="true"></i></span> સેજલ</span>
           </h1>
           <p class="hero-subtitle-guj"><span class="lang-en">Official Royal Wedding Celebration</span><span
-              class="lang-gu">જીગર અને સેજુ ના શુભ લગ્ન સમારોહ</span></p>
+              class="lang-gu">જીગર અને સેજલ ના શુભ લગ્ન સમારોહ</span></p>
 
           <p class="hero-invitation-text">
             <span class="lang-en">With the divine blessings of Lord Krishna and our beloved elders, we cordially invite
@@ -725,7 +778,7 @@
         <div class="hero-media-wrap">
           <div class="hero-photo-frame">
             <div class="hero-photo-inner">
-              <img src="assets/images/couple-1.jpg" alt="Er. Jigar & Seju Wedding Couple" id="hero-main-photo">
+              <img src="assets/images/couple-1.jpg" alt="Er. Jigar & Sejal Wedding Couple" id="hero-main-photo">
             </div>
             <div class="hero-floating-badge">
               <div class="floating-icon">
@@ -840,13 +893,13 @@
             મોરલાનો મીઠો ટહુકો ને મલકતો માંડવડો,<br>
             દેવભૂમિ દ્વારકા ના આંગણે સોહામણો અવસરડો,<br>
             સ્નેહી સ્વજનો ના મિલન થી હરખાશે અમારું આંગણું,<br>
-            જીગર અને સેજુ ના લગ્ન મહોત્સવ માં પધારવા આપ સૌને હાર્દિક આમંત્રણ છે.
+            જીગર અને સેજલ ના લગ્ન મહોત્સવ માં પધારવા આપ સૌને હાર્દિક આમંત્રણ છે.
           </p>
           <p class="tahuko-text-eng">
             A sweet peacock call under the decorated canopy,<br>
             A joyous wedding occasion at the land of Devbhumi Dwarka,<br>
             Our hearts and home will bloom with your gracious presence,<br>
-            We cordially invite you to celebrate the wedding of Jigar and Seju.
+            We cordially invite you to celebrate the wedding of Jigar and Sejal.
           </p>
         </div>
         <div class="peacock-ornament rotated">
@@ -907,11 +960,11 @@
         <!-- Bride Card -->
         <div class="couple-card">
           <div class="couple-photo-wrap">
-            <img src="assets/images/couple-5.jpg" alt="Seju - The Bride" class="couple-photo-img">
+            <img src="assets/images/couple-5.jpg" alt="Sejal - The Bride" class="couple-photo-img">
           </div>
           <span class="couple-role"><span class="lang-en">The Bride</span><span class="lang-gu">કન્યા /
               વધૂ</span></span>
-          <h3 class="couple-name"><span class="lang-en">Seju</span><span class="lang-gu">સેજુ</span></h3>
+          <h3 class="couple-name"><span class="lang-en">Sejal</span><span class="lang-gu">સેજલ</span></h3>
           <div class="couple-family-info">
             <p class="family-relation">
               <span class="lang-en">Daughter of</span>
@@ -925,7 +978,7 @@
           <p class="couple-desc">
             <span class="lang-en">Stepping into her new world with grace, boundless joy, and the sacred blessings of
               elders.</span>
-            <span class="lang-gu">વડિલોના પવિત્ર આશીર્વાદ અને સંસ્કારો સાથે નવજીવનમાં પ્રવેશી રહેલ કન્યા સેજુ.</span>
+            <span class="lang-gu">વડિલોના પવિત્ર આશીર્વાદ અને સંસ્કારો સાથે નવજીવનમાં પ્રવેશી રહેલ કન્યા સેજલ.</span>
           </p>
           <span class="couple-badge-tag"><i class="fas fa-sparkles"></i> <span class="lang-en">Bride</span><span
               class="lang-gu">કન્યા / વધૂ</span></span>
@@ -1271,9 +1324,9 @@
         <div class="well-wisher-wishes-card">
           <h3 class="well-wisher-name">LAGARIYA CONSTRUCTION AND TEAMS</h3>
           <p class="well-wisher-wishes-text">
-            <span class="lang-en">Heartiest congratulations to Jigar &amp; Seju on their wedding! Wishing the couple a
+            <span class="lang-en">Heartiest congratulations to Jigar &amp; Sejal on their wedding! Wishing the couple a
               lifetime of love, happiness, and prosperity.</span>
-            <span class="lang-gu">નવદંપતી જીગર અને સેજુને શુભ લગ્ન પ્રસંગે હાર્દિક શુભેચ્છાઓ! આપ બંનેનું નવું જીવન સુખ,
+            <span class="lang-gu">નવદંપતી જીગર અને સેજલને શુભ લગ્ન પ્રસંગે હાર્દિક શુભેચ્છાઓ! આપ બંનેનું નવું જીવન સુખ,
               પ્રેમ અને સફળતાથી સભર રહે તેવી સ્નેહભરી મંગલ કામનાઓ.</span>
           </p>
         </div>
@@ -1308,17 +1361,17 @@
       <div class="gallery-grid">
 
         <div class="gallery-item" data-category="portraits"
-          data-caption="Jigar &amp; Seju - Together in Love &amp; Harmony">
-          <img src="assets/images/couple-1.jpg" alt="Jigar &amp; Seju Portrait" loading="lazy">
+          data-caption="Jigar &amp; Sejal - Together in Love &amp; Harmony">
+          <img src="assets/images/couple-1.jpg" alt="Jigar &amp; Sejal Portrait" loading="lazy">
           <div class="gallery-overlay">
-            <h4>Jigar &amp; Seju</h4>
+            <h4>Jigar &amp; Sejal</h4>
             <p>Cherished Moments • 2026</p>
           </div>
           <div class="gallery-zoom-btn"><i class="fas fa-expand-alt"></i></div>
         </div>
 
-        <div class="gallery-item" data-category="portraits" data-caption="Jigar &amp; Seju - Smiles for a Lifetime">
-          <img src="assets/images/couple-2.jpg" alt="Jigar &amp; Seju Joyful Moment" loading="lazy">
+        <div class="gallery-item" data-category="portraits" data-caption="Jigar &amp; Sejal - Smiles for a Lifetime">
+          <img src="assets/images/couple-2.jpg" alt="Jigar &amp; Sejal Joyful Moment" loading="lazy">
           <div class="gallery-overlay">
             <h4>Pure Happiness</h4>
             <p>Together Forever</p>
@@ -1326,8 +1379,8 @@
           <div class="gallery-zoom-btn"><i class="fas fa-expand-alt"></i></div>
         </div>
 
-        <div class="gallery-item" data-category="moments" data-caption="Jigar &amp; Seju - The Promise of Forever">
-          <img src="assets/images/couple-3.jpg" alt="Jigar &amp; Seju Romance" loading="lazy">
+        <div class="gallery-item" data-category="moments" data-caption="Jigar &amp; Sejal - The Promise of Forever">
+          <img src="assets/images/couple-3.jpg" alt="Jigar &amp; Sejal Romance" loading="lazy">
           <div class="gallery-overlay">
             <h4>Unspoken Bond</h4>
             <p>Looking Forward with Love</p>
@@ -1335,8 +1388,8 @@
           <div class="gallery-zoom-btn"><i class="fas fa-expand-alt"></i></div>
         </div>
 
-        <div class="gallery-item" data-category="portraits" data-caption="Jigar &amp; Seju - Traditional Elegance">
-          <img src="assets/images/couple-4.jpg" alt="Jigar &amp; Seju Traditional Look" loading="lazy">
+        <div class="gallery-item" data-category="portraits" data-caption="Jigar &amp; Sejal - Traditional Elegance">
+          <img src="assets/images/couple-4.jpg" alt="Jigar &amp; Sejal Traditional Look" loading="lazy">
           <div class="gallery-overlay">
             <h4>Traditional Elegance</h4>
             <p>Festive Attire</p>
@@ -1344,8 +1397,8 @@
           <div class="gallery-zoom-btn"><i class="fas fa-expand-alt"></i></div>
         </div>
 
-        <div class="gallery-item" data-category="moments" data-caption="Jigar &amp; Seju - Hand in Hand, Step by Step">
-          <img src="assets/images/couple-5.jpg" alt="Jigar &amp; Seju Holding Hands" loading="lazy">
+        <div class="gallery-item" data-category="moments" data-caption="Jigar &amp; Sejal - Hand in Hand, Step by Step">
+          <img src="assets/images/couple-5.jpg" alt="Jigar &amp; Sejal Holding Hands" loading="lazy">
           <div class="gallery-overlay">
             <h4>Hand in Hand</h4>
             <p>Our Journey Begins</p>
@@ -1569,7 +1622,7 @@
             <div class="form-group">
               <label for="rsvp-message" class="form-label"><span class="lang-en">Your Blessings / Message for Jigar
                   &amp;
-                  Seju</span><span class="lang-gu">શુભેચ્છા સંદેશ</span> *</label>
+                  Sejal</span><span class="lang-gu">શુભેચ્છા સંદેશ</span> *</label>
               <textarea id="rsvp-message" class="form-control" rows="4"
                 placeholder="Write your heartfelt wishes here..." required></textarea>
             </div>
@@ -1625,9 +1678,9 @@
         <p class="credit-hero-name-guj">કિશન લગારીયા</p>
         <div class="credit-gold-divider"></div>
         <p class="credit-blessing-quote">
-          <span class="lang-en">"Heartiest congratulations to my dearest brother Jigar &amp; sister-in-law Seju! May
+          <span class="lang-en">"Heartiest congratulations to my dearest brother Jigar &amp; sister-in-law Sejal! May
             your holy union be blessed with eternal love, boundless joy, and divine grace."</span>
-          <span class="lang-gu">"મારા વહાલા મોટાભાઈ જીગર અને ભાભી સેજુને શુભ લગ્ન પ્રસંગે અંતઃકરણપૂર્વક હાર્દિક
+          <span class="lang-gu">"મારા વહાલા મોટાભાઈ જીગર અને ભાભી સેજલને શુભ લગ્ન પ્રસંગે અંતઃકરણપૂર્વક હાર્દિક
             મંગલકામનાઓ! આપ બંનેનું દાંપત્ય જીવન સ્નેહ, સમૃદ્ધિ અને અપાર ખુશીઓથી સદા મહેકતું રહે તેવી પ્રભુ ચરણોમાં
             પ્રાર્થના."</span>
         </p>
@@ -1644,8 +1697,8 @@
   <footer class="site-footer">
     <div class="container">
       <div class="footer-monogram">J&amp;S</div>
-      <h2 class="footer-names">Jigar &amp; Seju</h2>
-      <p class="footer-names-guj">જીગર અને સેજુ ના શુભ લગ્ન મહોત્સવ</p>
+      <h2 class="footer-names">Jigar &amp; Sejal</h2>
+      <p class="footer-names-guj">જીગર અને સેજલ ના શુભ લગ્ન મહોત્સવ</p>
 
       <div class="footer-shloka">
         ॥ મંગલમ્ ભગવાન વિષ્ણુઃ, મંગલમ્ ગરૂડધ્વજઃ ।<br>
@@ -1666,7 +1719,7 @@
       <div class="footer-bottom-bar">
         <p>With Warm Regards: <strong>Ahir Family &amp; Friends</strong>, Kalyanpur, Devbhumi Dwarka (361320)</p>
         <p style="margin-top: 6px; font-size: 0.78rem; opacity: 0.7;">
-          © 2026 Jigar &amp; Seju Wedding. Crafted with love &amp; divine grace.
+          © 2026 Jigar &amp; Sejal Wedding. Crafted with love &amp; divine grace.
         </p>
       </div>
     </div>
@@ -1724,7 +1777,7 @@
         /* Fallback: show everything immediately */
         ['#intro-canvas', '#intro-glow', '#intro-ornament', '#intro-lang-select',
           '#intro-om', '#intro-shloka', '#intro-div1', '#intro-div2',
-          '#intro-name-jigar', '#intro-name-amp', '#intro-name-seju',
+          '#intro-name-jigar', '#intro-name-amp', '#intro-name-sejal',
           '#intro-tagline', '#intro-date', '#intro-enter-btn'].forEach(function (id) {
             var el = document.querySelector(id);
             if (el) el.style.opacity = '1';
@@ -1864,7 +1917,7 @@
         { opacity: 0, scale: 0.4, filter: 'blur(4px)' },
         { opacity: 1, scale: 1, filter: 'blur(0px)', duration: 0.65, ease: 'back.out(2)' },
         5.85);
-      tl.fromTo('#intro-name-seju',
+      tl.fromTo('#intro-name-sejal',
         { opacity: 0, x: 40, filter: 'blur(6px)' },
         { opacity: 1, x: 0, filter: 'blur(0px)', duration: 0.9, ease: 'power3.out' },
         6.1);
@@ -1907,6 +1960,12 @@
           }
         },
         8.6);
+
+      /* --- STAGE 7 (9.5s): Click-hint arrow fades in below button --- */
+      tl.fromTo('#intro-click-hint',
+        { opacity: 0, y: -6 },
+        { opacity: 1, y: 0, duration: 0.7, ease: 'power2.out' },
+        9.5);
 
       /* ================================================================
          AUDIO LOGIC — unchanged from working implementation

@@ -1,5 +1,5 @@
 /**
- * Royal Wedding Invitation Website - Er. Jigar & Seju (એન્જી. જીગર & સેજુ)
+ * Royal Wedding Invitation Website - Er. Jigar & Sejal (એન્જી. જીગર & સેજલ)
  * Interactive Controller:
  * 1. Cinematic Red Curtain (Parda) Opening & Dori Pull Animation
  * 2. Interactive Gold Scratch-To-Reveal Date Card
@@ -411,7 +411,7 @@ function initGalleryLightbox() {
 
   galleryItems.forEach((item, index) => {
     const img = item.querySelector('img');
-    const caption = item.getAttribute('data-caption') || 'Jigar & Seju Wedding Celebration';
+    const caption = item.getAttribute('data-caption') || 'Jigar & Sejal Wedding Celebration';
     imageSources.push({ src: img.getAttribute('src'), caption: caption, category: item.getAttribute('data-category') });
 
     item.addEventListener('click', () => {
@@ -517,12 +517,12 @@ function initWishesForm() {
     {
       name: "Ahir Family & Elders (વડીલો ના આશીર્વાદ)",
       time: "Auspicious Blessing",
-      text: "જય દ્વારકાધીશ! જીગર અને સેજુ ને પ્રભુ શ્રી દ્વારકાધીશ સદાય સુખી અને સમૃદ્ધ રાખે. ખૂબ ખૂબ શુભેચ્છાઓ!"
+      text: "જય દ્વારકાધીશ! જીગર અને સેજલ ને પ્રભુ શ્રી દ્વારકાધીશ સદાય સુખી અને સમૃદ્ધ રાખે. ખૂબ ખૂબ શુભેચ્છાઓ!"
     },
     {
       name: "Rohit & Friends Group",
       time: "2 hours ago",
-      text: "Heartiest congratulations to Jigar Bhai & Seju Bhabhi! Super excited for the grand celebration in Kalyanpur!"
+      text: "Heartiest congratulations to Jigar Bhai & Sejal Bhabhi! Super excited for the grand celebration in Kalyanpur!"
     },
     {
       name: "Radhe Wedding & Teams",
@@ -533,12 +533,12 @@ function initWishesForm() {
 
   let storedWishes = [];
   try {
-    const local = localStorage.getItem('jigar_seju_wishes');
+    const local = localStorage.getItem('jigar_sejal_wishes');
     if (local) {
       storedWishes = JSON.parse(local);
     } else {
       storedWishes = defaultWishes;
-      localStorage.setItem('jigar_seju_wishes', JSON.stringify(storedWishes));
+      localStorage.setItem('jigar_sejal_wishes', JSON.stringify(storedWishes));
     }
   } catch (e) {
     storedWishes = defaultWishes;
@@ -581,7 +581,7 @@ function initWishesForm() {
 
       storedWishes.unshift(newWish);
       try {
-        localStorage.setItem('jigar_seju_wishes', JSON.stringify(storedWishes));
+        localStorage.setItem('jigar_sejal_wishes', JSON.stringify(storedWishes));
       } catch (err) {}
 
       renderWishes();
@@ -589,10 +589,10 @@ function initWishesForm() {
 
       // Format WhatsApp Pre-filled text message
       const textMessage = 
-        `💐 *જીગર અને સેજુ શુભ લગ્ન શુભેચ્છા* 💐\n\n` +
+        `💐 *જીગર અને સેજલ શુભ લગ્ન શુભેચ્છા* 💐\n\n` +
         `*તરફથી:* ${name}\n` +
         `*શુભેચ્છા સંદેશ:* ${message}\n\n` +
-        `શ્રી જીગર અને સેજુ ના સુખી દાંપત્યજીવન ની શુભકામનાઓ! ❤️`;
+        `શ્રી જીગર અને સેજલ ના સુખી દાંપત્યજીવન ની શુભકામનાઓ! ❤️`;
 
       const encodedText = encodeURIComponent(textMessage);
       const whatsappNumber = "9313087211";
@@ -630,15 +630,15 @@ function initCalendarGenerator() {
       const icsContent = [
         "BEGIN:VCALENDAR",
         "VERSION:2.0",
-        "PRODID:-//Jigar & Seju Wedding//IN",
+        "PRODID:-//Jigar & Sejal Wedding//IN",
         "CALSCALE:GREGORIAN",
         "METHOD:PUBLISH",
         "BEGIN:VEVENT",
-        "UID:jigar-seju-wedding-2026@ahir.dwarka",
+        "UID:jigar-sejal-wedding-2026@ahir.dwarka",
         "DTSTART:20261208T043000Z",
         "DTEND:20261210T183000Z",
-        "SUMMARY:Er. Jigar & Seju Royal Wedding Celebrations (જીગર & સેજુ શુભ લગ્ન)",
-        "DESCRIPTION:Three-day wedding festivities for Er. Jigar & Seju: Sagai (8 Dec), Mandap Muhurt & Preetibhojan (9 Dec), Grand Wedding Ceremony (10 Dec).",
+        "SUMMARY:Er. Jigar & Sejal Royal Wedding Celebrations (જીગર & સેજલ શુભ લગ્ન)",
+        "DESCRIPTION:Three-day wedding festivities for Er. Jigar & Sejal: Sagai (8 Dec), Mandap Muhurt & Preetibhojan (9 Dec), Grand Wedding Ceremony (10 Dec).",
         "LOCATION:Ganeshgadh Ahir Samaj, Kalyanpur, Devbhumi Dwarka, Gujarat 361320",
         "STATUS:CONFIRMED",
         "END:VEVENT",
@@ -648,7 +648,7 @@ function initCalendarGenerator() {
       const blob = new Blob([icsContent], { type: "text/calendar;charset=utf-8" });
       const link = document.createElement("a");
       link.href = window.URL.createObjectURL(blob);
-      link.setAttribute("download", "Jigar_Seju_Wedding_Dec2026.ics");
+      link.setAttribute("download", "Jigar_Sejal_Wedding_Dec2026.ics");
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
@@ -668,7 +668,7 @@ function initWhatsAppShare() {
       const text = encodeURIComponent(
         `💐 *॥ શ્રી ગણેશાય નમઃ ॥ જય દ્વારકાધીશ ॥* 💐\n\n` +
         `You are cordially invited to the auspicious Wedding Celebrations of:\n` +
-        `💍 *Er. JIGAR & SEJU* (જીગર & સેજુ)\n\n` +
+        `💍 *Er. JIGAR & SEJU* (જીગર & સેજલ)\n\n` +
         `📅 *Dates:* 8, 9 & 10 December 2026\n` +
         `📍 *Ceremonies & Venues:*\n` +
         `• 8 Dec: Sagai (Sanosari Ahir Samaj)\n` +
