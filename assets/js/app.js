@@ -165,7 +165,7 @@ function initScratchCard() {
     ctx.clearRect(0, 0, canvas.width, canvas.height);
 
     if (hintBadge) {
-      hintBadge.innerHTML = '<i class="fas fa-check-circle" style="color: #2e7d32;"></i> 9 Dec 2026 Revealed! Save the date!';
+      hintBadge.innerHTML = '<i class="fas fa-check-circle" style="color: #2e7d32;"></i> 10 Dec 2026 Revealed! Save the date!';
     }
 
     const rect = canvas.getBoundingClientRect();
