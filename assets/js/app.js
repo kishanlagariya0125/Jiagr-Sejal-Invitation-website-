@@ -609,30 +609,20 @@ function initWishesForm() {
 
   const defaultWishes = [
     {
-      name: "Ahir Family & Elders (વડીલો ના આશીર્વાદ)",
+      name: "Lagariya Family",
       time: "Auspicious Blessing",
-      text: "જય દ્વારકાધીશ! જીગર અને સેજલ ને પ્રભુ શ્રી દ્વારકાધીશ સદાય સુખી અને સમૃદ્ધ રાખે. ખૂબ ખૂબ શુભેચ્છાઓ!"
-    },
-    {
-      name: "Rohit & Friends Group",
-      time: "2 hours ago",
-      text: "Heartiest congratulations to Jigar Bhai & Sejal Bhabhi! Super excited for the grand celebration in Kalyanpur!"
-    },
-    {
-      name: "Radhe Wedding & Teams",
-      time: "1 day ago",
-      text: "નવદંપતી ને અનંત શુભકામનાઓ! સદા સુખી ભવ!"
+      text: "જીગર અને સેજલને સુખી દાંપત્યજીવન માટે હાર્દિક શુભેચ્છાઓ!"
     }
   ];
 
   let storedWishes = [];
   try {
-    const local = localStorage.getItem('jigar_sejal_wishes');
+    const local = localStorage.getItem('jigar_sejal_wishes_v2');
     if (local) {
       storedWishes = JSON.parse(local);
     } else {
       storedWishes = defaultWishes;
-      localStorage.setItem('jigar_sejal_wishes', JSON.stringify(storedWishes));
+      localStorage.setItem('jigar_sejal_wishes_v2', JSON.stringify(storedWishes));
     }
   } catch (e) {
     storedWishes = defaultWishes;
@@ -675,7 +665,7 @@ function initWishesForm() {
 
       storedWishes.unshift(newWish);
       try {
-        localStorage.setItem('jigar_sejal_wishes', JSON.stringify(storedWishes));
+        localStorage.setItem('jigar_sejal_wishes_v2', JSON.stringify(storedWishes));
       } catch (err) {}
 
       renderWishes();
@@ -689,7 +679,7 @@ function initWishesForm() {
         `શ્રી જીગર અને સેજલ ના સુખી દાંપત્યજીવન ની શુભકામનાઓ! ❤️`;
 
       const encodedText = encodeURIComponent(textMessage);
-      const whatsappNumber = "9313087211";
+      const whatsappNumber = "9157275348";
       const whatsappUrl = `https://api.whatsapp.com/send?phone=91${whatsappNumber}&text=${encodedText}`;
 
       // Open in a new tab to redirect to WhatsApp
@@ -724,7 +714,7 @@ function initCalendarGenerator() {
       const eventDetails = [
         'Three-day wedding festivities for Er. Jigar & Sejal.',
         '8 Dec: Sagai Ceremony — Sanosari Ahir Samaj.',
-        '9 Dec: Mandap Muhurt & Bhojan Samaroh at 9:00 PM — Sanosari Ahir Samaj.',
+        '9 Dec: Mandap Ropan & Bhojan Samaroh at 7:30 PM — Sanosari Ahir Samaj.',
         '10 Dec: Grand Wedding Ceremony — Ganeshgadh Ahir Samaj.',
         'Reminder time: 8 December 2026 at 12:00 PM IST.'
       ].join('\n');
@@ -752,7 +742,7 @@ function initCalendarGenerator() {
         "DTSTART:20261208T043000Z",
         "DTEND:20261210T183000Z",
         "SUMMARY:Er. Jigar & Sejal Royal Wedding Celebrations (જીગર & સેજલ શુભ લગ્ન)",
-        "DESCRIPTION:Three-day wedding festivities for Er. Jigar & Sejal: Sagai (8 Dec), Mandap Muhurt & Bhojan Samaroh (9 Dec), Grand Wedding Ceremony (10 Dec).",
+        "DESCRIPTION:Three-day wedding festivities for Er. Jigar & Sejal: Sagai (8 Dec), Mandap Ropan & Bhojan Samaroh (9 Dec at 7:30 PM), Grand Wedding Ceremony (10 Dec).",
         "LOCATION:Ganeshgadh Ahir Samaj, Kalyanpur, Devbhumi Dwarka, Gujarat 361320",
         "STATUS:CONFIRMED",
         "END:VEVENT",
@@ -786,7 +776,7 @@ function initWhatsAppShare() {
         `📅 *Dates:* 8, 9 & 10 December 2026\n` +
         `📍 *Ceremonies & Venues:*\n` +
         `• 8 Dec: Sagai (Sanosari Ahir Samaj)\n` +
-        `• 9 Dec: Mandap Muhurt & Bhojan Samaroh 9:00 PM (Sanosari Ahir Samaj)\n` +
+        `• 9 Dec: Mandap Ropan & Bhojan Samaroh 7:30 PM (Sanosari Ahir Samaj)\n` +
         `• 10 Dec: Grand Wedding Ceremony (Ganeshgadh Ahir Samaj, Kalyanpur, Devbhumi Dwarka)\n\n` +
         `🌟 Star Performances by Vanita Patel and Devin Odedra!\n\n` +
         `View our official digital invitation website and scratch to reveal the date here:\n` +
