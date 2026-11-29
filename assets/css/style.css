@@ -3101,9 +3101,9 @@ button {
 
 /* Heart-shaped date reveal */
 .scratch-canvas-container {
-  width: min(88vw, 340px);
-  max-width: 340px;
-  height: 360px;
+  width: min(88vw, 360px);
+  max-width: 360px;
+  height: 337px;
   border: 0;
   border-radius: 0;
   -webkit-clip-path: polygon(
@@ -3132,17 +3132,17 @@ button {
 }
 
 .scratch-date-text {
-  padding: 14px 18px;
-  border: 3px solid #111;
-  border-radius: 16px;
-  background: rgba(255, 255, 255, 0.9);
-  color: #111;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  color: #fff6cf;
   font-family: Arial, Helvetica, sans-serif;
   font-size: clamp(1.8rem, 7vw, 2.65rem);
   font-weight: 900;
   letter-spacing: 0.08em;
   text-align: center;
-  text-shadow: none;
+  text-shadow: 0 2px 3px #111, 0 0 10px rgba(0, 0, 0, 0.9);
   white-space: nowrap;
 }
 
@@ -3278,8 +3278,8 @@ button {
   }
 
   .scratch-canvas-container {
-    width: min(88vw, 310px);
-    height: 330px;
+    width: min(88vw, 320px);
+    height: 300px;
   }
 }
 
