@@ -423,14 +423,14 @@ function initGalleryLightbox() {
   const galleryGrid = document.querySelector('.gallery-grid');
 
   const uploadedGalleryPhotos = [
-    { file: 'ahir-ahirani-1.jpg', title: 'Ahir & Ahirani', subtitle: 'Ahir & Ahirani 1' },
-    { file: 'ahir-ahirani-2.jpg', title: 'Ahir & Ahirani', subtitle: 'Ahir & Ahirani 2' },
-    { file: 'green-1.jpg', title: 'Partners in Every Step', subtitle: 'Green 1' },
-    { file: 'green-2.jpg', title: 'The Royal Charm', subtitle: 'Green 2' },
-    { file: 'blue-1.jpg', title: 'Two Souls, One Story', subtitle: 'Blue 1' },
-    { file: 'blue-2.jpg', title: 'Hello, My Forever!', subtitle: 'Blue 2' },
-    { file: 'blue-3.jpg', title: 'Partners in Every Chapter', subtitle: 'A book-reading moment' },
-    { file: 'red-pink.jpg', title: 'The Royal Charm', subtitle: 'Red & Pink' }
+    { file: 'ahir-ahirani-1.jpg', title: 'Ahir & Ahirani', subtitle: '' },
+    { file: 'ahir-ahirani-2.jpg', title: 'Ahir & Ahirani', subtitle: '' },
+    { file: 'green-1.jpg', title: 'Partners in Every Step', subtitle: '' },
+    { file: 'green-2.jpg', title: 'The Royal Charm', subtitle: '' },
+    { file: 'blue-1.jpg', title: 'Two Souls, One Story', subtitle: '' },
+    { file: 'blue-2.jpg', title: 'Hello, My Forever!', subtitle: '' },
+    { file: 'blue-3.jpg', title: 'Partners in Every Chapter', subtitle: '' },
+    { file: 'red-pink.jpg', title: 'The Royal Charm', subtitle: '' }
   ];
 
   if (galleryGrid) {
@@ -438,12 +438,12 @@ function initGalleryLightbox() {
       const item = document.createElement('div');
       item.className = 'gallery-item uploaded-gallery-item';
       item.setAttribute('data-category', 'moments');
-      item.setAttribute('data-caption', `${photo.title} - ${photo.subtitle}`);
+      item.setAttribute('data-caption', photo.subtitle ? `${photo.title} - ${photo.subtitle}` : photo.title);
       item.innerHTML = `
         <img src="assets/images/gallery/${photo.file}" alt="${photo.title}" loading="lazy">
         <div class="gallery-overlay">
           <h4>${photo.title}</h4>
-          <p>${photo.subtitle}</p>
+          ${photo.subtitle ? `<p>${photo.subtitle}</p>` : ''}
         </div>
         <div class="gallery-zoom-btn"><i class="fas fa-expand-alt"></i></div>
       `;

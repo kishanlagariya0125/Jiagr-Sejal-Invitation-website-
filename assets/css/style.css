@@ -3223,24 +3223,26 @@ button {
   display: none !important;
 }
 
-/* Compact horizontal gallery with clearly visible side controls */
+/* Responsive gallery: four photos per view on mobile, with a lightbox on click */
 .gallery-carousel-shell {
   position: relative;
-  display: flex;
-  align-items: center;
-  gap: 12px;
+  width: 100%;
 }
 
 .gallery-grid {
-  display: flex;
-  flex: 1;
-  gap: 20px;
+  display: grid;
+  grid-template-columns: none;
+  grid-template-rows: repeat(2, minmax(0, 1fr));
+  grid-auto-flow: column;
+  grid-auto-columns: calc((100% - 48px) / 4);
+  gap: 16px;
+  width: 100%;
   overflow-x: auto;
   scroll-behavior: smooth;
   scroll-snap-type: x mandatory;
   scrollbar-width: thin;
   scrollbar-color: var(--color-gold) transparent;
-  padding: 4px 2px 12px;
+  padding: 4px 2px 14px;
 }
 
 .gallery-grid::-webkit-scrollbar {
@@ -3253,12 +3255,15 @@ button {
 }
 
 .gallery-item {
-  flex: 0 0 min(280px, 78vw);
+  width: 100%;
+  min-width: 0;
   scroll-snap-align: start;
 }
 
 .gallery-carousel-btn {
-  flex: 0 0 48px;
+  position: absolute;
+  top: 50%;
+  z-index: 4;
   width: 48px;
   height: 48px;
   display: inline-flex;
@@ -3273,14 +3278,24 @@ button {
   transition: var(--transition);
 }
 
+#gallery-prev {
+  left: -22px;
+  transform: translateY(-50%);
+}
+
+#gallery-next {
+  right: -22px;
+  transform: translateY(-50%);
+}
+
 .gallery-carousel-btn:hover:not(:disabled) {
   background: var(--color-gold);
   color: var(--color-primary-dark);
-  transform: scale(1.08);
+  transform: translateY(-50%) scale(1.08);
 }
 
 .gallery-carousel-btn:disabled {
-  opacity: 0.35;
+  opacity: 0.82;
   cursor: not-allowed;
 }
 
@@ -3340,18 +3355,33 @@ button {
 
 @media (max-width: 600px) {
   .gallery-carousel-shell {
-    gap: 6px;
+    padding: 0 8px;
+  }
+
+  .gallery-grid {
+    grid-auto-columns: calc((100% - 12px) / 2);
+    gap: 12px;
+    padding: 4px 0 14px;
   }
 
   .gallery-carousel-btn {
-    flex-basis: 40px;
     width: 40px;
     height: 40px;
+    font-size: 0.95rem;
+  }
+
+  #gallery-prev {
+    left: -2px;
+  }
+
+  #gallery-next {
+    right: -2px;
   }
 
   .scratch-canvas-container {
     width: min(88vw, 320px);
-    height: 300px;
+    height: auto !important;
+    aspect-ratio: 360 / 337;
   }
 }
 
