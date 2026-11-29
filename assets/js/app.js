@@ -423,31 +423,14 @@ function initGalleryLightbox() {
   const galleryGrid = document.querySelector('.gallery-grid');
 
   const uploadedGalleryPhotos = [
-    { file: 'uploaded-01.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
-    { file: 'uploaded-02.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
-    { file: 'uploaded-03.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
-    { file: 'uploaded-04.jpg', title: 'Couple Gallery', subtitle: 'A special detail' },
-    { file: 'uploaded-05.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
-    { file: 'uploaded-06.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
-    { file: 'uploaded-07.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
-    { file: 'uploaded-08.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
-    { file: 'uploaded-09.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
-    { file: 'uploaded-10.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
-    { file: 'uploaded-11.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
-    { file: 'uploaded-12.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
-    { file: 'uploaded-13.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
-    { file: 'uploaded-14.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
-    { file: 'uploaded-15.jpg', title: 'Partners in Every Step', subtitle: 'Green 1' },
-    { file: 'uploaded-16.jpg', title: 'The Royal Charm', subtitle: 'Green 2' },
-    { file: 'uploaded-17.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
-    { file: 'uploaded-18.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
-    { file: 'uploaded-19.jpg', title: 'Hello, My Forever!', subtitle: 'Blue 2' },
-    { file: 'uploaded-20.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
-    { file: 'uploaded-21.jpg', title: 'Partners in Every Chapter', subtitle: 'Blue 3 · Book Reading' },
-    { file: 'uploaded-22.jpg', title: 'Partners in Every Chapter', subtitle: 'Blue 3 · Book Reading' },
-    { file: 'uploaded-23.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
-    { file: 'uploaded-24.jpg', title: 'Two Souls, One Story', subtitle: 'Blue 1' },
-    { file: 'uploaded-25.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' }
+    { file: 'ahir-ahirani-1.jpg', title: 'Ahir & Ahirani', subtitle: 'Ahir & Ahirani 1' },
+    { file: 'ahir-ahirani-2.jpg', title: 'Ahir & Ahirani', subtitle: 'Ahir & Ahirani 2' },
+    { file: 'green-1.jpg', title: 'Partners in Every Step', subtitle: 'Green 1' },
+    { file: 'green-2.jpg', title: 'The Royal Charm', subtitle: 'Green 2' },
+    { file: 'blue-1.jpg', title: 'Two Souls, One Story', subtitle: 'Blue 1' },
+    { file: 'blue-2.jpg', title: 'Hello, My Forever!', subtitle: 'Blue 2' },
+    { file: 'blue-3.jpg', title: 'Partners in Every Chapter', subtitle: 'A book-reading moment' },
+    { file: 'red-pink.jpg', title: 'The Royal Charm', subtitle: 'Red & Pink' }
   ];
 
   if (galleryGrid) {
