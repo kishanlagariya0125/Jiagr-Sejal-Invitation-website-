@@ -899,11 +899,15 @@ function isAppleCalendarDevice() {
   return /iPad|iPhone|iPod/.test(userAgent) || isAppleTouchDevice;
 }
 
-function openWeddingIcs() {
+function isAndroidCalendarDevice() {
+  return /Android/i.test(navigator.userAgent || '');
+}
+
+function openWeddingIcs(openInCalendarApp = false) {
   const blob = new Blob([buildWeddingIcs()], { type: 'text/calendar;charset=utf-8' });
   const url = URL.createObjectURL(blob);
 
-  if (isAppleCalendarDevice()) {
+  if (isAppleCalendarDevice() || openInCalendarApp) {
     window.location.href = url;
     return;
   }
@@ -948,8 +952,8 @@ function initCalendarGenerator() {
   calBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      if (isAppleCalendarDevice()) {
-        openWeddingIcs();
+      if (isAppleCalendarDevice() || isAndroidCalendarDevice()) {
+        openWeddingIcs(true);
       } else {
         openGoogleWeddingCalendar();
       }
@@ -959,7 +963,7 @@ function initCalendarGenerator() {
   icsBtns.forEach(btn => {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
-      openWeddingIcs();
+      openWeddingIcs(isAppleCalendarDevice() || isAndroidCalendarDevice());
     });
   });
 }
