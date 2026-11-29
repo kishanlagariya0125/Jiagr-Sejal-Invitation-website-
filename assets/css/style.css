@@ -3095,7 +3095,7 @@ button {
 
 .event-day-01 .event-time-pill,
 .event-day-01 .event-content-body > p,
-.event-day-01 .ritual-item:nth-child(n + 2) {
+.event-day-01 .ritual-item:nth-child(n + 3) {
   display: none !important;
 }
 
@@ -3128,21 +3128,22 @@ button {
 }
 
 .scratch-revealed-content {
-  background:
-    linear-gradient(rgba(255, 248, 238, 0.52), rgba(255, 248, 238, 0.52)),
-    url('../images/couple-1.jpg') center / cover no-repeat;
+  background: url('../images/couple-1.jpg') center / cover no-repeat;
 }
 
 .scratch-date-text {
   padding: 14px 18px;
   border: 3px solid #111;
   border-radius: 16px;
-  background: rgba(120, 19, 36, 0.88);
-  color: #fff;
-  font-size: clamp(2rem, 8vw, 3rem);
-  letter-spacing: 0.12em;
+  background: rgba(255, 255, 255, 0.9);
+  color: #111;
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: clamp(1.8rem, 7vw, 2.65rem);
+  font-weight: 900;
+  letter-spacing: 0.08em;
   text-align: center;
-  text-shadow: 0 2px 3px rgba(0, 0, 0, 0.45);
+  text-shadow: none;
+  white-space: nowrap;
 }
 
 .event-day-03 .event-time-pill,
@@ -3240,10 +3241,29 @@ button {
 }
 
 .wish-contact-links a {
-  color: var(--color-primary);
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 7px 11px;
+  border-radius: var(--radius-full);
+  background: #25d366;
+  color: #fff;
+  text-decoration: none;
   font-weight: 700;
-  text-decoration: underline;
-  text-underline-offset: 3px;
+}
+
+.wish-contact-links a:hover {
+  background: #128c7e;
+  color: #fff;
+}
+
+.wish-contact-links a .fa-whatsapp {
+  font-size: 1rem;
+}
+
+.wish-contact-links a {
+  color: #fff;
+  font-weight: 700;
 }
 
 @media (max-width: 600px) {
