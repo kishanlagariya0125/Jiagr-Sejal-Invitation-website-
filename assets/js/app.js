@@ -734,7 +734,7 @@ function escapeHtml(text) {
 /* ==========================================================================
    9. Google Calendar Event Link
    ========================================================================== */
-function initCalendarGenerator() {
+function initLegacyCalendarGenerator() {
   const calBtns = document.querySelectorAll('.btn-add-calendar');
 
   calBtns.forEach(btn => {
@@ -786,6 +786,180 @@ function initCalendarGenerator() {
       document.body.appendChild(link);
       link.click();
       document.body.removeChild(link);
+    });
+  });
+}
+
+/* ============================================================================
+   9. Calendar Export (Apple Calendar ICS + Google Calendar template)
+   ========================================================================== */
+const WEDDING_CALENDAR_EVENTS = [
+  {
+    uid: 'jigar-sejal-09-dec-2026@ahir.dwarka',
+    title: 'Jigar & Sejal — Mandap Ropan and Bhojan Samaroh',
+    start: '20261209T090000',
+    end: '20261209T230000',
+    location: 'Sanosari Ahir Samaj, Kalyanpur, Devbhumi Dwarka, Gujarat 361320',
+    description: [
+      '9 December 2026 wedding functions for Jigar & Sejal.',
+      'Mandap Ropan Muhurt — 9:00 AM.',
+      'Haldi Rasam (Peethi) — 7:00 PM.',
+      'Bhojan Samaroh — 7:30 PM.',
+      'Dandiya Raas — 9:30 PM.',
+      'Reminder: 8 December 2026 at 10:00 AM IST.'
+    ].join('\n'),
+    alarm: '20261208T043000Z'
+  },
+  {
+    uid: 'jigar-sejal-10-dec-2026@ahir.dwarka',
+    title: 'Jigar & Sejal — Grand Wedding Ceremony',
+    start: '20261210T081500',
+    end: '20261210T230000',
+    location: 'Ganeshgadh Ahir Samaj, Kalyanpur, Devbhumi Dwarka, Gujarat 361320',
+    description: [
+      '10 December 2026 grand wedding ceremony for Jigar & Sejal.',
+      'Jaan Prayan & Swagat — 8:15 AM.',
+      'Hast Melap — 10:45 AM.'
+    ].join('\n')
+  }
+];
+
+function icsEscape(value) {
+  return String(value)
+    .replace(/\\/g, '\\\\')
+    .replace(/;/g, '\\;')
+    .replace(/,/g, '\\,')
+    .replace(/\r?\n/g, '\\n');
+}
+
+function foldIcsLine(line) {
+  const maxLength = 74;
+  const parts = [];
+  for (let i = 0; i < line.length; i += maxLength) {
+    parts.push(i === 0 ? line.slice(i, i + maxLength) : ` ${line.slice(i, i + maxLength)}`);
+  }
+  return parts.join('\r\n');
+}
+
+function buildWeddingIcs() {
+  const lines = [
+    'BEGIN:VCALENDAR',
+    'VERSION:2.0',
+    'PRODID:-//Jigar & Sejal Wedding//EN',
+    'CALSCALE:GREGORIAN',
+    'METHOD:PUBLISH',
+    'X-WR-CALNAME:Jigar & Sejal Wedding',
+    'X-WR-TIMEZONE:Asia/Kolkata',
+    'BEGIN:VTIMEZONE',
+    'TZID:Asia/Kolkata',
+    'X-LIC-LOCATION:Asia/Kolkata',
+    'BEGIN:STANDARD',
+    'TZOFFSETFROM:+0530',
+    'TZOFFSETTO:+0530',
+    'TZNAME:IST',
+    'DTSTART:19700101T000000',
+    'END:STANDARD',
+    'END:VTIMEZONE'
+  ];
+
+  WEDDING_CALENDAR_EVENTS.forEach(event => {
+    lines.push(
+      'BEGIN:VEVENT',
+      `UID:${event.uid}`,
+      'DTSTAMP:20261130T000000Z',
+      `DTSTART;TZID=Asia/Kolkata:${event.start}`,
+      `DTEND;TZID=Asia/Kolkata:${event.end}`,
+      `SUMMARY:${icsEscape(event.title)}`,
+      `DESCRIPTION:${icsEscape(event.description)}`,
+      `LOCATION:${icsEscape(event.location)}`,
+      'STATUS:CONFIRMED',
+      'SEQUENCE:0'
+    );
+
+    if (event.alarm) {
+      lines.push(
+        'BEGIN:VALARM',
+        'ACTION:DISPLAY',
+        'DESCRIPTION:Jigar & Sejal wedding reminder',
+        `TRIGGER;VALUE=DATE-TIME:${event.alarm}`,
+        'END:VALARM'
+      );
+    }
+
+    lines.push('END:VEVENT');
+  });
+
+  lines.push('END:VCALENDAR');
+  return lines.map(foldIcsLine).join('\r\n') + '\r\n';
+}
+
+function isAppleCalendarDevice() {
+  const userAgent = navigator.userAgent || '';
+  const isAppleTouchDevice = navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1;
+  return /iPad|iPhone|iPod/.test(userAgent) || isAppleTouchDevice;
+}
+
+function openWeddingIcs() {
+  const blob = new Blob([buildWeddingIcs()], { type: 'text/calendar;charset=utf-8' });
+  const url = URL.createObjectURL(blob);
+
+  if (isAppleCalendarDevice()) {
+    window.location.href = url;
+    return;
+  }
+
+  const link = document.createElement('a');
+  link.href = url;
+  link.download = 'Jigar_Sejal_Wedding_Dec2026.ics';
+  link.rel = 'noopener';
+  document.body.appendChild(link);
+  link.click();
+  link.remove();
+  window.setTimeout(() => URL.revokeObjectURL(url), 10000);
+}
+
+function openGoogleWeddingCalendar() {
+  const primaryEvent = WEDDING_CALENDAR_EVENTS[0];
+  const details = [
+    primaryEvent.description,
+    '',
+    '10 December 2026 — Grand Wedding Ceremony',
+    'Jaan Prayan & Swagat — 8:15 AM',
+    'Hast Melap — 10:45 AM',
+    'Location: Ganeshgadh Ahir Samaj, Kalyanpur, Devbhumi Dwarka, Gujarat 361320'
+  ].join('\n');
+
+  const params = new URLSearchParams({
+    action: 'TEMPLATE',
+    text: primaryEvent.title,
+    dates: `${primaryEvent.start}/${primaryEvent.end}`,
+    ctz: 'Asia/Kolkata',
+    details,
+    location: primaryEvent.location
+  });
+
+  window.location.href = `https://calendar.google.com/calendar/render?${params.toString()}`;
+}
+
+function initCalendarGenerator() {
+  const calBtns = document.querySelectorAll('.btn-add-calendar');
+  const icsBtns = document.querySelectorAll('.btn-download-ics');
+
+  calBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (isAppleCalendarDevice()) {
+        openWeddingIcs();
+      } else {
+        openGoogleWeddingCalendar();
+      }
+    });
+  });
+
+  icsBtns.forEach(btn => {
+    btn.addEventListener('click', (e) => {
+      e.preventDefault();
+      openWeddingIcs();
     });
   });
 }

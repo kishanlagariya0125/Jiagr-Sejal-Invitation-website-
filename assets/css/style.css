@@ -1108,6 +1108,22 @@ button {
   font-family: Arial, sans-serif;
 }
 
+.calendar-fallback-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  margin-top: 12px;
+  color: var(--color-primary);
+  font-size: 0.84rem;
+  font-weight: 700;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.calendar-fallback-link:hover {
+  color: var(--color-gold-dark);
+}
+
 .floating-icon {
   font-size: 1.8rem;
   color: var(--color-primary);
