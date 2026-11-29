@@ -420,6 +420,54 @@ function initPetalsEffect() {
    ========================================================================== */
 function initGalleryLightbox() {
   const filterBtns = document.querySelectorAll('.gallery-tab-btn');
+  const galleryGrid = document.querySelector('.gallery-grid');
+
+  const uploadedGalleryPhotos = [
+    { file: 'uploaded-01.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
+    { file: 'uploaded-02.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
+    { file: 'uploaded-03.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
+    { file: 'uploaded-04.jpg', title: 'Couple Gallery', subtitle: 'A special detail' },
+    { file: 'uploaded-05.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
+    { file: 'uploaded-06.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
+    { file: 'uploaded-07.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
+    { file: 'uploaded-08.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
+    { file: 'uploaded-09.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
+    { file: 'uploaded-10.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
+    { file: 'uploaded-11.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
+    { file: 'uploaded-12.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
+    { file: 'uploaded-13.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
+    { file: 'uploaded-14.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
+    { file: 'uploaded-15.jpg', title: 'Partners in Every Step', subtitle: 'Green 1' },
+    { file: 'uploaded-16.jpg', title: 'The Royal Charm', subtitle: 'Green 2' },
+    { file: 'uploaded-17.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
+    { file: 'uploaded-18.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
+    { file: 'uploaded-19.jpg', title: 'Hello, My Forever!', subtitle: 'Blue 2' },
+    { file: 'uploaded-20.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
+    { file: 'uploaded-21.jpg', title: 'Partners in Every Chapter', subtitle: 'Blue 3 · Book Reading' },
+    { file: 'uploaded-22.jpg', title: 'Partners in Every Chapter', subtitle: 'Blue 3 · Book Reading' },
+    { file: 'uploaded-23.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' },
+    { file: 'uploaded-24.jpg', title: 'Two Souls, One Story', subtitle: 'Blue 1' },
+    { file: 'uploaded-25.jpg', title: 'Couple Gallery', subtitle: 'A moment to remember' }
+  ];
+
+  if (galleryGrid) {
+    uploadedGalleryPhotos.forEach((photo, index) => {
+      const item = document.createElement('div');
+      item.className = 'gallery-item uploaded-gallery-item';
+      item.setAttribute('data-category', 'moments');
+      item.setAttribute('data-caption', `${photo.title} - ${photo.subtitle}`);
+      item.innerHTML = `
+        <img src="assets/images/gallery/${photo.file}" alt="${photo.title}" loading="lazy">
+        <div class="gallery-overlay">
+          <h4>${photo.title}</h4>
+          <p>${photo.subtitle}</p>
+        </div>
+        <div class="gallery-zoom-btn"><i class="fas fa-expand-alt"></i></div>
+      `;
+      galleryGrid.appendChild(item);
+    });
+  }
+
   const galleryItems = document.querySelectorAll('.gallery-item');
   const modal = document.getElementById('lightbox-modal');
   const modalImg = document.getElementById('lightbox-img');
@@ -427,7 +475,6 @@ function initGalleryLightbox() {
   const closeBtn = document.getElementById('lightbox-close');
   const prevBtn = document.getElementById('lightbox-prev');
   const nextBtn = document.getElementById('lightbox-next');
-  const galleryGrid = document.querySelector('.gallery-grid');
   const galleryPrev = document.getElementById('gallery-prev');
   const galleryNext = document.getElementById('gallery-next');
 

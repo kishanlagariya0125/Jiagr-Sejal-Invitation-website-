@@ -1092,6 +1092,22 @@ button {
   animation: floatSlow 4s ease-in-out infinite;
 }
 
+.hero-floating-badge .floating-text > span {
+  display: block;
+  font-family: var(--font-gujarati-fancy);
+  font-size: 1.15rem;
+  font-weight: 800;
+  letter-spacing: 0;
+  text-transform: none;
+  white-space: nowrap;
+  color: var(--color-primary-dark);
+}
+
+.hero-floating-badge .floating-text b {
+  color: var(--color-primary);
+  font-family: Arial, sans-serif;
+}
+
 .floating-icon {
   font-size: 1.8rem;
   color: var(--color-primary);
