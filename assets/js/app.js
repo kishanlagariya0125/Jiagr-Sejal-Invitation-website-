@@ -803,7 +803,7 @@ const WEDDING_CALENDAR_EVENTS = [
     description: [
       '9 December 2026 wedding functions for Jigar & Sejal.',
       'Mandap Ropan Muhurt — 9:00 AM.',
-      'Haldi Rasam (Peethi) — 7:00 PM.',
+      'Peethi ceremony — 7:00 PM.',
       'Bhojan Samaroh — 7:30 PM.',
       'Dandiya Raas — 9:30 PM.',
       'Reminder: 8 December 2026 at 10:00 AM IST.'
@@ -818,7 +818,7 @@ const WEDDING_CALENDAR_EVENTS = [
     location: 'Ganeshgadh Ahir Samaj, Kalyanpur, Devbhumi Dwarka, Gujarat 361320',
     description: [
       '10 December 2026 grand wedding ceremony for Jigar & Sejal.',
-      'Jaan Prayan & Swagat — 8:15 AM.',
+      'Jaan procession and welcome — 8:15 AM.',
       'Hast Melap — 10:45 AM.'
     ].join('\n')
   }
@@ -924,7 +924,7 @@ function openGoogleWeddingCalendar() {
     primaryEvent.description,
     '',
     '10 December 2026 — Grand Wedding Ceremony',
-    'Jaan Prayan & Swagat — 8:15 AM',
+    'Jaan procession and welcome — 8:15 AM',
     'Hast Melap — 10:45 AM',
     'Location: Ganeshgadh Ahir Samaj, Kalyanpur, Devbhumi Dwarka, Gujarat 361320'
   ].join('\n');
