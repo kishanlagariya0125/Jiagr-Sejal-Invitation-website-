@@ -3262,8 +3262,8 @@ button {
   flex-direction: column;
   gap: 8px;
   justify-content: center;
-  min-height: 142px;
-  padding: 20px 16px;
+  min-height: 190px;
+  padding: 26px 18px;
   text-align: center;
 }
 
@@ -3271,14 +3271,15 @@ button {
   font-size: 1.65rem;
 }
 
-.event-feature-card strong {
+.event-feature-card h3 {
   font-family: var(--font-gujarati-fancy);
-  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  font-size: clamp(1.7rem, 3.5vw, 2.45rem);
   line-height: 1.25;
+  margin: 0;
 }
 
 .event-feature-card > span {
-  font-size: 1.1rem;
+  font-size: 1.3rem;
   font-weight: 700;
 }
 
