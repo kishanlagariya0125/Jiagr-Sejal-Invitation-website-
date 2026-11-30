@@ -3248,6 +3248,21 @@ button {
   padding: 9px 12px;
 }
 
+.event-location-box--highlight {
+  background: rgba(243, 229, 171, 0.45);
+  border: 1px solid rgba(197, 155, 39, 0.4);
+  border-left: 4px solid var(--color-gold-dark);
+}
+
+.header-heart {
+  color: var(--color-primary);
+  display: inline-block;
+  font-size: 0.82em;
+  line-height: 1;
+  margin: 0 0.08em;
+  transform: translateY(-0.02em);
+}
+
 /* Responsive gallery: four photos per view on mobile, with a lightbox on click */
 .gallery-carousel-shell {
   position: relative;
