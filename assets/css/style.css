@@ -3248,6 +3248,54 @@ button {
   padding: 9px 12px;
 }
 
+.event-feature-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0 24px;
+}
+
+.event-feature-card {
+  align-items: center;
+  border-radius: var(--radius-sm);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  justify-content: center;
+  min-height: 142px;
+  padding: 20px 16px;
+  text-align: center;
+}
+
+.event-feature-card i {
+  font-size: 1.65rem;
+}
+
+.event-feature-card strong {
+  font-family: var(--font-gujarati-fancy);
+  font-size: clamp(1.35rem, 2.4vw, 1.85rem);
+  line-height: 1.25;
+}
+
+.event-feature-card > span {
+  font-size: 1.1rem;
+  font-weight: 700;
+}
+
+.event-feature-card--maroon {
+  background: linear-gradient(135deg, #5a0c1a, #8d1d32);
+  border: 1px solid #a83a4d;
+  box-shadow: 0 10px 24px rgba(77, 10, 22, 0.2);
+  color: #fff4d2;
+}
+
+.event-feature-card--dandiya {
+  background: linear-gradient(135deg, #f4df9d, #fff5d3);
+  border: 1px solid var(--color-gold);
+  box-shadow: 0 10px 24px rgba(197, 155, 39, 0.16);
+  color: var(--color-primary-dark);
+}
+
 .event-location-box--highlight {
   background: rgba(243, 229, 171, 0.45);
   border: 1px solid rgba(197, 155, 39, 0.4);
@@ -3261,6 +3309,12 @@ button {
   line-height: 1;
   margin: 0 0.08em;
   transform: translateY(-0.02em);
+}
+
+@media (max-width: 640px) {
+  .event-feature-grid {
+    grid-template-columns: 1fr;
+  }
 }
 
 /* Responsive gallery: four photos per view on mobile, with a lightbox on click */
