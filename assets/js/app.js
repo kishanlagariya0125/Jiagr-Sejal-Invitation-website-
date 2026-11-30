@@ -793,7 +793,7 @@ function initWhatsAppShare() {
     btn.addEventListener('click', (e) => {
       e.preventDefault();
       const text = encodeURIComponent(
-        `💐 *॥ શ્રી ગણેશાય નમઃ ॥ જય શ્રી દ્વારકાધીશની અસીમ કૃપાથી ॥* 💐\n\n` +
+        `💐 *॥ શ્રી ગણેશાય નમઃ ॥ શ્રી દ્વારકાધીશ ॥* 💐\n\n` +
         `You are cordially invited to the auspicious Wedding Celebrations of:\n` +
         `💍 *JIGAR & SEJAL* (જીગર & સેજલ)\n\n` +
         `📅 *Dates:* 9 & 10 December 2026\n` +
