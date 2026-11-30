@@ -274,68 +274,6 @@
     #intro-enter-btn:hover  { transform: scale(1.05); }
     #intro-enter-btn:active { transform: scale(0.96); }
 
-    /* First-time visitor guide pointing to the opening action */
-    #intro-guide {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      gap: 3px;
-      position: relative;
-      top: -124px;
-      z-index: 6;
-      margin-top: 22px;
-      color: rgba(245,230,178,0.82);
-      font-family: 'Montserrat', sans-serif;
-      font-size: 0.7rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      opacity: 0;
-    }
-    #intro-guide-arrow {
-      color: #d4af37;
-      font-size: 1.8rem;
-      line-height: 0.8;
-      text-shadow: 0 0 14px rgba(212,175,55,0.7);
-      display: none;
-    }
-
-    /* Cursor-like pointer that taps the invitation button */
-    #intro-click-pointer {
-      position: absolute;
-      left: calc(50% + 104px);
-      top: 30px;
-      width: 28px;
-      height: 40px;
-      z-index: 8;
-      background: linear-gradient(145deg, #fff1b7 0%, #d4af37 72%, #997a15 100%);
-      clip-path: polygon(0 0, 100% 63%, 63% 63%, 81% 100%, 59% 100%, 42% 66%, 0 84%);
-      filter: drop-shadow(0 3px 5px rgba(0,0,0,0.55));
-      transform: rotate(22deg);
-      transform-origin: 42% 66%;
-      animation: introPointerClick 1.55s ease-in-out infinite;
-    }
-    #intro-click-pointer::after {
-      content: '';
-      position: absolute;
-      left: -8px;
-      top: 28px;
-      width: 24px;
-      height: 24px;
-      border: 2px solid #f5e6b2;
-      border-radius: 50%;
-      opacity: 0;
-      animation: introClickRipple 1.55s ease-out infinite;
-    }
-    @keyframes introPointerClick {
-      0%, 32%, 100% { transform: translate(0, 0) rotate(22deg) scale(1); }
-      48%, 63% { transform: translate(5px, 8px) rotate(22deg) scale(0.9); }
-    }
-    @keyframes introClickRipple {
-      0%, 45% { opacity: 0; transform: scale(0.4); }
-      54% { opacity: 0.95; transform: scale(0.75); }
-      78%, 100% { opacity: 0; transform: scale(1.65); }
-    }
-
     /* Corner ornaments */
     .intro-corner {
       position: absolute;
@@ -558,12 +496,6 @@
         <span class="lang-en">Open Invitation</span>
         <span class="lang-gu">નિમંત્રણ પત્રિકા ખોલો</span>
       </button>
-      <div id="intro-guide" role="note" aria-live="polite">
-        <span class="lang-en">Tap here to open the invitation</span>
-        <span class="lang-gu">નિમંત્રણ ખોલવા અહીં ક્લિક કરો</span>
-        <span id="intro-guide-arrow" aria-hidden="true">↓</span>
-        <span id="intro-click-pointer" aria-hidden="true"></span>
-      </div>
       <button id="intro-skip-btn" type="button" aria-label="Skip the opening animation">
         <span class="lang-en">Skip intro</span>
         <span class="lang-gu">પરિચય છોડો</span>
@@ -1396,7 +1328,7 @@
       ['#intro-canvas','#intro-glow','#intro-ornament','#intro-lang-select',
        '#intro-om','#intro-shloka','#intro-div1','#intro-div2',
        '#intro-name-jigar','#intro-name-amp','#intro-name-sejal',
-       '#intro-tagline','#intro-date','#intro-enter-btn','#intro-guide','#intro-skip-btn'].forEach(function(id){
+       '#intro-tagline','#intro-date','#intro-enter-btn','#intro-skip-btn'].forEach(function(id){
         var el = document.querySelector(id);
         if (el) el.style.opacity = '1';
       });
@@ -1577,11 +1509,6 @@
         }
       },
     8.6);
-
-    tl.fromTo('#intro-guide',
-      { opacity: 0, y: 8 },
-      { opacity: 1, y: 0, duration: 0.5 },
-    9.15);
 
     tl.fromTo('#intro-skip-btn',
       { opacity: 0, y: 8 },
