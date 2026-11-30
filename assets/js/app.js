@@ -735,6 +735,9 @@ function escapeHtml(text) {
    9. Google Calendar Event Link
    ========================================================================== */
 function initLegacyCalendarGenerator() {
+  // Retained only for backwards compatibility with external callers.
+  return;
+
   const calBtns = document.querySelectorAll('.btn-add-calendar');
 
   calBtns.forEach(btn => {
@@ -795,9 +798,18 @@ function initLegacyCalendarGenerator() {
    ========================================================================== */
 const WEDDING_CALENDAR_EVENTS = [
   {
+    uid: 'jigar-sejal-08-dec-2026@ahir.dwarka',
+    title: 'Jigar & Sejal — Sagai and Goldhana Ceremony',
+    allDay: true,
+    start: '20261208',
+    end: '20261209',
+    location: 'Sanosari Ahir Samaj, Kalyanpur, Devbhumi Dwarka, Gujarat 361320',
+    description: '8 December 2026 — Sagai and Goldhana ceremony for Jigar & Sejal.',
+  },
+  {
     uid: 'jigar-sejal-09-dec-2026@ahir.dwarka',
-    title: 'Jigar & Sejal — Mandap Ropan and Bhojan Samaroh',
-    start: '20261209T090000',
+    title: 'Jigar & Sejal — 9 December Wedding Celebrations',
+    start: '20261209T100000',
     end: '20261209T230000',
     location: 'Sanosari Ahir Samaj, Kalyanpur, Devbhumi Dwarka, Gujarat 361320',
     description: [
@@ -833,12 +845,28 @@ function icsEscape(value) {
 }
 
 function foldIcsLine(line) {
-  const maxLength = 74;
+  const encoder = new TextEncoder();
+  const firstLineLimit = 75;
+  const continuationLimit = 74;
   const parts = [];
-  for (let i = 0; i < line.length; i += maxLength) {
-    parts.push(i === 0 ? line.slice(i, i + maxLength) : ` ${line.slice(i, i + maxLength)}`);
+  let chunk = '';
+  let chunkBytes = 0;
+  let limit = firstLineLimit;
+
+  for (const character of line) {
+    const characterBytes = encoder.encode(character).length;
+    if (chunk && chunkBytes + characterBytes > limit) {
+      parts.push(chunk);
+      chunk = '';
+      chunkBytes = 0;
+      limit = continuationLimit;
+    }
+    chunk += character;
+    chunkBytes += characterBytes;
   }
-  return parts.join('\r\n');
+
+  if (chunk) parts.push(chunk);
+  return parts.map((part, index) => index === 0 ? part : ` ${part}`).join('\r\n');
 }
 
 function buildWeddingIcs() {
@@ -863,12 +891,15 @@ function buildWeddingIcs() {
   ];
 
   WEDDING_CALENDAR_EVENTS.forEach(event => {
+    lines.push('BEGIN:VEVENT', `UID:${event.uid}`, 'DTSTAMP:20261130T000000Z');
+
+    if (event.allDay) {
+      lines.push(`DTSTART;VALUE=DATE:${event.start}`, `DTEND;VALUE=DATE:${event.end}`);
+    } else {
+      lines.push(`DTSTART;TZID=Asia/Kolkata:${event.start}`, `DTEND;TZID=Asia/Kolkata:${event.end}`);
+    }
+
     lines.push(
-      'BEGIN:VEVENT',
-      `UID:${event.uid}`,
-      'DTSTAMP:20261130T000000Z',
-      `DTSTART;TZID=Asia/Kolkata:${event.start}`,
-      `DTEND;TZID=Asia/Kolkata:${event.end}`,
       `SUMMARY:${icsEscape(event.title)}`,
       `DESCRIPTION:${icsEscape(event.description)}`,
       `LOCATION:${icsEscape(event.location)}`,
@@ -923,8 +954,10 @@ function openWeddingIcs(openInCalendarApp = false) {
 }
 
 function openGoogleWeddingCalendar() {
-  const primaryEvent = WEDDING_CALENDAR_EVENTS[0];
+  const primaryEvent = WEDDING_CALENDAR_EVENTS.find(event => !event.allDay);
   const details = [
+    '8 December 2026 — Sagai and Goldhana Ceremony (no reminder)',
+    '',
     primaryEvent.description,
     '',
     '10 December 2026 — Grand Wedding Ceremony',
@@ -945,7 +978,12 @@ function openGoogleWeddingCalendar() {
   window.location.href = `https://calendar.google.com/calendar/render?${params.toString()}`;
 }
 
+let calendarInitialized = false;
+
 function initCalendarGenerator() {
+  if (calendarInitialized) return;
+  calendarInitialized = true;
+
   const calBtns = document.querySelectorAll('.btn-add-calendar');
   const icsBtns = document.querySelectorAll('.btn-download-ics');
 
