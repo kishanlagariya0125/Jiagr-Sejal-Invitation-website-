@@ -1,5 +1,5 @@
 /**
- * Royal Wedding Invitation Website - Er. Jigar & Sejal (એન્જી. જીગર & સેજલ)
+ * Wedding Invitation Website - Jigar & Sejal (જીગર & સેજલ)
  * Interactive Controller:
  * 1. Cinematic Red Curtain (Parda) Opening & Dori Pull Animation
  * 2. Interactive Gold Scratch-To-Reveal Date Card
